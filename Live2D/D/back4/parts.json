@@ -1,0 +1,22 @@
+{
+  "width": 750,
+  "height": 1470,
+  "layers": [
+    {
+      "id": "hairBackL",
+      "file": "hairBackL.png",
+      "x": 98,
+      "y": 145,
+      "w": 306,
+      "h": 770
+    },
+    {
+      "id": "hairBackR",
+      "file": "hairBackR.png",
+      "x": 343,
+      "y": 145,
+      "w": 306,
+      "h": 770
+    }
+  ]
+}

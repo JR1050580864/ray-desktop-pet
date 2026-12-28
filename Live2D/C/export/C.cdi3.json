@@ -1,0 +1,378 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroupFace",
+			"Name": "Angle X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroupFace",
+			"Name": "Angle Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroupFace",
+			"Name": "Angle Z"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroupBody",
+			"Name": "Body Angle X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroupBody",
+			"Name": "Body Angle Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroupBody",
+			"Name": "Body Angle Z"
+		},
+		{
+			"Id": "ParamBodyLean",
+			"GroupId": "ParamGroupBody",
+			"Name": "Body Lean"
+		},
+		{
+			"Id": "ParamProportion",
+			"GroupId": "ParamGroupBody",
+			"Name": "Proportion (Chibi)"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Left Eye Open"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Right Eye Open"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroupEyes",
+			"Name": "EyeBall X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroupEyes",
+			"Name": "EyeBall Y"
+		},
+		{
+			"Id": "ParamEyeBallForm",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye Jelly"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroupBrows",
+			"Name": "Left Brow Y"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroupBrows",
+			"Name": "Right Brow Y"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroupMouth",
+			"Name": "Mouth Form"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroupMouth",
+			"Name": "Mouth Open"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroupBody",
+			"Name": "Breath"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye L Smile"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye R Smile"
+		},
+		{
+			"Id": "ParamEyeLForm",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye L Form"
+		},
+		{
+			"Id": "ParamEyeRForm",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye R Form"
+		},
+		{
+			"Id": "ParamEyeLSquint",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye L Squint"
+		},
+		{
+			"Id": "ParamEyeRSquint",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Eye R Squint"
+		},
+		{
+			"Id": "ParamEyeBallLX",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Left gaze X"
+		},
+		{
+			"Id": "ParamEyeBallLY",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Left gaze Y"
+		},
+		{
+			"Id": "ParamEyeBallRX",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Right gaze X"
+		},
+		{
+			"Id": "ParamEyeBallRY",
+			"GroupId": "ParamGroupEyes",
+			"Name": "Right gaze Y"
+		},
+		{
+			"Id": "ParamEyeLBounce",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Eye L Bounce"
+		},
+		{
+			"Id": "ParamEyeRBounce",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Eye R Bounce"
+		},
+		{
+			"Id": "ParamBustY",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Chest Y"
+		},
+		{
+			"Id": "ParamBustX",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Chest X"
+		},
+		{
+			"Id": "ParamArmLSwing",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Arm L Swing"
+		},
+		{
+			"Id": "ParamArmRSwing",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Arm R Swing"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "ParamGroupFace",
+			"Name": "Cheek"
+		},
+		{
+			"Id": "ParamGloom",
+			"GroupId": "ParamGroupFace",
+			"Name": "Gloom"
+		},
+		{
+			"Id": "ParamHairFront51",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Front hair 5 Seg 1"
+		},
+		{
+			"Id": "ParamHairFront52",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Front hair 5 Seg 2"
+		},
+		{
+			"Id": "ParamHairFront5Y",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "Front hair 5 Bounce"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroupFace",
+			"GroupId": "",
+			"Name": "Face"
+		},
+		{
+			"Id": "ParamGroupEyes",
+			"GroupId": "",
+			"Name": "Eyes"
+		},
+		{
+			"Id": "ParamGroupBrows",
+			"GroupId": "",
+			"Name": "Brows"
+		},
+		{
+			"Id": "ParamGroupMouth",
+			"GroupId": "",
+			"Name": "Mouth"
+		},
+		{
+			"Id": "ParamGroupBody",
+			"GroupId": "",
+			"Name": "Body"
+		},
+		{
+			"Id": "ParamGroupPhysics",
+			"GroupId": "",
+			"Name": "Physics"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "PartHead",
+			"Name": "Head"
+		},
+		{
+			"Id": "PartHairBack",
+			"Name": "Back Hair"
+		},
+		{
+			"Id": "PartFace",
+			"Name": "Face"
+		},
+		{
+			"Id": "PartHairFront",
+			"Name": "Front Hair"
+		},
+		{
+			"Id": "PartHeadAccessories",
+			"Name": "Head Accessories"
+		},
+		{
+			"Id": "PartExtra",
+			"Name": "Extra"
+		},
+		{
+			"Id": "PartBody",
+			"Name": "Body"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"ParamAngleX",
+			"ParamAngleY"
+		],
+		[
+			"ParamBodyAngleX",
+			"ParamBodyAngleY"
+		],
+		[
+			"ParamEyeBallX",
+			"ParamEyeBallY"
+		],
+		[
+			"ParamEyeBallLX",
+			"ParamEyeBallLY"
+		],
+		[
+			"ParamEyeBallRX",
+			"ParamEyeBallRY"
+		]
+	],
+	"Drawables": [
+		{
+			"Id": "ArtMeshMouthClose",
+			"Name": "mouth close"
+		},
+		{
+			"Id": "ArtMeshEyelashL",
+			"Name": "eyelash left"
+		},
+		{
+			"Id": "ArtMeshIridesL",
+			"Name": "irides left"
+		},
+		{
+			"Id": "ArtMeshEyewhiteL",
+			"Name": "eyewhite left"
+		},
+		{
+			"Id": "ArtMeshEyelashR",
+			"Name": "eyelash right"
+		},
+		{
+			"Id": "ArtMeshIridesR",
+			"Name": "irides right"
+		},
+		{
+			"Id": "ArtMeshEyewhiteR",
+			"Name": "eyewhite right"
+		},
+		{
+			"Id": "ArtMeshHeadwear",
+			"Name": "headwear"
+		},
+		{
+			"Id": "ArtMeshFrontHair",
+			"Name": "front hair"
+		},
+		{
+			"Id": "ArtMeshFrontHairL",
+			"Name": "front hair side left"
+		},
+		{
+			"Id": "ArtMeshFrontHairR",
+			"Name": "front hair side right"
+		},
+		{
+			"Id": "ArtMeshFace",
+			"Name": "face"
+		},
+		{
+			"Id": "ArtMeshEarsL",
+			"Name": "ears_left"
+		},
+		{
+			"Id": "ArtMeshEarsR",
+			"Name": "ears_right"
+		},
+		{
+			"Id": "ArtMeshObjects",
+			"Name": "objects 3"
+		},
+		{
+			"Id": "ArtMeshHandwearL",
+			"Name": "handwear_left"
+		},
+		{
+			"Id": "ArtMeshHandwearR",
+			"Name": "handwear_right"
+		},
+		{
+			"Id": "ArtMeshBottomwear",
+			"Name": "bottomwear"
+		},
+		{
+			"Id": "ArtMeshTopwear",
+			"Name": "topwear"
+		},
+		{
+			"Id": "ArtMeshLegwearL",
+			"Name": "legwear_left"
+		},
+		{
+			"Id": "ArtMeshLegwearR",
+			"Name": "legwear_right"
+		},
+		{
+			"Id": "ArtMeshBackHairL",
+			"Name": "back hair left"
+		},
+		{
+			"Id": "ArtMeshBackHairR",
+			"Name": "back hair right"
+		}
+	]
+}

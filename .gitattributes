@@ -1,0 +1,15 @@
+# Preserve the original bytes on Windows, including generated files verified by hash.
+* -text
+
+*.blend binary
+*.glb binary
+*.psd binary
+*.p2lrt binary
+*.moc3 binary
+*.cmo3 binary
+*.can3 binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>莱伊 · 转身对照</title>
+<style>
+:root{--ink:#292539;--red:#983650;--faint:#e0d8d5;color:var(--ink);background:#fcfaf8;font:15px/1.6 "Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(94%,1240px);margin:auto;padding:15px 0 26px}
+header,nav,.bar,.keys,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:26px;line-height:1.25;margin:0;letter-spacing:.02em}
+h1 span,output,.focus{color:var(--red)}
+header{padding:4px 0 14px;border-bottom:1px solid var(--faint);flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #cfc7c7;border-radius:5px;color:inherit;background:#fff;padding:5px 15px;white-space:nowrap}
+button:hover{border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:2px solid #33749b;outline-offset:3px}
+[aria-pressed=true],#play{color:white;background:var(--red);border-color:var(--red)}
+figure{margin:0}
+figcaption{font-size:17px;font-weight:bold;padding:12px 0 9px}
+small{font-size:13px;font-weight:400;color:#726974}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.window{overflow:hidden;background:#f4f1ee;position:relative;height:min(44vw,calc(100dvh - 304px),591px);min-height:300px}
+img{position:absolute;height:100%;width:auto;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
+.focus .window:after{content:"";position:absolute;top:0;left:0;right:0;border-top:3px solid var(--red)}
+.close img{height:191%;top:-17%}
+.close figure:last-child img{top:-28%}
+.bar{padding-top:15px;gap:18px}
+output{font-size:24px;font-weight:700;min-width:82px;text-align:right;font-variant-numeric:tabular-nums}
+input{flex:1;min-width:40px;accent-color:var(--red);cursor:ew-resize}
+.keys{gap:6px;justify-content:center;padding:7px}
+.keys button{border:none;background:none;padding:3px 17px;font-variant-numeric:tabular-nums}
+.keys button[aria-pressed=true]{color:var(--red);font-weight:bold;background:#f4e6eb}
+p{font-size:14px;color:#665f6b;margin:8px 0 0;text-align:center}
+@media(max-width:720px){.strip{gap:4px}.window{height:45vw;min-height:0}figcaption{font-size:14px}small{display:none}.keys button{padding:3px 8px}h1{font-size:21px}button{padding:3px 9px}.bar{gap:8px}output{font-size:20px;min-width:64px}p{font-size:13px;text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><span>莱伊</span>　/　D 晴湾逐浪</h1>
+<nav aria-label="取景">
+<button id="full" aria-pressed="true">上半身</button>
+<button id="face" aria-pressed="false">脸部近景</button>
+</nav>
+</header>
+<section class="strip" aria-label="横向拖动可同时改变三幅图的朝向">
+<figure><figcaption>第三版 <small>原有转向</small></figcaption><div class="window"><img alt="第三版莱伊"></div></figure>
+<figure class="focus"><figcaption>第四版 <small>分层转身</small></figcaption><div class="window"><img alt="第四版莱伊"></div></figure>
+<figure><figcaption>3D 参考 <small>Ray.glb</small></figcaption><div class="window"><img alt="三维模型转台"></div></figure>
+</section>
+<div class="bar"><button id="play" aria-pressed="false">自动往返</button><input type="range" min="0" max="24" step="1" value="18" aria-label="转向"><output></output></div>
+<div class="keys" aria-label="关键姿态"><button>−30°</button><button>−15°</button><button>0°</button><button>+15°</button><button>+30°</button></div>
+<p>拖动人物或滑杆，看远侧眼睛、下巴和胸前结。两版莱伊使用相同转向输入，角度表示右侧转台和第四版设计参考。每栏均为桌宠渲染的 25 个方向。</p>
+</main>
+<script>
+const frames=__PANELS__,strip=document.querySelector('.strip'),images=[...document.images]
+const slider=document.querySelector('input'),angle=document.querySelector('output'),play=document.querySelector('#play')
+const keys=[...document.querySelectorAll('.keys button')],full=document.querySelector('#full'),face=document.querySelector('#face')
+let tick,sign=1
+function change(k){
+  slider.value=k
+  k=Number(slider.value)
+  images.forEach((img,i)=>img.src=frames[i][k])
+  const a=2.5*(k-12)
+  angle.textContent=(a>0?'+':a<0?'−':'')+Math.abs(a)+'°'
+  keys.forEach((b,j)=>b.setAttribute('aria-pressed',k===j*6))
+}
+function stop(){clearInterval(tick);tick=null;play.textContent='自动往返';play.setAttribute('aria-pressed',false)}
+function seek(k){stop();change(k)}
+slider.oninput=()=>seek(slider.value)
+keys.forEach((b,j)=>b.onclick=()=>seek(j*6))
+function zoom(close){strip.classList.toggle('close',close);full.setAttribute('aria-pressed',!close);face.setAttribute('aria-pressed',close)}
+full.onclick=()=>zoom(false);face.onclick=()=>zoom(true)
+play.onclick=()=>{
+  if(tick){stop();return}
+  play.textContent='暂停往返';play.setAttribute('aria-pressed',true)
+  tick=setInterval(()=>{const i=+slider.value;if(!i||i===24)sign=i===24?-1:1;change(i+sign)},95)
+}
+let start,index
+strip.onpointerdown=e=>{stop();strip.setPointerCapture(e.pointerId);start=e.clientX;index=Number(slider.value)}
+strip.onpointermove=e=>{if(strip.hasPointerCapture(e.pointerId))change(index+Math.round(36*(e.clientX-start)/strip.clientWidth))}
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
+change(slider.value)
+</script>
+</body>
+</html>

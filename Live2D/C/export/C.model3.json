@@ -1,0 +1,85 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "C.moc3",
+		"Textures": [
+			"C.4096/texture_00.png"
+		],
+		"Physics": "C.physics3.json",
+		"DisplayInfo": "C.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "Smile",
+				"File": "C.smile.exp3.json"
+			},
+			{
+				"Name": "Sad",
+				"File": "C.sad.exp3.json"
+			},
+			{
+				"Name": "Angry",
+				"File": "C.angry.exp3.json"
+			},
+			{
+				"Name": "Surprised",
+				"File": "C.surprised.exp3.json"
+			},
+			{
+				"Name": "Shy",
+				"File": "C.shy.exp3.json"
+			},
+			{
+				"Name": "Sleepy",
+				"File": "C.sleepy.exp3.json"
+			},
+			{
+				"Name": "Gloomy",
+				"File": "C.gloom.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "C.idle.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "C.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "C.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "C.shake.motion3.json"
+				}
+			],
+			"Talk": [
+				{
+					"File": "C.talk.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

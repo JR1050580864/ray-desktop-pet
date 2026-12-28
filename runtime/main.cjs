@@ -1,0 +1,240 @@
+const { app, BrowserWindow, Menu, Tray, nativeImage, ipcMain, protocol, screen, dialog } = require('electron')
+const { readFile, writeFile, mkdir } = require('node:fs/promises')
+const { join, resolve, sep, extname } = require('node:path')
+const { PNG } = require('pngjs')
+const sheet = require('../shared/ray.json')
+const compare = process.argv.includes('--compare')
+const trace = process.argv.includes('--trace')
+const turn = process.argv.includes('--turn')
+const movie = process.argv.includes('--movie') || compare || turn
+const qa = process.argv.includes('--qa') || movie || trace
+const smoke = process.argv.includes('--smoke')
+const testing = qa || smoke
+const only = process.argv.find(arg => /^--only=(2D|3D)$/.test(arg))?.slice(7)
+const root = resolve(__dirname, '..')
+const qaPath = join(__dirname, '.qa')
+const previewPath = join(root,'预览')
+app.setPath('userData', join(__dirname, testing ? '.session-qa' : '.session'))
+app.setAppUserModelId('Ray.OfflinePet')
+if (testing) app.commandLine.appendSwitch('force-device-scale-factor', '1')
+protocol.registerSchemesAsPrivileged([{ scheme: 'ray', privileges: {
+  standard: true, secure: true, supportFetchAPI: true, corsEnabled: true
+}}])
+const mime = {
+  '.wasm': 'application/wasm', '.mjs': 'text/javascript', '.js': 'text/javascript',
+  '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.json': 'application/json',
+  '.p2lrt': 'application/octet-stream', '.glb': 'model/gltf-binary'
+}
+async function assets(request) {
+  const url = new URL(request.url)
+  let name = decodeURIComponent(url.pathname.slice(1))
+  if ((turn || compare) && url.hostname==='pet' && request.method==='GET'){
+    if(/^runtime\/v2\/(?:motion|puppet|expression|drape)\.mjs$/.test(name))
+      return new Response(await readFile(join(previewPath,'第二版','基线',name.slice(11))),{headers:{'Content-Type':mime['.mjs']}})
+    if (/^runtime\/v2\/(?:lib\/p2l(?:\.js|_runtime\.wasm)|probe\.mjs)$/.test(name))
+      name=name.replace('v2/','')
+  }
+  const base=compare && /^(?:runtime\/v1-(motion\.mjs|puppet\.mjs|solid\.mjs)|baseline\/(Ray\.glb|[ABCD]\.p2lrt))$/.exec(name)
+  if (base && url.hostname==='pet' && request.method==='GET'){
+    const id=base[1] || base[2]
+    const b=await readFile(join(previewPath,'初版','基线',id))
+    return new Response(b,{headers:{'Content-Type':mime[extname(id)]}})
+  }
+  const file = resolve(root, name)
+  if (url.hostname !== 'pet' || request.method !== 'GET' || !file.startsWith(root + sep)
+    || name.includes('..') || name.includes('\\') || name.includes(':') ||
+    !/^(runtime\/([a-z0-9-]+\.mjs|index\.html|lib\/p2l[\w.]+|node_modules\/three\/[\w./-]+\.js)|Live2D\/[ABCD]\/[\w./-]+\.(p2lrt|png|json)|3D\/Ray\.glb)$/.test(name))
+    return new Response('Forbidden', { status: 403 })
+  try {
+    return new Response(await readFile(file), { headers: { 'Content-Type': mime[extname(file)], 'Cache-Control':'no-store' } })
+  } catch { return new Response('Missing ' + name, { status: 404 }) }
+}
+let win, tray, timer, drag, menuOpen = false, ignoring = false, trayKey
+const modes = ['2D','3D']
+const keys = Object.keys(sheet.outfits)
+const state = { mode: process.argv.includes('--3d') ? '3D' : sheet.defaultMode, outfit: sheet.defaultOutfit, follow: true, turn: 0 }
+const clamp = (n, a, b) => Math.min(Math.max(n,a),b)
+function send() {
+  win.webContents.send('state', state)
+  const key=state.mode+state.outfit+state.follow
+  if (tray && trayKey!==key) {
+    trayKey=key
+    tray.setToolTip('莱伊  ·  ' + state.mode + '  /  ' + sheet.outfits[state.outfit])
+    tray.setContextMenu(menu())
+  }
+}
+function box(height, work = screen.getPrimaryDisplay().workArea) {
+  const h = Math.round(clamp(height, 220, Math.min(work.height - 16, 1300)))
+  return { width: Math.round(h * .55), height: h }
+}
+function reset() {
+  const a = screen.getPrimaryDisplay().workArea
+  const size = box(Math.min(a.height * .58, 650), a)
+  win.setBounds({ ...size, x:a.x+a.width-size.width-32, y:a.y+a.height-size.height-16 })
+  state.turn = 0
+}
+function action(what, value) {
+  if (what === 'quit') return app.quit()
+  if (what === 'mode') state.mode = modes.includes(value) ? value : modes.find(m => m !== state.mode)
+  if (what === 'outfit') state.outfit = keys.includes(value) ? value : keys[(keys.indexOf(state.outfit)+1) % keys.length]
+  if (what === 'follow') state.follow = !state.follow
+  if (what === 'turn' && Number.isFinite(value)) state.turn = value % 360
+  if (what === 'reset') reset()
+  if (what === 'zoom' && Number.isFinite(value)) {
+    const b = win.getBounds(), a = screen.getDisplayMatching(b).workArea
+    const s = box(b.height * clamp(value, .8, 1.2), a)
+    const x = Math.round(clamp(b.x + (b.width-s.width)/2, a.x, a.x+a.width-s.width))
+    const y = Math.round(clamp(b.y+b.height-s.height, a.y, a.y+a.height-s.height))
+    win.setBounds({ ...s,x,y })
+  }
+  if (what === 'menu') {
+    menuOpen = true
+    drag = null
+    menu().popup({window:win, callback:() => { menuOpen = false }})
+    return
+  }
+  if (what === 'drag') {
+    drag = value ? { ...screen.getCursorScreenPoint(), window: win.getBounds() } : null
+    return
+  }
+  send()
+}
+function menu() {
+  return Menu.buildFromTemplate([
+    {label:'莱伊   /   模型', enabled:false},
+    ...modes.map(m => ({label:m === '2D' ? 'Live2D 分层模型' : '3D 骨骼模型', type:'radio', checked:state.mode === m, click:()=>action('mode',m)})),
+    {type:'separator'},
+    ...keys.map(id=>({label:id+'    '+sheet.outfits[id], type:'radio', checked:state.outfit === id, click:()=>action('outfit',id)})),
+    {type:'separator'},
+    {label:'跟随鼠标',type:'checkbox',checked:state.follow,click:()=>action('follow')},
+    {label:'3D 视角', enabled:state.mode === '3D', submenu:[['正面',0],['斜侧',35],['侧面',90],['背面',180],['另一侧',-90]].map(([label,d])=>({label, click:()=>action('turn',d)}))},
+    {label:'恢复位置、大小和视角',click:()=>action('reset')},
+    {label:'操作说明',click:()=>dialog.showMessageBox(win,{title:'莱伊',message:'在头顶停留，或轻轻来回抚摸约 1.5 秒',detail:'拖动移动  ·  滚轮缩放  ·  双击换装\n右键菜单  ·  按 1 到 4 指定服装  ·  Tab 切换模型\n3D 下按住 Shift 拖动可转身，按 0 回正。\n按 Esc 退出，也可右键托盘图标。',buttons:['知道了']})},
+    {type:'separator'}, {label:'退出莱伊',click:()=>action('quit')}
+  ])
+}
+function pointer() {
+  const pos = screen.getCursorScreenPoint()
+  const b = win.getBounds()
+  if (drag) {
+    const a = screen.getDisplayNearestPoint(pos).workArea
+    const x = clamp(pos.x - drag.x + drag.window.x, a.x-b.width*.65, a.x+a.width-b.width*.35)
+    const y = clamp(pos.y - drag.y + drag.window.y, a.y-b.height*.10, a.y+a.height-b.height*.24)
+    win.setPosition(Math.round(x), Math.round(y))
+  }
+  win.webContents.send('pointer', [(pos.x-b.x)/b.width, (pos.y-b.y)/b.height, !!drag || menuOpen])
+}
+function trayIcon() {
+  const png = new PNG({width:48,height:48})
+  for(let y=0;y<48;y++) for(let x=0;x<48;x++){
+    const ear = ((x-13-.38*y)/5)**2+((y-14)/14)**2 < 1 || ((x-33)/12)**2+((y-16-.24*(x-33))/4.5)**2 < 1
+    const face = ((x-23)/17)**2 + ((y-30)/15)**2 < 1
+    const eye = Math.abs(y-31)<3 && Math.abs(Math.abs(x-23)-7)<2
+    if (ear || face) png.data.set(eye?[254,244,218,255]:[185,61,97,255], (y*48+x)*4)
+  }
+  return nativeImage.createFromBuffer(PNG.sync.write(png))
+}
+function failure(e) {
+  if (testing) {
+    const msg = String(e?.stack || e)
+    console.error(msg)
+    return writeFile(join(qaPath,'failure.txt'), msg).finally(()=>app.exit(1))
+  }
+  dialog.showErrorBox('莱伊启动失败', String(e?.message || e))
+  app.quit()
+}
+async function launch() {
+  await mkdir(qaPath, {recursive:true})
+  protocol.handle('ray', assets)
+  win = new BrowserWindow({
+    width:440, height:800, frame:false, show:false, resizable:false,
+    title:'莱伊', transparent:true, hasShadow:false, backgroundColor:'#00000000',
+    skipTaskbar:true, alwaysOnTop:!testing, maximizable:false, fullscreenable:false,
+    webPreferences:{ preload:join(__dirname,'preload.cjs'), sandbox:true, contextIsolation:true,
+      nodeIntegration:false, webSecurity:true, backgroundThrottling:false }
+  })
+  const wc = win.webContents
+  wc.setWindowOpenHandler(()=>({action:'deny'}))
+  wc.on('will-navigate',e=>e.preventDefault())
+  wc.on('render-process-gone',(_,details)=>failure(details.reason))
+  wc.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
+  wc.on('console-message',details=>{ if(testing && details.level !== 'info') console.log(details.message) })
+  if (qa) {
+    setTimeout(()=>failure('QA timeout'), movie || trace ? 360000 : 120000).unref()
+    await mkdir(previewPath,{recursive:true})
+    if (trace) await mkdir(join(qaPath,'turn'),{recursive:true})
+    if (movie) {
+      const {spawn} = require('node:child_process')
+      const ffmpeg = join(__dirname,'node_modules','@ffmpeg-installer','win32-x64','ffmpeg.exe')
+      const enc = spawn(ffmpeg,['-loglevel','error','-f','rawvideo','-vcodec','rawvideo','-s','1440x960','-pix_fmt','rgba','-r','30',
+        '-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart','-y',
+        join(previewPath,turn?'莱伊-转身与俯仰.mp4':compare?'莱伊-初版与第二版.mp4':'莱伊-双路线动作演示.mp4')],{windowsHide:true,stdio:['pipe','ignore','inherit']})
+      const finished = new Promise(resolve=>enc.once('close',resolve))
+      enc.on('error',failure)
+      enc.stdin.on('error',failure)
+      ipcMain.handle('frame',async (_,bytes)=>{
+        if (bytes === null) {
+          enc.stdin.end()
+          const code=await finished
+          if (code!==0) throw Error('视频编码错误 '+code)
+          return
+        }
+        if (bytes.byteLength !== 1440*960*4) throw Error('Invalid video frame')
+        if (!enc.stdin.write(Buffer.from(bytes))) await new Promise(resolve=>enc.stdin.once('drain',resolve))
+      })
+    }
+    ipcMain.handle('proof',async (_,id,data)=>{
+      if(!/^[a-zA-Z0-9-]+$/.test(id)) throw Error('invalid proof id')
+      if(trace && /^\d{1,4}$/.test(id))return writeFile(join(qaPath,'turn',id+'.png'),Buffer.from(data.split(',')[1],'base64'))
+      if(turn && id==='turnsheet')return writeFile(join(previewPath,'莱伊-转向定格.png'),Buffer.from(data.split(',')[1],'base64'))
+      if(id === 'report') {
+        const record=JSON.stringify(data,null,2)
+        if(!only) await writeFile(join(previewPath,'桌宠姿态检查.json'),record)
+        return writeFile(join(qaPath,id+'.json'),record)
+      }
+      if(id === 'comparison') return writeFile(join(previewPath,'莱伊-四套换装对照.png'),Buffer.from(data.split(',')[1],'base64'))
+      if(id === 'reactions') return writeFile(join(previewPath,'莱伊-表情与头发对照.png'),Buffer.from(data.split(',')[1],'base64'))
+      if(id === 'metrics') return writeFile(join(previewPath,'动态测量.json'),JSON.stringify(data,null,2))
+      await writeFile(join(qaPath,id+'.png'),Buffer.from(data.split(',')[1],'base64'))
+    })
+    ipcMain.on('done',()=>setTimeout(()=>win.close(),180))
+  } else {
+    reset()
+    if(smoke) {
+      if (!menu().items.length || trayIcon().isEmpty()) throw Error('Tray resources unavailable')
+      setTimeout(()=>failure('Window check timeout'),20000).unref()
+      ipcMain.handle('snapshot',()=>({state,bounds:win.getBounds(),ignoring,drag:!!drag}))
+      ipcMain.on('done',()=>{console.log('Window checks passed');app.exit(0)})
+    } else {
+      tray = new Tray(trayIcon())
+      tray.on('click',()=>{reset();win.showInactive();send()})
+    }
+    ipcMain.on('action',(_,what,value)=>action(what,value))
+    ipcMain.on('transparent',(_,flag)=>{
+      if (drag || menuOpen || ignoring === flag) return
+      ignoring = !!flag
+      win.setIgnoreMouseEvents(ignoring, {forward:true})
+    })
+    ipcMain.once('ready',()=>{
+      if (!smoke) win.showInactive()
+      send()
+      if(smoke) wc.send('pointer',[.5,.18,false])
+      else timer = setInterval(pointer, 25)
+    })
+  }
+  ipcMain.on('error',(_,why)=>failure(why))
+  ipcMain.handle('init',async()=>({qa,only,movie,compare,smoke,state,sheet,turn,
+    trace:trace?JSON.parse(await readFile(join(root,'分析','回放轨迹.json'),'utf8')):null}))
+  win.on('closed',()=>{ clearInterval(timer); tray?.destroy(); app.quit() })
+  await win.loadURL('ray://pet/runtime/index.html')
+}
+if (!testing && !app.requestSingleInstanceLock()) app.quit()
+else {
+  app.on('second-instance',(_,args)=>{
+    if(!win || win.isDestroyed()) return
+    reset()
+    action('mode',args.includes('--3d') ? '3D':'2D')
+    win.showInactive()
+  })
+  app.whenReady().then(launch).catch(failure)
+}

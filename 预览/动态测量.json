@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "height": 980,
+  "unit": "横向位移，归一到高 980 的画布。网格内同一组顶点的平均值。",
+  "outfits": {
+    "A": {
+      "v1": {
+        "lips": {
+          "rangeX": 14.24,
+          "maxStepX": 0.92,
+          "maxFrame": 41,
+          "minFrame": 146
+        },
+        "ear": {
+          "rangeX": 32.11,
+          "maxStepX": 1.82,
+          "maxFrame": 40,
+          "minFrame": 149
+        },
+        "hair": {
+          "rangeX": 8.28,
+          "maxStepX": 0.35,
+          "maxFrame": 41,
+          "minFrame": 78
+        },
+        "sleeve": {
+          "rangeX": 0.19,
+          "maxStepX": 0.02,
+          "maxFrame": 146,
+          "minFrame": 40
+        },
+        "chest": {
+          "rangeX": 10.09,
+          "maxStepX": 0.67,
+          "maxFrame": 40,
+          "minFrame": 146
+        },
+        "hem": {
+          "rangeX": 0.33,
+          "maxStepX": 0.02,
+          "maxFrame": 41,
+          "minFrame": 146
+        },
+        "sole": {
+          "rangeX": 0.03,
+          "maxStepX": 0,
+          "maxFrame": 96,
+          "minFrame": 145
+        }
+      },
+      "v2": {
+        "lips": {
+          "rangeX": 54.58,
+          "maxStepX": 3.85,
+          "maxFrame": 36,
+          "minFrame": 71
+        },
+        "ear": {
+          "rangeX": 86.27,
+          "maxStepX": 8.12,
+          "maxFrame": 33,
+          "minFrame": 72
+        },
+        "hair": {
+          "rangeX": 20.62,
+          "maxStepX": 1.54,
+          "maxFrame": 126,
+          "minFrame": 86
+        },
+        "sleeve": {
+          "rangeX": 11.28,
+          "maxStepX": 0.74,
+          "maxFrame": 58,
+          "minFrame": 86
+        },
+        "chest": {
+          "rangeX": 31.67,
+          "maxStepX": 2.11,
+          "maxFrame": 37,
+          "minFrame": 72
+        },
+        "hem": {
+          "rangeX": 9.07,
+          "maxStepX": 0.69,
+          "maxFrame": 140,
+          "minFrame": 43
+        },
+        "sole": {
+          "rangeX": 0.04,
+          "maxStepX": 0,
+          "maxFrame": 91,
+          "minFrame": 142
+        }
+      }
+    },
+    "B": {
+      "v1": {
+        "lips": {
+          "rangeX": 13.34,
+          "maxStepX": 3.22,
+          "maxFrame": 142,
+          "minFrame": 152
+        },
+        "ear": {
+          "rangeX": 27.12,
+          "maxStepX": 3.25,
+          "maxFrame": 143,
+          "minFrame": 156
+        },
+        "hair": {
+          "rangeX": 8.17,
+          "maxStepX": 1.09,
+          "maxFrame": 131,
+          "minFrame": 179
+        },
+        "sleeve": {
+          "rangeX": 0.98,
+          "maxStepX": 0.25,
+          "maxFrame": 152,
+          "minFrame": 142
+        },
+        "chest": {
+          "rangeX": 10.33,
+          "maxStepX": 2.67,
+          "maxFrame": 142,
+          "minFrame": 152
+        },
+        "hem": {
+          "rangeX": 1.18,
+          "maxStepX": 0.3,
+          "maxFrame": 152,
+          "minFrame": 142
+        },
+        "sole": {
+          "rangeX": 0.01,
+          "maxStepX": 0,
+          "maxFrame": 179,
+          "minFrame": 162
+        }
+      },
+      "v2": {
+        "lips": {
+          "rangeX": 40.68,
+          "maxStepX": 4.01,
+          "maxFrame": 144,
+          "minFrame": 179
+        },
+        "ear": {
+          "rangeX": 74.48,
+          "maxStepX": 10.21,
+          "maxFrame": 144,
+          "minFrame": 158
+        },
+        "hair": {
+          "rangeX": 33.44,
+          "maxStepX": 4.97,
+          "maxFrame": 155,
+          "minFrame": 144
+        },
+        "sleeve": {
+          "rangeX": 16.68,
+          "maxStepX": 2.76,
+          "maxFrame": 157,
+          "minFrame": 144
+        },
+        "chest": {
+          "rangeX": 23.27,
+          "maxStepX": 2.57,
+          "maxFrame": 144,
+          "minFrame": 179
+        },
+        "hem": {
+          "rangeX": 11.28,
+          "maxStepX": 1.87,
+          "maxFrame": 157,
+          "minFrame": 144
+        },
+        "sole": {
+          "rangeX": 0.01,
+          "maxStepX": 0,
+          "maxFrame": 172,
+          "minFrame": 98
+        }
+      }
+    },
+    "C": {
+      "v1": {
+        "lips": {
+          "rangeX": 13.03,
+          "maxStepX": 0.65,
+          "maxFrame": 27,
+          "minFrame": 132
+        },
+        "ear": {
+          "rangeX": 28.28,
+          "maxStepX": 1.25,
+          "maxFrame": 28,
+          "minFrame": 135
+        },
+        "hair": {
+          "rangeX": 7.56,
+          "maxStepX": 0.29,
+          "maxFrame": 32,
+          "minFrame": 73
+        },
+        "sleeve": {
+          "rangeX": 0.19,
+          "maxStepX": 0.01,
+          "maxFrame": 132,
+          "minFrame": 27
+        },
+        "chest": {
+          "rangeX": 8.85,
+          "maxStepX": 0.45,
+          "maxFrame": 27,
+          "minFrame": 132
+        },
+        "hem": {
+          "rangeX": 0.27,
+          "maxStepX": 0.01,
+          "maxFrame": 27,
+          "minFrame": 132
+        },
+        "sole": {
+          "rangeX": 0.01,
+          "maxStepX": 0,
+          "maxFrame": 155,
+          "minFrame": 1
+        }
+      },
+      "v2": {
+        "lips": {
+          "rangeX": 51.32,
+          "maxStepX": 2.78,
+          "maxFrame": 27,
+          "minFrame": 131
+        },
+        "ear": {
+          "rangeX": 81.1,
+          "maxStepX": 6.23,
+          "maxFrame": 27,
+          "minFrame": 60
+        },
+        "hair": {
+          "rangeX": 20.74,
+          "maxStepX": 1.3,
+          "maxFrame": 116,
+          "minFrame": 151
+        },
+        "sleeve": {
+          "rangeX": 9.13,
+          "maxStepX": 0.56,
+          "maxFrame": 47,
+          "minFrame": 151
+        },
+        "chest": {
+          "rangeX": 28.34,
+          "maxStepX": 1.52,
+          "maxFrame": 28,
+          "minFrame": 132
+        },
+        "hem": {
+          "rangeX": 11.58,
+          "maxStepX": 0.69,
+          "maxFrame": 120,
+          "minFrame": 155
+        },
+        "sole": {
+          "rangeX": 0.02,
+          "maxStepX": 0,
+          "maxFrame": 153,
+          "minFrame": 179
+        }
+      }
+    },
+    "D": {
+      "v1": {
+        "lips": {
+          "rangeX": 14.55,
+          "maxStepX": 2.87,
+          "maxFrame": 113,
+          "minFrame": 124
+        },
+        "ear": {
+          "rangeX": 26.86,
+          "maxStepX": 3.24,
+          "maxFrame": 157,
+          "minFrame": 125
+        },
+        "hair": {
+          "rangeX": 4.85,
+          "maxStepX": 0.97,
+          "maxFrame": 123,
+          "minFrame": 111
+        },
+        "sleeve": {
+          "rangeX": 1.31,
+          "maxStepX": 0.28,
+          "maxFrame": 124,
+          "minFrame": 113
+        },
+        "chest": {
+          "rangeX": 10.44,
+          "maxStepX": 2.23,
+          "maxFrame": 113,
+          "minFrame": 124
+        },
+        "hem": {
+          "rangeX": 3.45,
+          "maxStepX": 0.74,
+          "maxFrame": 124,
+          "minFrame": 113
+        },
+        "sole": {
+          "rangeX": 0.02,
+          "maxStepX": 0,
+          "maxFrame": 163,
+          "minFrame": 11
+        }
+      },
+      "v2": {
+        "lips": {
+          "rangeX": 46.2,
+          "maxStepX": 4.62,
+          "maxFrame": 153,
+          "minFrame": 104
+        },
+        "ear": {
+          "rangeX": 77.16,
+          "maxStepX": 9.71,
+          "maxFrame": 151,
+          "minFrame": 104
+        },
+        "hair": {
+          "rangeX": 42.94,
+          "maxStepX": 6.71,
+          "maxFrame": 103,
+          "minFrame": 114
+        },
+        "sleeve": {
+          "rangeX": 19.55,
+          "maxStepX": 2.89,
+          "maxFrame": 103,
+          "minFrame": 114
+        },
+        "chest": {
+          "rangeX": 26.73,
+          "maxStepX": 2.65,
+          "maxFrame": 154,
+          "minFrame": 104
+        },
+        "hem": {
+          "rangeX": 13.1,
+          "maxStepX": 2.18,
+          "maxFrame": 104,
+          "minFrame": 115
+        },
+        "sole": {
+          "rangeX": 0.03,
+          "maxStepX": 0,
+          "maxFrame": 157,
+          "minFrame": 9
+        }
+      }
+    }
+  }
+}

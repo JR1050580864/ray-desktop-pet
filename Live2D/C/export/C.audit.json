@@ -1,0 +1,82 @@
+{
+  "id": "C",
+  "psd": "2e899c6808bd5eb39df9589a672fcb1e4e8c993465874833204dd570fd9b71af",
+  "wasm": "395f9e7228d22bb15f16b8278d4a16fb71493b79ee11218cc782d0373686519b",
+  "compiler": "4.1.3",
+  "canvas": {
+    "width": 500,
+    "height": 980
+  },
+  "layers": 23,
+  "drawables": 23,
+  "deformers": 30,
+  "parameters": 39,
+  "atlasPages": 1,
+  "physicsGroups": 7,
+  "motions": 5,
+  "expressions": 7,
+  "probes": {
+    "EyeLOpen": {
+      "value": 0,
+      "maxComponentDelta": 14.1646
+    },
+    "EyeROpen": {
+      "value": 0,
+      "maxComponentDelta": 14.7043
+    },
+    "EyeBallX": {
+      "value": 0.5,
+      "maxComponentDelta": 1.2821
+    },
+    "AngleX": {
+      "value": 5,
+      "maxComponentDelta": 5.619
+    },
+    "Breath": {
+      "value": 1,
+      "maxComponentDelta": 6.1856
+    },
+    "MouthForm": {
+      "value": 1,
+      "maxComponentDelta": 0
+    },
+    "BrowLY": {
+      "value": 1,
+      "maxComponentDelta": 0
+    }
+  },
+  "warnings": [
+    "Duplicate layer names detected: back hair, legwear, handwear, ears, front hair side, eyewhite; stable layer IDs were used to distinguish them.",
+    "Generated Model: Physics keyform of DeformHairFrontPhysics is not single-axis",
+    "Generated Model: Physics keyform of DeformHairBackPhysics is not single-axis",
+    "MOC3 Readback: Physics keyform of DeformHairFrontPhysics is not single-axis",
+    "MOC3 Readback: Physics keyform of DeformHairBackPhysics is not single-axis",
+    "CMO3: UnsupportedChange(category=Document, subject=null, reason=AtlasPageNotRecomposed)",
+    "CMO3 Readback: Physics keyform of DeformHairFrontPhysics is not single-axis",
+    "CMO3 Readback: Physics keyform of DeformHairBackPhysics is not single-axis"
+  ],
+  "files": {
+    "C.psd2live.json": "452756789006c8ab288a3f20db3589440a2b4a75656c6327726c77c9642c5ca1",
+    "C.model3.json": "f744249163d112c79d33038217d613fb0e304adcc85ca117b1b3ccc2a368bfe3",
+    "C.cdi3.json": "32e2e2ad368e53e15c7317da10c630788c2760d93996ee6a3439f82bf5d98d92",
+    "C.physics3.json": "cbdf6e9bd8ffc610127ab3a1fde752777b75deee4654a9b45ddfb886f8570fff",
+    "C.p2lrt.report.json": "65685becc1ee049c056a7d2f2294a6db6349f8958102c3822d26e69f923cb43e",
+    "C.moc3": "69092d7ec21fbb2b06b531c9c6f562def3ad8065f0ad4d7a14b0feb1ac1c3a56",
+    "C.cmo3": "a7d958ff3c83d4d3e3d038d794b3e232ee86c8545dd47f18235d980a5a0a5335",
+    "C.can3": "a8a0d0c9b2d4411f9f64f1837891261cb2ea720955d22856a2f4ee7c4c2b8865",
+    "C.4096/texture_00.png": "6055fe8f19408d47ae9013892a5715cfa02297f30fc3f1e3ca0ca0a2bb8be9e0",
+    "C.idle.motion3.json": "0e99254dbcb2bc953b8b185ba414d65dca5fddcba22dbaab7fa35bc6217a4b38",
+    "C.blink.motion3.json": "3a49ab8bdd7f0d1d9273b00dd0a42cffb446746bbe37495388ee6dacf20123c1",
+    "C.nod.motion3.json": "033159c5fe466ce5ade3cb69e35f9f169b331a508c2ae191d0acd42d12092476",
+    "C.shake.motion3.json": "0f5a4b8352964126c0ff29ce435cb7fa2d6bdc695bb6e7cfeff90a3c00dd0819",
+    "C.talk.motion3.json": "8c5aa30ce5c00e240d1f844e663a2c7858fd4b9cfe889b4178e4d0d03c7460c3",
+    "C.smile.exp3.json": "ae97b60fe88dee683c8712fd0186bba4e9632e3885ccee959251b842bedab681",
+    "C.sad.exp3.json": "40741f01b0ee3af5f091869f40a963cde71633aa314578f3ce18049beff4a571",
+    "C.angry.exp3.json": "32edfe986ad10f2ea945cef56c1d6993054c9f84de2ea3fc7996fc4a00ad33a9",
+    "C.surprised.exp3.json": "9b7850b565e3c2edef7534fb62fa364285063c254b76d079328dc8ee747b9097",
+    "C.shy.exp3.json": "24a26dcb7990a0e311b1b8147eaccc0cd95589dd22dd48bf16bb2ce6b4432a94",
+    "C.sleepy.exp3.json": "23341c6c06177516e1e9b3de66b253a928cd55009970b5f1289c6a903208ef16",
+    "C.gloom.exp3.json": "8b9693991535fc1812cf2dc416bb6b30ac99358d2cf5b3d18d09ef54fc1cb57a",
+    "C.p2lrt": "1f88e4fe89d6790b9c87f860afa82db7287c6443d0c8d24f0917786bd8233def"
+  }
+}

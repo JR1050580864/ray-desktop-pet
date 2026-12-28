@@ -1,0 +1,15 @@
+{
+  "name": "莱伊",
+  "base": "莱伊设定/01-形体与面部三视图.png",
+  "outfits": {
+    "A": "砂岩行装",
+    "B": "夜班巡线",
+    "C": "风铃假日",
+    "D": "晴湾逐浪"
+  },
+  "defaultMode": "2D",
+  "defaultOutfit": "A",
+  "model": "3D/Ray.glb",
+  "head": { "x": 0.5, "y": 0.168, "radius": 0.084 },
+  "timing": { "hover": 0.62, "pet": 1.5, "pause": 0.19, "breath": 3.7 }
+}

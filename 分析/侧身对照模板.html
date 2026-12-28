@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>莱伊 · 转脸与侧身试验</title>
+<style>
+:root{--ink:#252333;--muted:#666272;--red:#92294d;--line:#ded8d8;--paper:#faf9f8;--blue:#28627b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1220px;margin:auto;padding:0 30px 40px}
+header,nav,.controls,.line,.switch{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:21px 0 15px;flex-wrap:wrap}h1{font-size:clamp(21px,3vw,32px);letter-spacing:.02em;line-height:1.32;margin:0}
+h1 span{color:var(--red);margin-right:12px}button,select{font:inherit;cursor:pointer;border:1px solid #c9c2c6;padding:6px 15px;border-radius:6px;background:white;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #32789a;outline-offset:3px}
+[aria-pressed="true"],#play{background:var(--red);color:white;border-color:var(--red)}
+button:hover,select:hover{border-color:var(--red)}nav{gap:5px}nav button{padding:6px 13px}
+[hidden]{display:none!important}.line{border-top:1px solid var(--line);padding:12px 0;color:var(--muted)}
+.line b{color:var(--ink)}.switch{gap:10px;color:var(--muted)}.switch select{font-weight:bold;color:var(--red)}
+#zoom{white-space:nowrap}#zoom input{accent-color:var(--red);vertical-align:middle;width:17px;height:17px}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+figure{margin:0;min-width:0}
+figcaption{font-size:17px;font-weight:bold;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+figcaption small{font-size:13px;font-weight:400;color:var(--muted)}
+figure:nth-child(2) figcaption{color:var(--red)}figure:nth-child(3) figcaption{color:var(--blue)}
+.screen{background:#f2efec;overflow:hidden;position:relative;height:clamp(285px,calc(100vh - 330px),538px);border-top:3px solid #86818a}
+figure:nth-child(2) .screen{border-color:var(--red)}figure:nth-child(3) .screen{border-color:var(--blue)}
+.screen img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block}
+.close .screen img{transform-origin:50% 24%;transform:scale(1.77)}
+.controls{padding:15px 0;gap:16px;border-bottom:1px solid var(--line)}#slide{flex:1;min-width:80px;accent-color:var(--red);height:22px;cursor:ew-resize}
+.controls button{font-size:14px;padding:6px 11px;white-space:nowrap}
+#hint{color:var(--red);font-weight:bold;margin:10px 0 4px}
+p{margin:0 0 8px}small,.muted{font-size:13px;color:var(--muted)}
+#observed img{width:100%;max-width:1020px;display:block;margin:0 auto 18px}
+#observed{border-top:1px solid var(--line)}
+#observed p{max-width:960px;margin:8px auto}
+@media(max-width:780px){main{padding:0 14px 24px}header{padding:14px 0;gap:10px}.line{align-items:flex-start;gap:7px;flex-wrap:wrap}.switch{flex-wrap:wrap;gap:6px}.line .muted{display:none}figcaption{font-size:14px;flex-direction:column;align-items:flex-start;gap:0}figcaption small{font-size:11px}.columns{gap:4px}.screen{height:42vw;min-height:150px}.close .screen img{transform:scale(1.75)}.controls{gap:5px;flex-wrap:wrap}.controls button{padding:6px 8px}.controls #slide{flex-basis:100%;order:5}.controls button{flex-grow:1}.switch select{font-size:13px;padding:7px}#hint{font-size:14px}}
+</style></head>
+<body><main>
+<header><h1><span>莱伊</span>转脸与侧身试验</h1><nav aria-label="查看方式"><button id="lab" aria-pressed="true">分项试验</button><button id="film" aria-pressed="false">同屏测量</button></nav></header>
+<section id="experiment">
+<div class="line"><label class="switch">中间一列<select id="variant">
+<option value="native">原生大角度</option><option value="face">只转头部</option><option value="body">只转身体</option><option value="medium">原生中角度</option><option value="small">只保留现有原生输入</option><option value="sum">大角度加第三版变形</option></select></label>
+<span class="muted">拖动滑块，观察眼睛、下巴、发际与袖口</span>
+<label id="zoom"><input type="checkbox" id="close"> 放大头肩</label></div>
+<div class="columns" id="stage">
+<figure><figcaption>第三版<small id="baseline">莱伊 D</small></figcaption><div class="screen"><img alt="第三版莱伊的同一方向定格" id="current"></div></figure>
+<figure><figcaption>参数试验<small id="input"></small></figcaption><div class="screen"><img alt="隔离试验结果，不影响桌宠" id="variable"></div></figure>
+<figure><figcaption>3D 参考<small id="degrees"></small></figcaption><div class="screen"><img alt="已有三维模型投影" id="guide"></div></figure></div>
+<div class="controls">
+<button id="play">往返播放</button>
+<button data-index="0">左转</button><input type="range" min="0" max="16" step="1" value="16" aria-label="转向位置" id="slide"><button data-index="16">右转</button>
+<button data-index="8">回正</button></div>
+<p id="hint" aria-live="polite"></p>
+<p>左列和中列用同一份 D 套分层模型。右列只用已有 3D 模型展示不同角度下的轮廓与遮挡。</p>
+<small>17 个离线定格，统一睁眼和呼吸状态。前两列是模型参数值，不能当作真实角度。此页不会修改桌宠。</small>
+</section>
+<section id="observed" hidden>
+<img src="data:image/png;base64,__MEASURE__" alt="原片中莱伊与大肥鱼左右转向的袖饰和前襟标记">
+<p><b>再看两只手。</b> 大肥鱼换向时，裙边清楚露出手指的一侧也跟着换了。莱伊两手一直可见，衣袖与躯干的前后关系变化较少。</p>
+<p class="muted">原片为 2026-12-27 21-18-21.mp4。两次采样以画面方向为准，桌面位置不同，不能把两人的输入当成完全相同。</p>
+</section>
+</main>
+<script>
+const views=__VIEWS__;
+const el=id=>document.getElementById(id)
+const modes={native:[22,7,'加大原生转向后，耳后、颈侧与袖口能看到补色色块。需要先补出被遮住的侧面。'],medium:[12,4,'中等转向也会露出颈侧与头发的接缝。放大头肩，观察发际边缘。'],small:[1.2998,0,'关闭额外变形后，第三版送给模型的原生输入只能带来很小的侧转。'],sum:[22,7,'两套转向同时生效，五官被再次挤压。要把转向与回摆分开控制。']}
+modes.face=[22,0,'只改变头部横向参数。观察脸颊轮廓、鼻尖与下巴的相对位置，以及颈侧能否接上。']
+modes.body=[0,7,'只改变身体横向参数。观察两侧手臂与袖口的遮挡，以及发尾下方的补色。']
+let timer=null,step=-1
+function show(){
+ const pos=Number(el('slide').value),d=(pos-8)/8,mode=el('variant').value
+ for(const [id,key] of [['current','current'],['variable',mode],['guide','guide']])el(id).src='data:image/webp;base64,'+views[key][pos]
+ const fmt=x=>Number((x*d).toFixed(2)).toString()
+ el('baseline').textContent='头 '+fmt(1.2998)+'   /   身 0'
+ el('input').textContent='头 '+fmt(modes[mode][0])+'   /   身 '+fmt(modes[mode][1])
+ el('degrees').textContent='整体旋转 '+fmt(24)+'°'
+ el('hint').textContent=modes[mode][2]
+ el('slide').setAttribute('aria-valuetext',d===0?'正面':(d>0?'向右':'向左')+' '+Math.abs(d*100)+'%')
+}
+function pause(){clearInterval(timer);timer=null;el('play').textContent='往返播放'}
+el('slide').oninput=()=>{pause();show()}
+el('close').onchange=()=>el('stage').classList.toggle('close',el('close').checked)
+el('variant').onchange=show
+el('play').onclick=()=>{
+ if(timer){pause();return}
+ el('play').textContent='暂停'
+ timer=setInterval(()=>{let n=Number(el('slide').value);if(n<=0)step=1;if(n>=16)step=-1;el('slide').value=n+step;show()},142)
+}
+document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{pause();el('slide').value=b.dataset.index;show()})
+for(const id of ['lab','film'])el(id).onclick=()=>{
+ pause();el('experiment').hidden=id!=='lab';el('observed').hidden=id!=='film'
+ for(const key of ['lab','film'])el(key).setAttribute('aria-pressed',key===id?'true':'false')
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+show()
+</script></body></html>

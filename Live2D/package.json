@@ -1,0 +1,17 @@
+{
+  "name": "ray-live2d-parts",
+  "version": "1.0.0",
+  "description": "莱伊四套正面立绘的裁片和图层定位",
+  "scripts": {
+    "build": "node build-parts.js",
+    "test": "node verify-parts.js && node verify-seams.js",
+    "check-build": "node build-parts.js --check"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "ag-psd": "^34.4.1",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

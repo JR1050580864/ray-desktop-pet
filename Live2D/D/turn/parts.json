@@ -1,0 +1,174 @@
+{
+  "width": 750,
+  "height": 1470,
+  "layers": [
+    {
+      "id": "sleeveBackL",
+      "file": "sleeveBackL.png",
+      "x": 153,
+      "y": 410,
+      "w": 290,
+      "h": 398
+    },
+    {
+      "id": "sleeveBackR",
+      "file": "sleeveBackR.png",
+      "x": 380,
+      "y": 412,
+      "w": 205,
+      "h": 395
+    },
+    {
+      "id": "thighL",
+      "file": "thighL.png",
+      "x": 243,
+      "y": 635,
+      "w": 153,
+      "h": 813
+    },
+    {
+      "id": "thighR",
+      "file": "thighR.png",
+      "x": 348,
+      "y": 637,
+      "w": 142,
+      "h": 815
+    },
+    {
+      "id": "shoulderL",
+      "file": "shoulderL.png",
+      "x": 259,
+      "y": 325,
+      "w": 128,
+      "h": 143
+    },
+    {
+      "id": "shoulderR",
+      "file": "shoulderR.png",
+      "x": 369,
+      "y": 324,
+      "w": 121,
+      "h": 140
+    },
+    {
+      "id": "neck",
+      "file": "neck.png",
+      "x": 332,
+      "y": 250,
+      "w": 90,
+      "h": 111
+    },
+    {
+      "id": "waist",
+      "file": "waist.png",
+      "x": 273,
+      "y": 407,
+      "w": 196,
+      "h": 236
+    },
+    {
+      "id": "chest",
+      "file": "chest.png",
+      "x": 303,
+      "y": 319,
+      "w": 157,
+      "h": 143
+    },
+    {
+      "id": "swim",
+      "file": "swim.png",
+      "x": 304,
+      "y": 321,
+      "w": 155,
+      "h": 141
+    },
+    {
+      "id": "pendant",
+      "file": "pendant.png",
+      "x": 345,
+      "y": 319,
+      "w": 66,
+      "h": 83
+    },
+    {
+      "id": "knot",
+      "file": "knot.png",
+      "x": 342,
+      "y": 431,
+      "w": 75,
+      "h": 75
+    },
+    {
+      "id": "shorts",
+      "file": "shorts.png",
+      "x": 241,
+      "y": 597,
+      "w": 252,
+      "h": 120
+    },
+    {
+      "id": "forearmL",
+      "file": "forearmL.png",
+      "x": 162,
+      "y": 532,
+      "w": 97,
+      "h": 208
+    },
+    {
+      "id": "wristL",
+      "file": "wristL.png",
+      "x": 160,
+      "y": 715,
+      "w": 37,
+      "h": 21
+    },
+    {
+      "id": "handL",
+      "file": "handL.png",
+      "x": 152,
+      "y": 717,
+      "w": 44,
+      "h": 119
+    },
+    {
+      "id": "sleeveFrontL",
+      "file": "sleeveFrontL.png",
+      "x": 152,
+      "y": 424,
+      "w": 153,
+      "h": 235
+    },
+    {
+      "id": "forearmR",
+      "file": "forearmR.png",
+      "x": 481,
+      "y": 528,
+      "w": 82,
+      "h": 178
+    },
+    {
+      "id": "wristR",
+      "file": "wristR.png",
+      "x": 518,
+      "y": 669,
+      "w": 66,
+      "h": 48
+    },
+    {
+      "id": "handR",
+      "file": "handR.png",
+      "x": 541,
+      "y": 691,
+      "w": 49,
+      "h": 140
+    },
+    {
+      "id": "sleeveFrontR",
+      "file": "sleeveFrontR.png",
+      "x": 442,
+      "y": 426,
+      "w": 142,
+      "h": 253
+    }
+  ]
+}

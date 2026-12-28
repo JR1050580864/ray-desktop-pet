@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "id": "C",
+  "title": "风铃假日",
+  "width": 500,
+  "height": 980,
+  "source": "../../莱伊设定/00-莱伊选装对照.png",
+  "sourceOrigin": [
+    923,
+    -8
+  ],
+  "footY": 963,
+  "eyeLine": 167,
+  "layers": [
+    {
+      "id": "hairBackL",
+      "name": "back hair right",
+      "file": "parts/hairBackL.png",
+      "x": 68,
+      "y": 121,
+      "w": 151,
+      "h": 455,
+      "pivot": [
+        214,
+        192
+      ],
+      "parent": "head",
+      "visiblePixels": 11532
+    },
+    {
+      "id": "hairBackR",
+      "name": "back hair left",
+      "file": "parts/hairBackR.png",
+      "x": 262,
+      "y": 135,
+      "w": 173,
+      "h": 443,
+      "pivot": [
+        286,
+        192
+      ],
+      "parent": "head",
+      "visiblePixels": 11694
+    },
+    {
+      "id": "legL",
+      "name": "legwear_right",
+      "file": "parts/legL.png",
+      "x": 180,
+      "y": 568,
+      "w": 85,
+      "h": 394,
+      "pivot": [
+        220,
+        582
+      ],
+      "parent": null,
+      "visiblePixels": 15216
+    },
+    {
+      "id": "legR",
+      "name": "legwear_left",
+      "file": "parts/legR.png",
+      "x": 243,
+      "y": 570,
+      "w": 85,
+      "h": 393,
+      "pivot": [
+        282,
+        582
+      ],
+      "parent": null,
+      "visiblePixels": 15396
+    },
+    {
+      "id": "body",
+      "name": "topwear",
+      "file": "parts/body.png",
+      "x": 194,
+      "y": 177,
+      "w": 128,
+      "h": 232,
+      "pivot": [
+        252,
+        382
+      ],
+      "parent": null,
+      "visiblePixels": 11873
+    },
+    {
+      "id": "skirt",
+      "name": "bottomwear",
+      "file": "parts/skirt.png",
+      "x": 113,
+      "y": 359,
+      "w": 270,
+      "h": 282,
+      "pivot": [
+        252,
+        386
+      ],
+      "parent": "body",
+      "visiblePixels": 35414
+    },
+    {
+      "id": "armL",
+      "name": "handwear_right",
+      "file": "parts/armL.png",
+      "x": 108,
+      "y": 234,
+      "w": 116,
+      "h": 330,
+      "pivot": [
+        201,
+        259
+      ],
+      "parent": "body",
+      "visiblePixels": 12048
+    },
+    {
+      "id": "armR",
+      "name": "handwear_left",
+      "file": "parts/armR.png",
+      "x": 274,
+      "y": 215,
+      "w": 128,
+      "h": 348,
+      "pivot": [
+        311,
+        257
+      ],
+      "parent": "body",
+      "visiblePixels": 15124
+    },
+    {
+      "id": "tie",
+      "name": "objects 3",
+      "file": "parts/tie.png",
+      "x": 162,
+      "y": 479,
+      "w": 45,
+      "h": 201,
+      "pivot": [
+        188,
+        487
+      ],
+      "parent": "skirt",
+      "visiblePixels": 2473
+    },
+    {
+      "id": "earL",
+      "name": "ears_right",
+      "file": "parts/earL.png",
+      "x": 180,
+      "y": 13,
+      "w": 68,
+      "h": 102,
+      "pivot": [
+        225,
+        95
+      ],
+      "parent": "head",
+      "visiblePixels": 2044
+    },
+    {
+      "id": "earR",
+      "name": "ears_left",
+      "file": "parts/earR.png",
+      "x": 259,
+      "y": 92,
+      "w": 91,
+      "h": 47,
+      "pivot": [
+        287,
+        109
+      ],
+      "parent": "head",
+      "visiblePixels": 1184
+    },
+    {
+      "id": "head",
+      "name": "face",
+      "file": "parts/head.png",
+      "x": 190,
+      "y": 83,
+      "w": 125,
+      "h": 127,
+      "pivot": [
+        250,
+        203
+      ],
+      "parent": "body",
+      "visiblePixels": 3325
+    },
+    {
+      "id": "hairFrontL",
+      "name": "front hair side right",
+      "file": "parts/hairFrontL.png",
+      "x": 155,
+      "y": 99,
+      "w": 81,
+      "h": 286,
+      "pivot": [
+        209,
+        157
+      ],
+      "parent": "head",
+      "visiblePixels": 8818
+    },
+    {
+      "id": "hairFrontR",
+      "name": "front hair side left",
+      "file": "parts/hairFrontR.png",
+      "x": 262,
+      "y": 124,
+      "w": 50,
+      "h": 241,
+      "pivot": [
+        286,
+        162
+      ],
+      "parent": "head",
+      "visiblePixels": 2724
+    },
+    {
+      "id": "fringe",
+      "name": "front hair",
+      "file": "parts/fringe.png",
+      "x": 215,
+      "y": 111,
+      "w": 77,
+      "h": 65,
+      "pivot": [
+        250,
+        135
+      ],
+      "parent": "head",
+      "visiblePixels": 1832
+    },
+    {
+      "id": "accessory",
+      "name": "headwear",
+      "file": "parts/accessory.png",
+      "x": 213,
+      "y": 98,
+      "w": 79,
+      "h": 34,
+      "pivot": [
+        250,
+        128
+      ],
+      "parent": "head",
+      "visiblePixels": 1764
+    },
+    {
+      "id": "eyeL",
+      "name": "eyewhite right",
+      "file": "parts/eyeL.png",
+      "x": 218,
+      "y": 161,
+      "w": 26,
+      "h": 15,
+      "pivot": [
+        232,
+        169
+      ],
+      "parent": "head",
+      "visiblePixels": 72
+    },
+    {
+      "id": "irisL",
+      "name": "irides right",
+      "file": "parts/irisL.png",
+      "x": 225,
+      "y": 164,
+      "w": 14,
+      "h": 11,
+      "pivot": [
+        232,
+        169
+      ],
+      "parent": "eyeL",
+      "visiblePixels": 123
+    },
+    {
+      "id": "lashL",
+      "name": "eyelash right",
+      "file": "parts/lashL.png",
+      "x": 218,
+      "y": 161,
+      "w": 26,
+      "h": 11,
+      "pivot": [
+        232,
+        169
+      ],
+      "parent": "eyeL",
+      "visiblePixels": 92
+    },
+    {
+      "id": "eyeR",
+      "name": "eyewhite left",
+      "file": "parts/eyeR.png",
+      "x": 259,
+      "y": 158,
+      "w": 25,
+      "h": 15,
+      "pivot": [
+        270,
+        167
+      ],
+      "parent": "head",
+      "visiblePixels": 49
+    },
+    {
+      "id": "irisR",
+      "name": "irides left",
+      "file": "parts/irisR.png",
+      "x": 263,
+      "y": 162,
+      "w": 14,
+      "h": 11,
+      "pivot": [
+        270,
+        167
+      ],
+      "parent": "eyeR",
+      "visiblePixels": 122
+    },
+    {
+      "id": "lashR",
+      "name": "eyelash left",
+      "file": "parts/lashR.png",
+      "x": 259,
+      "y": 158,
+      "w": 25,
+      "h": 11,
+      "pivot": [
+        270,
+        167
+      ],
+      "parent": "eyeR",
+      "visiblePixels": 100
+    },
+    {
+      "id": "mouth",
+      "name": "mouth close",
+      "file": "parts/mouth.png",
+      "x": 246,
+      "y": 191,
+      "w": 12,
+      "h": 5,
+      "pivot": [
+        252,
+        193
+      ],
+      "parent": "head",
+      "visiblePixels": 60
+    }
+  ]
+}

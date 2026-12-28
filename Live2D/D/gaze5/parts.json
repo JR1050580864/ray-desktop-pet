@@ -1,0 +1,141 @@
+{
+  "width": 750,
+  "height": 1470,
+  "layers": [
+    {
+      "id": "wispL",
+      "x": 304,
+      "y": 156,
+      "w": 126,
+      "h": 92,
+      "file": "wispL.png",
+      "step": 2.75
+    },
+    {
+      "id": "fringe",
+      "x": 304,
+      "y": 156,
+      "w": 126,
+      "h": 92,
+      "file": "fringe.png",
+      "step": 2.75
+    },
+    {
+      "id": "wispR",
+      "x": 304,
+      "y": 156,
+      "w": 126,
+      "h": 92,
+      "file": "wispR.png",
+      "step": 2.75
+    },
+    {
+      "id": "planeL",
+      "x": 321,
+      "y": 182,
+      "w": 110,
+      "h": 117,
+      "file": "planeL.png",
+      "step": 3
+    },
+    {
+      "id": "ridgeL",
+      "x": 361,
+      "y": 241,
+      "w": 28,
+      "h": 24,
+      "file": "ridgeL.png",
+      "step": 1
+    },
+    {
+      "id": "planeR",
+      "x": 321,
+      "y": 182,
+      "w": 110,
+      "h": 117,
+      "file": "planeR.png",
+      "step": 3
+    },
+    {
+      "id": "ridgeR",
+      "x": 361,
+      "y": 241,
+      "w": 28,
+      "h": 24,
+      "file": "ridgeR.png",
+      "step": 1
+    },
+    {
+      "id": "scleraL",
+      "x": 327,
+      "y": 201,
+      "w": 96,
+      "h": 64,
+      "file": "scleraL.png",
+      "step": 7
+    },
+    {
+      "id": "scleraR",
+      "x": 327,
+      "y": 201,
+      "w": 96,
+      "h": 64,
+      "file": "scleraR.png",
+      "step": 7
+    },
+    {
+      "id": "depthL",
+      "x": 327,
+      "y": 201,
+      "w": 96,
+      "h": 96,
+      "file": "depthL.png",
+      "step": 7
+    },
+    {
+      "id": "depthR",
+      "x": 327,
+      "y": 201,
+      "w": 96,
+      "h": 96,
+      "file": "depthR.png",
+      "step": 7
+    },
+    {
+      "id": "lockTipR",
+      "x": 396,
+      "y": 176,
+      "w": 69,
+      "h": 266,
+      "file": "lockTipR.png",
+      "step": 4
+    },
+    {
+      "id": "hairFrontR",
+      "x": 396,
+      "y": 176,
+      "w": 69,
+      "h": 266,
+      "file": "hairFrontR.png",
+      "step": 4
+    },
+    {
+      "id": "capL",
+      "x": 259,
+      "y": 325,
+      "w": 128,
+      "h": 143,
+      "file": "capL.png",
+      "step": 3
+    },
+    {
+      "id": "capR",
+      "x": 369,
+      "y": 324,
+      "w": 121,
+      "h": 140,
+      "file": "capR.png",
+      "step": 3
+    }
+  ]
+}

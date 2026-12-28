@@ -1,0 +1,165 @@
+{
+  "units": "980 高度模型坐标。lag 为同一姿态下带惯性与无历史输入的定位点距离最大值。root 为带根与承载衣片的最大间距。",
+  "A": {
+    "24": {
+      "frames": 144,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.71468,
+        "sleeve": 3.06206,
+        "chest": 4.65196,
+        "tail": 21.76259
+      },
+      "late": 0.00004
+    },
+    "30": {
+      "frames": 180,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.75958,
+        "sleeve": 3.19186,
+        "chest": 4.66363,
+        "tail": 21.87728
+      },
+      "late": 0.00004
+    },
+    "60": {
+      "frames": 360,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.07728,
+        "sleeve": 3.4018,
+        "chest": 4.66743,
+        "tail": 22.06416
+      },
+      "late": 0.00005
+    },
+    "120": {
+      "frames": 720,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.28092,
+        "sleeve": 3.52723,
+        "chest": 4.66673,
+        "tail": 22.23224
+      },
+      "late": 0.00007
+    }
+  },
+  "B": {
+    "24": {
+      "frames": 144,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.68788,
+        "sleeve": 2.24505,
+        "chest": 2.97855,
+        "tail": 6.24184
+      },
+      "late": 0.00004
+    },
+    "30": {
+      "frames": 180,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.73275,
+        "sleeve": 2.34022,
+        "chest": 2.98691,
+        "tail": 6.34094
+      },
+      "late": 0.00004
+    },
+    "60": {
+      "frames": 360,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.05015,
+        "sleeve": 2.49414,
+        "chest": 2.98928,
+        "tail": 6.50693
+      },
+      "late": 0.00005
+    },
+    "120": {
+      "frames": 720,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.25359,
+        "sleeve": 2.5861,
+        "chest": 2.98871,
+        "tail": 6.62589
+      },
+      "late": 0.00007
+    }
+  },
+  "C": {
+    "24": {
+      "frames": 144,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.82196,
+        "sleeve": 4.10405,
+        "chest": 6.67581,
+        "tail": 24.99215
+      },
+      "late": 0.00004
+    },
+    "30": {
+      "frames": 180,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 28.86807,
+        "sleeve": 4.27802,
+        "chest": 6.69277,
+        "tail": 25.17141
+      },
+      "late": 0.00004
+    },
+    "60": {
+      "frames": 360,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.1857,
+        "sleeve": 4.5594,
+        "chest": 6.6982,
+        "tail": 25.42383
+      },
+      "late": 0.00005
+    },
+    "120": {
+      "frames": 720,
+      "root": 0,
+      "shoulder": 0,
+      "drift": 0,
+      "lag": {
+        "hair": 29.3902,
+        "sleeve": 4.72751,
+        "chest": 6.69717,
+        "tail": 25.62514
+      },
+      "late": 0.00007
+    }
+  }
+}

@@ -1,0 +1,1129 @@
+{
+  "2D-A": {
+    "version": 10,
+    "width": 500,
+    "height": 980,
+    "meshes": 36,
+    "ids": [
+      "hairBackL",
+      "hairBackR",
+      "legL",
+      "legR",
+      "tailL",
+      "tailR",
+      "body",
+      "skirt",
+      "armL",
+      "armR",
+      "tie",
+      "earL",
+      "earR",
+      "hairFrontL",
+      "hairFrontR",
+      "fringe",
+      "accessory",
+      "hairShell",
+      "skin",
+      "nose",
+      "browL",
+      "browR",
+      "lidL",
+      "lidR",
+      "templeL",
+      "templeR",
+      "edge_hairShell",
+      "edge_armL",
+      "edge_body",
+      "eyeL",
+      "irisL",
+      "lashL",
+      "eyeR",
+      "irisR",
+      "lashR",
+      "mouth"
+    ],
+    "parameters": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamAngleZ",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBodyLean",
+      "ParamProportion",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeBallForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamMouthForm",
+      "ParamMouthOpenY",
+      "ParamBreath",
+      "ParamEyeLSmile",
+      "ParamEyeRSmile",
+      "ParamEyeLForm",
+      "ParamEyeRForm",
+      "ParamEyeLSquint",
+      "ParamEyeRSquint",
+      "ParamEyeBallLX",
+      "ParamEyeBallLY",
+      "ParamEyeBallRX",
+      "ParamEyeBallRY",
+      "ParamEyeLBounce",
+      "ParamEyeRBounce",
+      "ParamBustY",
+      "ParamBustX",
+      "ParamArmLSwing",
+      "ParamArmRSwing",
+      "ParamCheek",
+      "ParamGloom",
+      "ParamHairFront51",
+      "ParamHairFront52",
+      "ParamHairFront5Y"
+    ],
+    "vertices": 10195,
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          165,
+          78,
+          717,
+          1514
+        ],
+        "coverage": 0.2637,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          160,
+          72,
+          703,
+          1514
+        ],
+        "coverage": 0.2613,
+        "changed": 297290
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          160,
+          72,
+          703,
+          1514
+        ],
+        "coverage": 0.2613,
+        "changed": 297378
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          151,
+          76,
+          729,
+          1514
+        ],
+        "coverage": 0.2669,
+        "changed": 135561
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          155,
+          90,
+          720,
+          1514
+        ],
+        "coverage": 0.2638,
+        "changed": 161949
+      }
+    }
+  },
+  "2D-B": {
+    "version": 10,
+    "width": 500,
+    "height": 980,
+    "meshes": 35,
+    "ids": [
+      "hairBackL",
+      "hairBackR",
+      "legL",
+      "legR",
+      "tailL",
+      "tailR",
+      "body",
+      "skirt",
+      "armL",
+      "armR",
+      "tie",
+      "earL",
+      "earR",
+      "hairFrontL",
+      "hairFrontR",
+      "fringe",
+      "accessory",
+      "hairShell",
+      "skin",
+      "nose",
+      "browL",
+      "browR",
+      "lidL",
+      "lidR",
+      "templeL",
+      "templeR",
+      "edge_hairShell",
+      "edge_hairFrontL",
+      "eyeL",
+      "irisL",
+      "lashL",
+      "eyeR",
+      "irisR",
+      "lashR",
+      "mouth"
+    ],
+    "parameters": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamAngleZ",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBodyLean",
+      "ParamProportion",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeBallForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamMouthForm",
+      "ParamMouthOpenY",
+      "ParamBreath",
+      "ParamEyeLSmile",
+      "ParamEyeRSmile",
+      "ParamEyeLForm",
+      "ParamEyeRForm",
+      "ParamEyeLSquint",
+      "ParamEyeRSquint",
+      "ParamEyeBallLX",
+      "ParamEyeBallLY",
+      "ParamEyeBallRX",
+      "ParamEyeBallRY",
+      "ParamEyeLBounce",
+      "ParamEyeRBounce",
+      "ParamBustY",
+      "ParamBustX",
+      "ParamArmLSwing",
+      "ParamArmRSwing",
+      "ParamCheek",
+      "ParamGloom",
+      "ParamHairFront51",
+      "ParamHairFront52",
+      "ParamHairFront5Y"
+    ],
+    "vertices": 7885,
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          163,
+          78,
+          728,
+          1515
+        ],
+        "coverage": 0.2428,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          159,
+          72,
+          713,
+          1515
+        ],
+        "coverage": 0.241,
+        "changed": 225671
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          159,
+          72,
+          713,
+          1515
+        ],
+        "coverage": 0.241,
+        "changed": 225725
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          151,
+          76,
+          739,
+          1515
+        ],
+        "coverage": 0.2458,
+        "changed": 94649
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          153,
+          90,
+          730,
+          1515
+        ],
+        "coverage": 0.2429,
+        "changed": 110293
+      }
+    }
+  },
+  "2D-C": {
+    "version": 10,
+    "width": 500,
+    "height": 980,
+    "meshes": 34,
+    "ids": [
+      "hairBackL",
+      "hairBackR",
+      "legL",
+      "legR",
+      "body",
+      "skirt",
+      "armL",
+      "armR",
+      "tie",
+      "earL",
+      "earR",
+      "hairFrontL",
+      "hairFrontR",
+      "fringe",
+      "accessory",
+      "hairShell",
+      "skin",
+      "nose",
+      "browL",
+      "browR",
+      "lidL",
+      "lidR",
+      "templeL",
+      "templeR",
+      "edge_hairShell",
+      "edge_armL",
+      "edge_skirt",
+      "eyeL",
+      "irisL",
+      "lashL",
+      "eyeR",
+      "irisR",
+      "lashR",
+      "mouth"
+    ],
+    "parameters": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamAngleZ",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBodyLean",
+      "ParamProportion",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeBallForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamMouthForm",
+      "ParamMouthOpenY",
+      "ParamBreath",
+      "ParamEyeLSmile",
+      "ParamEyeRSmile",
+      "ParamEyeLForm",
+      "ParamEyeRForm",
+      "ParamEyeLSquint",
+      "ParamEyeRSquint",
+      "ParamEyeBallLX",
+      "ParamEyeBallLY",
+      "ParamEyeBallRX",
+      "ParamEyeBallRY",
+      "ParamEyeLBounce",
+      "ParamEyeRBounce",
+      "ParamBustY",
+      "ParamBustX",
+      "ParamArmLSwing",
+      "ParamArmRSwing",
+      "ParamCheek",
+      "ParamGloom",
+      "ParamHairFront51",
+      "ParamHairFront52",
+      "ParamHairFront5Y"
+    ],
+    "vertices": 11661,
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          168,
+          77,
+          721,
+          1515
+        ],
+        "coverage": 0.2516,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          164,
+          72,
+          708,
+          1515
+        ],
+        "coverage": 0.2485,
+        "changed": 246738
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          164,
+          72,
+          708,
+          1515
+        ],
+        "coverage": 0.2485,
+        "changed": 246870
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          156,
+          76,
+          733,
+          1515
+        ],
+        "coverage": 0.2547,
+        "changed": 130150
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          158,
+          90,
+          724,
+          1515
+        ],
+        "coverage": 0.2519,
+        "changed": 146525
+      }
+    }
+  },
+  "2D-D": {
+    "version": 9,
+    "width": 750,
+    "height": 1470,
+    "meshes": 86,
+    "ids": [
+      "hairBackL",
+      "hairBackR",
+      "tie",
+      "earL",
+      "earR",
+      "hairFrontL",
+      "hairFrontR",
+      "fringe",
+      "accessory",
+      "hairShell",
+      "skin",
+      "nose",
+      "browL",
+      "browR",
+      "lidL",
+      "lidR",
+      "templeL",
+      "templeR",
+      "sleeveBackL",
+      "sleeveBackR",
+      "thighL",
+      "thighR",
+      "shoulderL",
+      "shoulderR",
+      "neck",
+      "waist",
+      "chest",
+      "swim",
+      "pendant",
+      "knot",
+      "shorts",
+      "forearmL",
+      "wristL",
+      "handL",
+      "sleeveFrontL",
+      "forearmR",
+      "wristR",
+      "handR",
+      "sleeveFrontR",
+      "wispL",
+      "wispR",
+      "planeL",
+      "ridgeL",
+      "planeR",
+      "ridgeR",
+      "scleraL",
+      "scleraR",
+      "depthL",
+      "depthR",
+      "lockTipR",
+      "capL",
+      "capR",
+      "cordL",
+      "cordM",
+      "cordR",
+      "silkL",
+      "silkR",
+      "bowAL",
+      "bowBL",
+      "bowAR",
+      "bowBR",
+      "featherL",
+      "featherR",
+      "curlL",
+      "curlR",
+      "threadL",
+      "threadR",
+      "loopL",
+      "loopR",
+      "arcL",
+      "arcR",
+      "endL",
+      "endR",
+      "clavicleL",
+      "clavicleR",
+      "foldL",
+      "foldR",
+      "liningL",
+      "liningR",
+      "eyeL",
+      "irisL",
+      "lashL",
+      "eyeR",
+      "irisR",
+      "lashR",
+      "mouth"
+    ],
+    "parameters": [
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamAngleZ",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBodyLean",
+      "ParamProportion",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeBallForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamMouthForm",
+      "ParamMouthOpenY",
+      "ParamBreath",
+      "ParamEyeLSmile",
+      "ParamEyeRSmile",
+      "ParamEyeLForm",
+      "ParamEyeRForm",
+      "ParamEyeLSquint",
+      "ParamEyeRSquint",
+      "ParamEyeBallLX",
+      "ParamEyeBallLY",
+      "ParamEyeBallRX",
+      "ParamEyeBallRY",
+      "ParamEyeLBounce",
+      "ParamEyeRBounce",
+      "ParamBustY",
+      "ParamBustX",
+      "ParamArmLSwing",
+      "ParamArmRSwing",
+      "ParamCheek",
+      "ParamGloom",
+      "ParamHairFront51",
+      "ParamHairFront52",
+      "ParamHairFront5Y"
+    ],
+    "vertices": 28254,
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          167,
+          80,
+          725,
+          1512
+        ],
+        "coverage": 0.2431,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          156,
+          74,
+          710,
+          1512
+        ],
+        "coverage": 0.239,
+        "changed": 227717
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          156,
+          74,
+          710,
+          1512
+        ],
+        "coverage": 0.239,
+        "changed": 227870
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          145,
+          78,
+          744,
+          1512
+        ],
+        "coverage": 0.246,
+        "changed": 121871
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          146,
+          92,
+          732,
+          1512
+        ],
+        "coverage": 0.2431,
+        "changed": 132181
+      }
+    }
+  },
+  "3D-A": {
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "EarL",
+      "EarR",
+      "EyeL",
+      "PupilL",
+      "EyeR",
+      "PupilR",
+      "Hair",
+      "HairTip",
+      "UpperArmL",
+      "LowerArmL",
+      "HandL",
+      "UpperArmR",
+      "LowerArmR",
+      "HandR",
+      "UpperLegL",
+      "LowerLegL",
+      "FootL",
+      "UpperLegR",
+      "LowerLegR",
+      "FootR"
+    ],
+    "triangles": 529636,
+    "meshes": 321,
+    "outfits": {
+      "A": 100,
+      "B": 56,
+      "C": 89,
+      "D": 79
+    },
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          134,
+          80,
+          613,
+          1319
+        ],
+        "coverage": 0.286,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          555,
+          1319
+        ],
+        "coverage": 0.2747,
+        "changed": 146464
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          555,
+          1319
+        ],
+        "coverage": 0.2747,
+        "changed": 146444
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          108,
+          75,
+          586,
+          1319
+        ],
+        "coverage": 0.2857,
+        "changed": 108671
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          146,
+          91,
+          624,
+          1319
+        ],
+        "coverage": 0.2846,
+        "changed": 88035
+      },
+      "angle35": {
+        "state": "hover",
+        "bounds": [
+          145,
+          80,
+          553,
+          1319
+        ],
+        "coverage": 0.267,
+        "changed": 212333
+      },
+      "angle90": {
+        "state": "hover",
+        "bounds": [
+          200,
+          81,
+          498,
+          1319
+        ],
+        "coverage": 0.1706,
+        "changed": 280010
+      },
+      "angle180": {
+        "state": "hover",
+        "bounds": [
+          145,
+          82,
+          623,
+          1319
+        ],
+        "coverage": 0.2851,
+        "changed": 214445
+      }
+    }
+  },
+  "3D-B": {
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "EarL",
+      "EarR",
+      "EyeL",
+      "PupilL",
+      "EyeR",
+      "PupilR",
+      "Hair",
+      "HairTip",
+      "UpperArmL",
+      "LowerArmL",
+      "HandL",
+      "UpperArmR",
+      "LowerArmR",
+      "HandR",
+      "UpperLegL",
+      "LowerLegL",
+      "FootL",
+      "UpperLegR",
+      "LowerLegR",
+      "FootR"
+    ],
+    "triangles": 529636,
+    "meshes": 321,
+    "outfits": {
+      "A": 100,
+      "B": 56,
+      "C": 89,
+      "D": 79
+    },
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          134,
+          80,
+          613,
+          1319
+        ],
+        "coverage": 0.2538,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          555,
+          1319
+        ],
+        "coverage": 0.2482,
+        "changed": 101327
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          555,
+          1319
+        ],
+        "coverage": 0.2482,
+        "changed": 101307
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          108,
+          75,
+          586,
+          1319
+        ],
+        "coverage": 0.2549,
+        "changed": 71004
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          146,
+          91,
+          624,
+          1319
+        ],
+        "coverage": 0.2528,
+        "changed": 61999
+      },
+      "angle35": {
+        "state": "hover",
+        "bounds": [
+          145,
+          80,
+          553,
+          1319
+        ],
+        "coverage": 0.2436,
+        "changed": 154332
+      },
+      "angle90": {
+        "state": "hover",
+        "bounds": [
+          200,
+          81,
+          498,
+          1319
+        ],
+        "coverage": 0.172,
+        "changed": 230435
+      },
+      "angle180": {
+        "state": "hover",
+        "bounds": [
+          145,
+          82,
+          623,
+          1319
+        ],
+        "coverage": 0.2538,
+        "changed": 182560
+      }
+    }
+  },
+  "3D-C": {
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "EarL",
+      "EarR",
+      "EyeL",
+      "PupilL",
+      "EyeR",
+      "PupilR",
+      "Hair",
+      "HairTip",
+      "UpperArmL",
+      "LowerArmL",
+      "HandL",
+      "UpperArmR",
+      "LowerArmR",
+      "HandR",
+      "UpperLegL",
+      "LowerLegL",
+      "FootL",
+      "UpperLegR",
+      "LowerLegR",
+      "FootR"
+    ],
+    "triangles": 529636,
+    "meshes": 321,
+    "outfits": {
+      "A": 100,
+      "B": 56,
+      "C": 89,
+      "D": 79
+    },
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          134,
+          80,
+          613,
+          1318
+        ],
+        "coverage": 0.2671,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          549,
+          1318
+        ],
+        "coverage": 0.2588,
+        "changed": 103025
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          549,
+          1318
+        ],
+        "coverage": 0.2588,
+        "changed": 103005
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          108,
+          75,
+          586,
+          1318
+        ],
+        "coverage": 0.2672,
+        "changed": 74313
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          146,
+          91,
+          624,
+          1318
+        ],
+        "coverage": 0.2668,
+        "changed": 62092
+      },
+      "angle35": {
+        "state": "hover",
+        "bounds": [
+          145,
+          80,
+          553,
+          1318
+        ],
+        "coverage": 0.2507,
+        "changed": 198464
+      },
+      "angle90": {
+        "state": "hover",
+        "bounds": [
+          200,
+          81,
+          508,
+          1318
+        ],
+        "coverage": 0.1891,
+        "changed": 253874
+      },
+      "angle180": {
+        "state": "hover",
+        "bounds": [
+          145,
+          82,
+          623,
+          1318
+        ],
+        "coverage": 0.2668,
+        "changed": 193516
+      }
+    }
+  },
+  "3D-D": {
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "EarL",
+      "EarR",
+      "EyeL",
+      "PupilL",
+      "EyeR",
+      "PupilR",
+      "Hair",
+      "HairTip",
+      "UpperArmL",
+      "LowerArmL",
+      "HandL",
+      "UpperArmR",
+      "LowerArmR",
+      "HandR",
+      "UpperLegL",
+      "LowerLegL",
+      "FootL",
+      "UpperLegR",
+      "LowerLegR",
+      "FootR"
+    ],
+    "triangles": 529636,
+    "meshes": 321,
+    "outfits": {
+      "A": 100,
+      "B": 56,
+      "C": 89,
+      "D": 79
+    },
+    "shots": {
+      "front": {
+        "state": "idle",
+        "bounds": [
+          134,
+          80,
+          613,
+          1318
+        ],
+        "coverage": 0.2526,
+        "changed": 0
+      },
+      "gaze": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          572,
+          1318
+        ],
+        "coverage": 0.2475,
+        "changed": 105639
+      },
+      "blink": {
+        "state": "idle",
+        "bounds": [
+          111,
+          71,
+          572,
+          1318
+        ],
+        "coverage": 0.2475,
+        "changed": 105619
+      },
+      "hover": {
+        "state": "hover",
+        "bounds": [
+          108,
+          75,
+          586,
+          1318
+        ],
+        "coverage": 0.2532,
+        "changed": 73779
+      },
+      "pet": {
+        "state": "pet",
+        "bounds": [
+          146,
+          91,
+          624,
+          1318
+        ],
+        "coverage": 0.2525,
+        "changed": 62520
+      },
+      "angle35": {
+        "state": "hover",
+        "bounds": [
+          145,
+          80,
+          553,
+          1318
+        ],
+        "coverage": 0.2381,
+        "changed": 163323
+      },
+      "angle90": {
+        "state": "hover",
+        "bounds": [
+          200,
+          81,
+          490,
+          1318
+        ],
+        "coverage": 0.169,
+        "changed": 239583
+      },
+      "angle180": {
+        "state": "hover",
+        "bounds": [
+          145,
+          82,
+          623,
+          1318
+        ],
+        "coverage": 0.2527,
+        "changed": 181078
+      }
+    }
+  }
+}

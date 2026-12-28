@@ -1,0 +1,4 @@
+interface:
+  display_name: "莱伊 · Live2D 换装与动态校准"
+  short_description: "沿用晴湾逐浪的面部比例，校准莱伊换装后的转头、追视、发丝与衣物动态"
+  default_prompt: "用 $ray-live2d-motion 按 D 套第九版基准调整莱伊的换装动态，并做同轨迹前后对比。"

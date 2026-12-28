@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色服饰拆解"
+  short_description: "从角色立绘提取共同特征，绘制同姿势选装对照和带表情、材质、随身物的设定页"
+  default_prompt: "使用 $character-outfit-sheet，依据这批立绘画同姿势选装对照和竖版衣件拆解图。"
