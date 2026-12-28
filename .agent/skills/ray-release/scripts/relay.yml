@@ -1,0 +1,50 @@
+name: Attach verified Live2D files to @TAG@
+on:
+  push:
+    branches: ['@BRANCH@']
+    paths: ['.github/workflows/ray-release.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    if: github.repository == '@REPO@' && github.event.repository.private && github.actor == 'JR1050580864' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify the complete packages before uploading
+        shell: bash
+        run: |
+          set -euo pipefail
+          @RESTORE@
+          sha256sum --check checks.txt
+      - name: Attach missing files to this draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          draft="repos/@REPO@/releases/@ID@"
+          gh api "repos/@REPO@" | jq -e '.private == true'
+          while read -r digest file <&3; do
+            gh api "$draft" > draft.json
+            jq -e '.draft and .tag_name=="@TAG@" and .target_commitish=="@COMMIT@"' draft.json
+            if ! jq -e --arg n "$file" 'any(.assets[]; .name == $n)' draft.json >/dev/null; then
+              case "$file" in
+                *.zip) mime=application/zip ;;
+                *.txt) mime=text/plain ;;
+                *.exe) mime=application/octet-stream ;;
+                *) exit 1 ;;
+              esac
+              curl --silent --show-error --fail-with-body -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $mime" \
+                --data-binary "@$file" "https://uploads.github.com/$draft/assets?name=$file" > result.json
+            fi
+            gh api "$draft" | jq -e --arg n "$file" --arg hash "sha256:$digest" \
+              '.assets[] | select(.name==$n and .state=="uploaded" and .digest==$hash) | .name'
+          done 3< checks.txt

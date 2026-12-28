@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron')
 contextBridge.exposeInMainWorld('pet', {
   init: () => ipcRenderer.invoke('init'),
-  snapshot: () => ipcRenderer.invoke('snapshot'),
+  snapshot: offset => ipcRenderer.invoke('snapshot',offset),
   proof: (id,data) => ipcRenderer.invoke('proof',id,data),
   frame: data => ipcRenderer.invoke('frame',data),
   done: () => ipcRenderer.send('done'),

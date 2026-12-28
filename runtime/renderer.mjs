@@ -113,7 +113,9 @@ async function start() {
   for(const type of ['pointerup','pointercancel','blur','lostpointercapture']) addEventListener(type,release)
   addEventListener('dblclick',()=>pet.action('outfit'))
   addEventListener('contextmenu',e=>{e.preventDefault();release();pet.action('menu')})
-  addEventListener('wheel',e=>pet.action('zoom',e.deltaY>0?.92:1.087))
+  addEventListener('wheel',e=>{
+    if(!dragging && !turnBase && e.deltaY) pet.action('zoom',e.deltaY>0?.92:1.087)
+  })
   addEventListener('keydown',e=>{
     if(e.repeat) return
     if(e.key === 'Escape') pet.action('quit')

@@ -16,7 +16,9 @@ const qaPath = join(__dirname, '.qa')
 const previewPath = join(root,'预览')
 app.setPath('userData', join(__dirname, testing ? '.session-qa' : '.session'))
 app.setAppUserModelId('Ray.OfflinePet')
-if (testing) app.commandLine.appendSwitch('force-device-scale-factor', '1')
+if (qa) app.commandLine.appendSwitch('force-device-scale-factor', '1')
+if (smoke && !app.commandLine.hasSwitch('force-device-scale-factor'))
+  app.commandLine.appendSwitch('force-device-scale-factor', '1.5')
 protocol.registerSchemesAsPrivileged([{ scheme: 'ray', privileges: {
   standard: true, secure: true, supportFetchAPI: true, corsEnabled: true
 }}])
@@ -50,6 +52,9 @@ async function assets(request) {
   } catch { return new Response('Missing ' + name, { status: 404 }) }
 }
 let win, tray, timer, drag, menuOpen = false, ignoring = false, trayKey
+// Keep the requested DIP size. At fractional DPI, Electron can round the
+// bounds outwards, so reusing the measured size on every move causes growth.
+let petSize
 const modes = ['2D','3D']
 const keys = Object.keys(sheet.outfits)
 const state = { mode: process.argv.includes('--3d') ? '3D' : sheet.defaultMode, outfit: sheet.defaultOutfit, follow: true, turn: 0 }
@@ -69,8 +74,8 @@ function box(height, work = screen.getPrimaryDisplay().workArea) {
 }
 function reset() {
   const a = screen.getPrimaryDisplay().workArea
-  const size = box(Math.min(a.height * .58, 650), a)
-  win.setBounds({ ...size, x:a.x+a.width-size.width-32, y:a.y+a.height-size.height-16 })
+  petSize = box(Math.min(a.height * .58, 650), a)
+  win.setBounds({ ...petSize, x:a.x+a.width-petSize.width-32, y:a.y+a.height-petSize.height-16 })
   state.turn = 0
 }
 function action(what, value) {
@@ -80,12 +85,13 @@ function action(what, value) {
   if (what === 'follow') state.follow = !state.follow
   if (what === 'turn' && Number.isFinite(value)) state.turn = value % 360
   if (what === 'reset') reset()
-  if (what === 'zoom' && Number.isFinite(value)) {
-    const b = win.getBounds(), a = screen.getDisplayMatching(b).workArea
-    const s = box(b.height * clamp(value, .8, 1.2), a)
-    const x = Math.round(clamp(b.x + (b.width-s.width)/2, a.x, a.x+a.width-s.width))
-    const y = Math.round(clamp(b.y+b.height-s.height, a.y, a.y+a.height-s.height))
-    win.setBounds({ ...s,x,y })
+  if (what === 'zoom' && !drag && Number.isFinite(value)) {
+    const b = win.getContentBounds(), a = screen.getDisplayMatching(b).workArea
+    const s = box(petSize.height * clamp(value, .8, 1.2), a)
+    const x = Math.round(clamp(b.x + (petSize.width-s.width)/2, a.x, a.x+a.width-s.width))
+    const y = Math.round(clamp(b.y+petSize.height-s.height, a.y, a.y+a.height-s.height))
+    petSize = s
+    win.setBounds({ ...petSize,x,y })
   }
   if (what === 'menu') {
     menuOpen = true
@@ -94,7 +100,7 @@ function action(what, value) {
     return
   }
   if (what === 'drag') {
-    drag = value ? { ...screen.getCursorScreenPoint(), window: win.getBounds() } : null
+    drag = value ? { ...screen.getCursorScreenPoint(), window: win.getContentBounds() } : null
     return
   }
   send()
@@ -113,14 +119,17 @@ function menu() {
     {type:'separator'}, {label:'退出莱伊',click:()=>action('quit')}
   ])
 }
-function pointer() {
-  const pos = screen.getCursorScreenPoint()
-  const b = win.getBounds()
+function pointer(pos = screen.getCursorScreenPoint()) {
+  const b = win.getContentBounds()
   if (drag) {
     const a = screen.getDisplayNearestPoint(pos).workArea
-    const x = clamp(pos.x - drag.x + drag.window.x, a.x-b.width*.65, a.x+a.width-b.width*.35)
-    const y = clamp(pos.y - drag.y + drag.window.y, a.y-b.height*.10, a.y+a.height-b.height*.24)
-    win.setPosition(Math.round(x), Math.round(y))
+    const x = Math.round(clamp(pos.x - drag.x + drag.window.x, a.x-b.width*.65, a.x+a.width-b.width*.35))
+    const y = Math.round(clamp(pos.y - drag.y + drag.window.y, a.y-b.height*.10, a.y+a.height-b.height*.24))
+    if (x !== b.x || y !== b.y) {
+      win.setBounds({ ...petSize, x, y })
+      b.x = x
+      b.y = y
+    }
   }
   win.webContents.send('pointer', [(pos.x-b.x)/b.width, (pos.y-b.y)/b.height, !!drag || menuOpen])
 }
@@ -203,7 +212,15 @@ async function launch() {
     if(smoke) {
       if (!menu().items.length || trayIcon().isEmpty()) throw Error('Tray resources unavailable')
       setTimeout(()=>failure('Window check timeout'),20000).unref()
-      ipcMain.handle('snapshot',()=>({state,bounds:win.getBounds(),ignoring,drag:!!drag}))
+      ipcMain.handle('snapshot',(_,offset)=>{
+        if (drag && offset) {
+          // Anchor simulated input on the pet, independent of the real cursor's display.
+          drag.x = drag.window.x + Math.floor(drag.window.width / 2)
+          drag.y = drag.window.y + Math.floor(drag.window.height / 2)
+          pointer({x:drag.x + offset.x, y:drag.y + offset.y})
+        }
+        return {state,bounds:win.getContentBounds(),ignoring,drag:!!drag}
+      })
       ipcMain.on('done',()=>{console.log('Window checks passed');app.exit(0)})
     } else {
       tray = new Tray(trayIcon())

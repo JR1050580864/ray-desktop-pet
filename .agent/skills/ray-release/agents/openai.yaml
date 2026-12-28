@@ -1,0 +1,4 @@
+interface:
+  display_name: "莱伊桌宠 · 打包并更新"
+  short_description: "推送莱伊桌宠源码，打包四套 Live2D 服饰，验证后发布至私有 GitHub 仓库"
+  default_prompt: "用 $ray-release 打包并更新莱伊桌宠，推送源码并发布仅含 Live2D 的 Windows 发行包。"
