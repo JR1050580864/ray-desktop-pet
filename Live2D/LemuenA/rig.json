@@ -1,0 +1,965 @@
+{
+  "id": "LemuenA",
+  "outfit": "A",
+  "title": "轮椅坐姿",
+  "width": 760,
+  "height": 1100,
+  "face": {
+    "cx": 277.6,
+    "cy": 219.5,
+    "r": 61,
+    "chin": 272.6,
+    "top": 115,
+    "neck": 289,
+    "shoulder": 322,
+    "waist": 494,
+    "hip": 576,
+    "foot": 1066,
+    "halo": [
+      279,
+      93,
+      82,
+      13.6,
+      -1
+    ],
+    "eyes": [
+      [
+        253.60000000000002,
+        219.4,
+        27,
+        14.2,
+        6.9,
+        7.1,
+        239,
+        266
+      ],
+      [
+        301.5,
+        219.5,
+        23,
+        14.2,
+        6.9,
+        7.1,
+        292,
+        315
+      ]
+    ],
+    "mouth": [
+      278,
+      253,
+      19,
+      4
+    ]
+  },
+  "origin": [
+    264,
+    -12
+  ],
+  "eyeLine": 219.5,
+  "footY": 1066,
+  "source": "../../蕾缪安设定/统一校正版/分图/A-蕾缪安-轮椅坐姿服设-校正.png",
+  "sha256": "b9b7814b3e66b19e7ffaff4c9bae7701d307b992f232fe514d9ed868de074e33",
+  "expressionSource": "../../蕾缪安设定/统一校正版/分图/A-蕾缪安-轮椅坐姿六表情-校正.png",
+  "expressionHash": "11bf4c948f9c1c623e838473a38981c869fee096c30e718b6907e64a84a62dd2",
+  "expressions": [
+    "joy",
+    "surprised",
+    "worry",
+    "shy",
+    "sleepy",
+    "wink"
+  ],
+  "labels": [
+    "欢笑",
+    "惊讶",
+    "担忧",
+    "害羞",
+    "困倦",
+    "眨眼"
+  ],
+  "poses": {
+    "joy": [
+      0,
+      0,
+      3,
+      3,
+      0.38,
+      0,
+      0,
+      0.95
+    ],
+    "surprised": [
+      0,
+      0.12,
+      4,
+      -1,
+      0.64,
+      1.14,
+      1.14,
+      -0.12
+    ],
+    "worry": [
+      -0.11,
+      -0.38,
+      -4,
+      2,
+      0.28,
+      0.81,
+      0.81,
+      -0.69
+    ],
+    "shy": [
+      -0.79,
+      -0.42,
+      -5,
+      4,
+      0.08,
+      0.75,
+      0.75,
+      0.36
+    ],
+    "sleepy": [
+      0,
+      -0.23,
+      -7,
+      -3,
+      0.14,
+      0.29,
+      0.29,
+      -0.09
+    ],
+    "wink": [
+      0.09,
+      0.08,
+      1,
+      -5,
+      0.22,
+      0.99,
+      0,
+      0.8
+    ]
+  },
+  "layers": [
+    {
+      "id": "halo",
+      "name": "halo",
+      "kind": "halo",
+      "pivot": [
+        279,
+        93
+      ],
+      "step": 6,
+      "x": 185,
+      "y": 66,
+      "w": 188,
+      "h": 54,
+      "file": "parts/halo.png"
+    },
+    {
+      "id": "seat",
+      "name": "objects rear",
+      "kind": "seat",
+      "pivot": [
+        331,
+        822
+      ],
+      "parent": null,
+      "step": 12,
+      "x": 102,
+      "y": 212,
+      "w": 546,
+      "h": 790,
+      "visiblePixels": 45229,
+      "paddingPixels": 24429,
+      "file": "parts/seat.png"
+    },
+    {
+      "id": "wheel",
+      "name": "objects rear 2",
+      "kind": "seat",
+      "pivot": [
+        122,
+        762
+      ],
+      "parent": "seat",
+      "step": 10,
+      "x": 20,
+      "y": 546,
+      "w": 257,
+      "h": 447,
+      "visiblePixels": 73755,
+      "paddingPixels": 482,
+      "file": "parts/wheel.png"
+    },
+    {
+      "id": "wingL",
+      "name": "objects right 2",
+      "kind": "wing",
+      "pivot": [
+        187,
+        302
+      ],
+      "parent": "body",
+      "step": 6,
+      "x": 55,
+      "y": 217,
+      "w": 137,
+      "h": 158,
+      "visiblePixels": 4610,
+      "paddingPixels": 397,
+      "file": "parts/wingL.png"
+    },
+    {
+      "id": "wingR",
+      "name": "objects left 2",
+      "kind": "wing",
+      "pivot": [
+        376,
+        295
+      ],
+      "parent": "body",
+      "step": 6,
+      "x": 367,
+      "y": 217,
+      "w": 115,
+      "h": 150,
+      "visiblePixels": 3534,
+      "paddingPixels": 103,
+      "file": "parts/wingR.png"
+    },
+    {
+      "id": "mane",
+      "name": "back hair",
+      "kind": "back",
+      "pivot": [
+        277,
+        187
+      ],
+      "parent": "head",
+      "step": 6,
+      "x": 36,
+      "y": 193,
+      "w": 539,
+      "h": 412,
+      "visiblePixels": 2888,
+      "paddingPixels": 20770,
+      "file": "parts/mane.png"
+    },
+    {
+      "id": "flowL",
+      "name": "back hair right",
+      "kind": "back",
+      "pivot": [
+        214,
+        253
+      ],
+      "parent": "mane",
+      "step": 6,
+      "x": 43,
+      "y": 255,
+      "w": 181,
+      "h": 350,
+      "visiblePixels": 11576,
+      "paddingPixels": 6808,
+      "file": "parts/flowL.png"
+    },
+    {
+      "id": "flowR",
+      "name": "back hair left",
+      "kind": "back",
+      "pivot": [
+        350,
+        245
+      ],
+      "parent": "mane",
+      "step": 6,
+      "x": 328,
+      "y": 256,
+      "w": 296,
+      "h": 321,
+      "visiblePixels": 10562,
+      "paddingPixels": 9256,
+      "file": "parts/flowR.png"
+    },
+    {
+      "id": "gun",
+      "name": "objects left",
+      "kind": "gun",
+      "pivot": [
+        469,
+        895
+      ],
+      "parent": "seat",
+      "step": 9,
+      "x": 392,
+      "y": 21,
+      "w": 165,
+      "h": 932,
+      "visiblePixels": 40632,
+      "paddingPixels": 2536,
+      "file": "parts/gun.png"
+    },
+    {
+      "id": "berry",
+      "name": "objects left 3",
+      "kind": "charm",
+      "pivot": [
+        459,
+        394
+      ],
+      "parent": "gun",
+      "step": 3,
+      "x": 439,
+      "y": 381,
+      "w": 41,
+      "h": 65,
+      "visiblePixels": 619,
+      "paddingPixels": 0,
+      "file": "parts/berry.png"
+    },
+    {
+      "id": "hip",
+      "name": "bottomwear",
+      "kind": "leg",
+      "pivot": [
+        318,
+        565
+      ],
+      "parent": "body",
+      "step": 9,
+      "x": 210,
+      "y": 508,
+      "w": 275,
+      "h": 175,
+      "visiblePixels": 7941,
+      "paddingPixels": 6038,
+      "file": "parts/hip.png"
+    },
+    {
+      "id": "legR",
+      "name": "legwear_left",
+      "kind": "leg",
+      "pivot": [
+        408,
+        576
+      ],
+      "parent": "hip",
+      "step": 8,
+      "x": 382,
+      "y": 550,
+      "w": 113,
+      "h": 76,
+      "visiblePixels": 1562,
+      "paddingPixels": 1567,
+      "file": "parts/legR.png"
+    },
+    {
+      "id": "bootR",
+      "name": "footwear_left",
+      "kind": "leg",
+      "pivot": [
+        472,
+        620
+      ],
+      "parent": "legR",
+      "step": 8,
+      "x": 406,
+      "y": 570,
+      "w": 308,
+      "h": 474,
+      "visiblePixels": 34348,
+      "paddingPixels": 747,
+      "file": "parts/bootR.png"
+    },
+    {
+      "id": "legL",
+      "name": "legwear_right",
+      "kind": "leg",
+      "pivot": [
+        318,
+        603
+      ],
+      "parent": "hip",
+      "step": 8,
+      "x": 286,
+      "y": 576,
+      "w": 125,
+      "h": 113,
+      "visiblePixels": 3484,
+      "paddingPixels": 1100,
+      "file": "parts/legL.png"
+    },
+    {
+      "id": "bootL",
+      "name": "footwear_right",
+      "kind": "leg",
+      "pivot": [
+        404,
+        652
+      ],
+      "parent": "legL",
+      "step": 8,
+      "x": 277,
+      "y": 590,
+      "w": 208,
+      "h": 487,
+      "visiblePixels": 34209,
+      "paddingPixels": 0,
+      "file": "parts/bootL.png"
+    },
+    {
+      "id": "body",
+      "name": "topwear",
+      "kind": "body",
+      "pivot": [
+        303,
+        496
+      ],
+      "parent": null,
+      "step": 6,
+      "x": 153,
+      "y": 246,
+      "w": 338,
+      "h": 362,
+      "visiblePixels": 29009,
+      "paddingPixels": 19498,
+      "file": "parts/body.png"
+    },
+    {
+      "id": "neck",
+      "name": "neck",
+      "kind": "body",
+      "pivot": [
+        277,
+        298
+      ],
+      "parent": "body",
+      "step": 4,
+      "x": 225,
+      "y": 236,
+      "w": 130,
+      "h": 144,
+      "visiblePixels": 3573,
+      "paddingPixels": 1133,
+      "file": "parts/neck.png"
+    },
+    {
+      "id": "armL",
+      "name": "handwear_right",
+      "kind": "arm",
+      "pivot": [
+        185,
+        330
+      ],
+      "parent": "body",
+      "step": 7,
+      "x": 136,
+      "y": 306,
+      "w": 96,
+      "h": 193,
+      "visiblePixels": 4253,
+      "paddingPixels": 1856,
+      "file": "parts/armL.png"
+    },
+    {
+      "id": "armR",
+      "name": "handwear_left",
+      "kind": "arm",
+      "pivot": [
+        358,
+        327
+      ],
+      "parent": "body",
+      "step": 7,
+      "x": 338,
+      "y": 295,
+      "w": 95,
+      "h": 170,
+      "visiblePixels": 3679,
+      "paddingPixels": 473,
+      "file": "parts/armR.png"
+    },
+    {
+      "id": "sleeveR",
+      "name": "handwear_left 2",
+      "kind": "arm",
+      "pivot": [
+        424,
+        438
+      ],
+      "parent": "armR",
+      "step": 6,
+      "x": 348,
+      "y": 409,
+      "w": 111,
+      "h": 135,
+      "visiblePixels": 4758,
+      "paddingPixels": 977,
+      "file": "parts/sleeveR.png"
+    },
+    {
+      "id": "sleeveL",
+      "name": "handwear_right 2",
+      "kind": "arm",
+      "pivot": [
+        189,
+        497
+      ],
+      "parent": "armL",
+      "step": 6,
+      "x": 143,
+      "y": 451,
+      "w": 196,
+      "h": 104,
+      "visiblePixels": 8934,
+      "paddingPixels": 785,
+      "file": "parts/sleeveL.png"
+    },
+    {
+      "id": "hands",
+      "name": "handwear_right 3",
+      "kind": "arm",
+      "pivot": [
+        352,
+        508
+      ],
+      "parent": "sleeveL",
+      "step": 4,
+      "x": 301,
+      "y": 452,
+      "w": 116,
+      "h": 114,
+      "visiblePixels": 4855,
+      "paddingPixels": 0,
+      "file": "parts/hands.png"
+    },
+    {
+      "id": "head",
+      "name": "face",
+      "kind": "head",
+      "pivot": [
+        278,
+        261
+      ],
+      "parent": "neck",
+      "step": 3,
+      "x": 197,
+      "y": 161,
+      "w": 151,
+      "h": 133,
+      "visiblePixels": 4502,
+      "paddingPixels": 3951,
+      "file": "parts/head.png"
+    },
+    {
+      "id": "blush",
+      "name": "cheeks",
+      "x": 216,
+      "y": 204,
+      "w": 122,
+      "h": 60,
+      "pivot": [
+        277,
+        234
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/blush.png"
+    },
+    {
+      "id": "eyeL",
+      "name": "eyewhite right",
+      "x": 236,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        255,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/eyeL.png"
+    },
+    {
+      "id": "irisL",
+      "name": "irides right",
+      "x": 236,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        255,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/irisL.png"
+    },
+    {
+      "id": "diskL",
+      "name": "full iris right",
+      "x": 236,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        255,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/diskL.png"
+    },
+    {
+      "id": "lashL",
+      "name": "eyelash right",
+      "x": 236,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        255,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/lashL.png"
+    },
+    {
+      "id": "lidL",
+      "name": "closed eyelid right",
+      "x": 236,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        255,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lidL.png"
+    },
+    {
+      "id": "browL",
+      "name": "eyebrow right",
+      "x": 244,
+      "y": 195,
+      "w": 19,
+      "h": 16,
+      "pivot": [
+        253.5,
+        203
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/browL.png"
+    },
+    {
+      "id": "eyeR",
+      "name": "eyewhite left",
+      "x": 283,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        302,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/eyeR.png"
+    },
+    {
+      "id": "irisR",
+      "name": "irides left",
+      "x": 283,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        302,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/irisR.png"
+    },
+    {
+      "id": "diskR",
+      "name": "full iris left",
+      "x": 283,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        302,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/diskR.png"
+    },
+    {
+      "id": "lashR",
+      "name": "eyelash left",
+      "x": 283,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        302,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/lashR.png"
+    },
+    {
+      "id": "lidR",
+      "name": "closed eyelid left",
+      "x": 283,
+      "y": 203,
+      "w": 38,
+      "h": 36,
+      "pivot": [
+        302,
+        221
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lidR.png"
+    },
+    {
+      "id": "browR",
+      "name": "eyebrow left",
+      "x": 296,
+      "y": 195,
+      "w": 18,
+      "h": 16,
+      "pivot": [
+        305,
+        203
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/browR.png"
+    },
+    {
+      "id": "mouth",
+      "name": "mouth close",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": false,
+      "file": "parts/mouth.png"
+    },
+    {
+      "id": "lip_joy",
+      "name": "joy",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_joy.png"
+    },
+    {
+      "id": "lip_surprised",
+      "name": "surprised",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_surprised.png"
+    },
+    {
+      "id": "lip_worry",
+      "name": "worry",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_worry.png"
+    },
+    {
+      "id": "lip_shy",
+      "name": "shy",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_shy.png"
+    },
+    {
+      "id": "lip_sleepy",
+      "name": "sleepy",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_sleepy.png"
+    },
+    {
+      "id": "lip_wink",
+      "name": "wink",
+      "x": 258,
+      "y": 240,
+      "w": 41,
+      "h": 27,
+      "pivot": [
+        278.5,
+        253.5
+      ],
+      "parent": "head",
+      "step": 2,
+      "runtimeOnly": true,
+      "file": "parts/lip_wink.png"
+    },
+    {
+      "id": "ripple",
+      "name": "front hair side right 2",
+      "kind": "hair",
+      "pivot": [
+        213,
+        264
+      ],
+      "parent": "head",
+      "step": 5,
+      "x": 49,
+      "y": 253,
+      "w": 216,
+      "h": 270,
+      "visiblePixels": 10641,
+      "paddingPixels": 460,
+      "file": "parts/ripple.png"
+    },
+    {
+      "id": "sideL",
+      "name": "front hair side right",
+      "kind": "hair",
+      "pivot": [
+        219,
+        186
+      ],
+      "parent": "head",
+      "step": 4,
+      "x": 162,
+      "y": 198,
+      "w": 96,
+      "h": 95,
+      "visiblePixels": 2545,
+      "paddingPixels": 320,
+      "file": "parts/sideL.png"
+    },
+    {
+      "id": "sideR",
+      "name": "front hair side left",
+      "kind": "hair",
+      "pivot": [
+        336,
+        192
+      ],
+      "parent": "head",
+      "step": 4,
+      "x": 300,
+      "y": 147,
+      "w": 90,
+      "h": 162,
+      "visiblePixels": 4353,
+      "paddingPixels": 644,
+      "file": "parts/sideR.png"
+    },
+    {
+      "id": "fringe",
+      "name": "front hair",
+      "kind": "fringe",
+      "pivot": [
+        274,
+        133
+      ],
+      "parent": "head",
+      "step": 3,
+      "x": 180,
+      "y": 104,
+      "w": 174,
+      "h": 144,
+      "visiblePixels": 11835,
+      "paddingPixels": 0,
+      "file": "parts/fringe.png"
+    },
+    {
+      "id": "earring",
+      "name": "headwear left",
+      "kind": "charm",
+      "pivot": [
+        319,
+        238
+      ],
+      "parent": "head",
+      "step": 3,
+      "x": 307,
+      "y": 228,
+      "w": 24,
+      "h": 43,
+      "visiblePixels": 130,
+      "paddingPixels": 0,
+      "file": "parts/earring.png"
+    }
+  ]
+}

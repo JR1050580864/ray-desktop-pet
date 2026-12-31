@@ -1,4 +1,4 @@
-/* Authoring export for the four registered Live2D layer sets. No inference,
+/* Authoring export for the registered Live2D layer sets. No inference,
  * network access or extra resources required.  See masks.js for the landmarks.
  */
 const fs = require('node:fs'),
@@ -13,7 +13,9 @@ const ids = process.argv
   .slice(2)
   .filter((a) => a !== '--check')
   .map((a) => a.toUpperCase());
-for (const id of ids) if (!Object.hasOwn(configs, id)) throw Error('Expected A, B, C or D');
+// The isolated D9 rebuild only copies the original modules.
+if (!ids.length || ids.includes('E')) Object.assign(configs, require('./masks-e.cjs').configs);
+for (const id of ids) if (!Object.hasOwn(configs, id)) throw Error('Expected A, B, C, D or E');
 function publish(filename, data) {
   if (checkOnly) {
     if (!fs.readFileSync(filename).equals(Buffer.from(data))) throw Error('Rebuild differs from ' + filename);
@@ -24,15 +26,16 @@ function publish(filename, data) {
 const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
 function exportRig(key, cfg) {
   const d = key === 'D',
-    scale = d ? 1.5 : 1;
-  const src = d ? 'D-晴湾逐浪-正面立绘.png' : '00-莱伊选装对照.png';
+    scale = d ? 1.5 : cfg.unit || 1;
+  const sheet = Boolean(cfg.src);
+  const src = cfg.src || (d ? 'D-晴湾逐浪-正面立绘.png' : '00-莱伊选装对照.png');
   const source = PNG.sync.read(fs.readFileSync(path.join(sourceDir, src)));
-  if (source.width !== (d ? 1024 : 1536) || source.height !== (d ? 1536 : 1024))
+  if (!sheet && (source.width !== (d ? 1024 : 1536) || source.height !== (d ? 1536 : 1024)))
     throw Error('Source dimensions changed. Review masks.js before rebuilding ' + key);
   const w = 500 * scale,
     h = 980 * scale,
     ox = cfg.center - w / 2,
-    oy = -8 * scale,
+    oy = sheet ? 0 : -8 * scale,
     n = w * h;
   const matte = Buffer.alloc(4 * n),
     owner = new Uint8Array(n),
@@ -55,6 +58,12 @@ function exportRig(key, cfg) {
         for (let x = Math.round(xs[j]); x < Math.round(xs[j + 1]); x++) draw(px(x, y), x, y);
     }
   }
+  const queue = new Int32Array(n), seen = new Uint8Array(n);
+  const around = [1, -1, w, -w, w - 1, w + 1, -w + 1, -w - 1];
+  if (sheet) require('./sheets-e.cjs').project(key, source).copy(matte);
+  else extractOriginal();
+
+  function extractOriginal() {
   // The left and right soles have a soft ground shadow baked into the source.
   // Limit the matte at the contact contour, before extracting the character.
   const ground = d ? 1372 : 925;
@@ -178,8 +187,7 @@ function exportRig(key, cfg) {
     }
   // Connected background gaps between thin locks of hair are retained;
   // isolated off-white textile highlights surrounded by the subject are opaque.
-  const queue = new Int32Array(n),
-    seen = new Uint8Array(n);
+
   for (let j = 0; j < n; j++) {
     if (seen[j]) continue;
     const fg = matte[4 * j + 3] > 0;
@@ -261,6 +269,7 @@ function exportRig(key, cfg) {
     for (let c = 0; c < 3; c++) matte[a + c] = clamp(bg[c] + (matte[a + c] - bg[c]) / alpha);
     matte[a + 3] = clamp(alpha * 255);
   }
+  }
   const layers = [];
   const names = {};
 
@@ -293,7 +302,7 @@ function exportRig(key, cfg) {
   }
   part('legL', 'legwear_right', null, P.legL, cfg.legs, 11);
   part('legR', 'legwear_left', null, P.legR, cfg.right, 11);
-  const lower = d ? 900 : 749;
+  const lower = sheet ? 909 : d ? 900 : 749;
   for (let y = lower; y < cfg.footY; y++)
     for (let x = cfg.min; x < cfg.max; x++) {
       const i = px(x, y);
@@ -309,13 +318,13 @@ function exportRig(key, cfg) {
   part('skirt', 'bottomwear', 'body', P.skirt, cfg.skirt, 8);
   part('armL', 'handwear_right', 'body', P.armL, cfg.armL, 5);
   part('armR', 'handwear_left', 'body', P.armR, cfg.armR, 5);
-  part('tie', 'objects 3', 'skirt', P.tie, cfg.decoration, 0);
+  part('tie', 'objects 3', sheet ? 'body' : 'skirt', P.tie, cfg.decoration, 0);
   part(
     'earL',
     'ears_right',
     'head',
     [ax, ay],
-    [ax - 78 * scale, 0, ax + 15 * scale, 0, ...cfg.earL.slice(6, 10), ax - 76 * scale, ay + 9 * scale],
+    sheet ? cfg.earL : [ax - 78 * scale, 0, ax + 15 * scale, 0, ...cfg.earL.slice(6, 10), ax - 76 * scale, ay + 9 * scale],
     5,
   );
   part(
@@ -323,7 +332,7 @@ function exportRig(key, cfg) {
     'ears_left',
     'head',
     [bx, by],
-    [
+    sheet ? cfg.earR : [
       ...cfg.earR.slice(0, 2),
       bx - 18 * scale,
       by - 30 * scale,
@@ -349,6 +358,13 @@ function exportRig(key, cfg) {
       piv = [x, y + scale];
     part('eye' + side, 'eyewhite ' + s, 'head', piv, poly, 0);
     const white = names['eye' + side];
+    if (cfg['iris' + side] && cfg['lash' + side]) {
+      part('iris' + side, 'irides ' + s, 'eye' + side, piv, cfg['iris' + side], 0,
+        (_x, _y, i) => owner[i] === white);
+      part('lash' + side, 'eyelash ' + s, 'eye' + side, piv, cfg['lash' + side], 0,
+        (_x, _y, i) => owner[i] === white);
+      continue;
+    }
     part('iris' + side, 'irides ' + s, 'eye' + side, piv, poly, 0, (xx, yy, i) => {
       if (owner[i] !== white) return false;
       const u = (xx + 0.5 - x) / (6.8 * scale),
@@ -370,6 +386,12 @@ function exportRig(key, cfg) {
     rect(mx - 6 * scale, my - 2 * scale, mx + 6 * scale, my + 3 * scale),
     0,
   );
+  if (sheet) {
+    const masks = require('./masks-e.cjs');
+    masks.refine(owner, names, matte, w);
+    masks.islands(owner, names, w, queue, seen);
+  } else refineOriginal();
+  function refineOriginal() {
   // Recover ownership of slivers enclosed by garment contours. None of
   // the rear locks should contain a piece of shin, sleeve, skirt or heel.
   // Nearby berry-red pixels act as hair seeds; all other residual pixels vote for
@@ -422,7 +444,7 @@ function exportRig(key, cfg) {
   }
   // Small fringe components should follow their enclosing layer. Preserve
   // detached accessories intentionally and consolidate only residual seams.
-  const around = [1, -1, w, -w, w - 1, w + 1, -w + 1, -w - 1];
+
   seen.fill(0);
   for (let j = 0; j < n; j++) {
     const rank = owner[j];
@@ -490,6 +512,7 @@ function exportRig(key, cfg) {
     }
   }
   require('./refine-panels')({ key, w, h, ox, oy, center, matte, owner, names, paint, scale });
+  }
   const eyeRanks = layers.filter((p) => /^(eye|iris|lash)/.test(p.id)).map((p) => p.rank);
   const faceRanks = new Set([...eyeRanks, names.mouth]);
   // Dilate concealed lower layers ONLY below opaque parts, retaining the
@@ -544,6 +567,13 @@ function exportRig(key, cfg) {
         for (let step of neighbours) {
           const j = i + step;
           if (labels[j] || owner[j] <= rank || matte[j * 4 + 3] !== 255) continue;
+          if (sheet && id.startsWith('hairBack') && Math.floor(j / w) > 911) continue;
+          if (sheet && id.startsWith('arm') && Math.floor(j / w) < 346) continue;
+          if (sheet && id === 'body') {
+            const row = Math.floor(j / w), radius = Math.abs(j % w - center);
+            if ((row < 331 && radius > 28) || (row < 348 && radius > 43)) continue;
+          }
+          if (sheet && id === 'skirt' && Math.abs(j % w - center) > 134) continue;
           if (id === 'head' && Math.floor(j / w) + oy > my + 14 * scale) continue;
           labels[j] = labels[i];
           queue[end++] = j;
@@ -551,7 +581,7 @@ function exportRig(key, cfg) {
       }
     }
     const { extend, bridges } = require('./extend-fabric');
-    if (bridges[key][id])
+    if (bridges[key]?.[id])
       paint(bridges[key][id], (i) => {
         if (owner[i] > rank && matte[i * 4 + 3] === 255 && !labels[i]) labels[i] = -2;
       });
@@ -676,7 +706,10 @@ function exportRig(key, cfg) {
       top: y0,
       imageData: { width, height, data: new Uint8ClampedArray(data) },
     });
-    out.push({ id, name, file, x: x0, y: y0, w: width, h: height, pivot, parent, visiblePixels: count });
+    // Tessellate the shoulder-to-tank transition and waistband at the same
+    // finer pitch. Step is expressed in solver units, not source pixels.
+    const detail = sheet && /^(arm[LR]|body|skirt)$/.test(id) ? { step: 7 } : {};
+    out.push({ id, name, file, x: x0, y: y0, w: width, h: height, pivot, parent, visiblePixels: count, ...detail });
   }
   const psd = {
     width: w,
@@ -693,6 +726,8 @@ function exportRig(key, cfg) {
     height: h,
     source: '../../莱伊设定/' + src,
     sourceOrigin: [ox, oy],
+    ...(sheet && {sourceTransform: require('./sheets-e.cjs').sheets[key].scale,
+      sheetOrigin: require('./sheets-e.cjs').sheets[key].origin, canvasOrigin: [center,require('./sheets-e.cjs').sheets[key].top]}),
     footY: cfg.footY - oy,
     eyeLine: (ely + ery) * 0.5 - oy,
     layers: out,

@@ -1,0 +1,355 @@
+{
+  "id": "Chen",
+  "source": "75384845EAE66E4E85CA9DA4668939B4D9C30282CA530F426F98EFD7DD8A9868",
+  "psd": "ce8585f1d13208453381fbc434592e17abec03c19b41452e7f79c84f2e372cc0",
+  "wasm": "395f9e7228d22bb15f16b8278d4a16fb71493b79ee11218cc782d0373686519b",
+  "compiler": "4.1.3",
+  "canvas": {
+    "width": 1024,
+    "height": 1536
+  },
+  "layers": 38,
+  "drawables": 38,
+  "deformers": 32,
+  "parameters": 55,
+  "atlasPages": 1,
+  "meshSpacing": 16,
+  "vertices": 2584,
+  "triangles": 3623,
+  "physicsGroups": 12,
+  "clips": [
+    "motion_1",
+    "motion_2",
+    "motion_3",
+    "motion_4",
+    "Watch"
+  ],
+  "expressions": [
+    "smile",
+    "sad",
+    "angry",
+    "surprised",
+    "shy",
+    "sleepy",
+    "gloom"
+  ],
+  "probes": {
+    "EyeLOpen": {
+      "value": 0,
+      "maxComponentPx": 12.13614,
+      "closedAlpha": 0,
+      "closedIrisAlpha": 0
+    },
+    "EyeROpen": {
+      "value": 0,
+      "maxComponentPx": 12.29497,
+      "closedAlpha": 0,
+      "closedIrisAlpha": 0
+    },
+    "EyeBallX": {
+      "value": 0.7,
+      "maxComponentPx": 2.90497
+    },
+    "EyeBallY": {
+      "value": -0.6,
+      "maxComponentPx": 1.82123
+    },
+    "AngleX": {
+      "value": 8,
+      "maxComponentPx": 6.95685
+    },
+    "AngleY": {
+      "value": -6,
+      "maxComponentPx": 4.82329
+    },
+    "BrowLY": {
+      "value": 0.6,
+      "maxComponentPx": 3.82368
+    },
+    "BrowRY": {
+      "value": 0.6,
+      "maxComponentPx": 3.58377
+    },
+    "BodyAngleX": {
+      "value": 4,
+      "maxComponentPx": 9.22153
+    },
+    "Breath": {
+      "value": 1,
+      "maxComponentPx": 10.30103
+    },
+    "MouthForm": {
+      "value": 0.5,
+      "maxComponentPx": 1.62674
+    },
+    "ArmLSwing": {
+      "value": 0.7,
+      "maxComponentPx": 6.21896
+    },
+    "ArmRSwing": {
+      "value": 0.7,
+      "maxComponentPx": 6.73898
+    }
+  },
+  "dynamics": {
+    "frontHair": {
+      "peakPx": 2.1868,
+      "after2_5sPx": 0.00006,
+      "after4_83sPx": 0
+    },
+    "tail": {
+      "peakPx": 18.70755,
+      "after2_5sPx": 0.00394,
+      "after4_83sPx": 0.00003
+    }
+  },
+  "topology": {
+    "ArtMeshHeadwearL": {
+      "vertices": 62,
+      "triangles": 86
+    },
+    "ArtMeshHeadwearR": {
+      "vertices": 71,
+      "triangles": 101
+    },
+    "ArtMeshFrontHair": {
+      "vertices": 67,
+      "triangles": 92
+    },
+    "ArtMeshFrontHairL": {
+      "vertices": 110,
+      "triangles": 149
+    },
+    "ArtMeshFrontHairR": {
+      "vertices": 89,
+      "triangles": 130
+    },
+    "ArtMeshMouthClose": {
+      "vertices": 12,
+      "triangles": 13
+    },
+    "ArtMeshEyebrowL": {
+      "vertices": 13,
+      "triangles": 14
+    },
+    "ArtMeshEyelashL": {
+      "vertices": 14,
+      "triangles": 15
+    },
+    "ArtMeshIridesL": {
+      "vertices": 10,
+      "triangles": 11
+    },
+    "ArtMeshEyewhiteL": {
+      "vertices": 17,
+      "triangles": 18
+    },
+    "ArtMeshEyebrowR": {
+      "vertices": 10,
+      "triangles": 10
+    },
+    "ArtMeshEyelashR": {
+      "vertices": 19,
+      "triangles": 21
+    },
+    "ArtMeshIridesR": {
+      "vertices": 11,
+      "triangles": 11
+    },
+    "ArtMeshEyewhiteR": {
+      "vertices": 18,
+      "triangles": 20
+    },
+    "ArtMeshFace": {
+      "vertices": 86,
+      "triangles": 138
+    },
+    "ArtMeshHandwearL": {
+      "vertices": 77,
+      "triangles": 114
+    },
+    "ArtMeshHandwearR": {
+      "vertices": 79,
+      "triangles": 113
+    },
+    "ArtMeshHandwearL2": {
+      "vertices": 93,
+      "triangles": 148
+    },
+    "ArtMeshHandwearR2": {
+      "vertices": 94,
+      "triangles": 144
+    },
+    "ArtMeshHandwearL3": {
+      "vertices": 63,
+      "triangles": 87
+    },
+    "ArtMeshHandwearR3": {
+      "vertices": 63,
+      "triangles": 89
+    },
+    "ArtMeshObjectsL": {
+      "vertices": 41,
+      "triangles": 42
+    },
+    "ArtMeshObjectsR": {
+      "vertices": 92,
+      "triangles": 136
+    },
+    "ArtMeshTopwear": {
+      "vertices": 98,
+      "triangles": 153
+    },
+    "ArtMeshBottomwear": {
+      "vertices": 52,
+      "triangles": 63
+    },
+    "ArtMeshTopwear2": {
+      "vertices": 79,
+      "triangles": 114
+    },
+    "ArtMeshNeck": {
+      "vertices": 53,
+      "triangles": 82
+    },
+    "ArtMeshBottomwear2": {
+      "vertices": 122,
+      "triangles": 172
+    },
+    "ArtMeshFootwearL": {
+      "vertices": 92,
+      "triangles": 142
+    },
+    "ArtMeshFootwearR": {
+      "vertices": 78,
+      "triangles": 116
+    },
+    "ArtMeshLegwearL": {
+      "vertices": 59,
+      "triangles": 80
+    },
+    "ArtMeshLegwearR": {
+      "vertices": 69,
+      "triangles": 101
+    },
+    "ArtMeshBottomwear3": {
+      "vertices": 152,
+      "triangles": 202
+    },
+    "ArtMeshBottomwear4": {
+      "vertices": 130,
+      "triangles": 179
+    },
+    "ArtMeshBottomwear5": {
+      "vertices": 69,
+      "triangles": 78
+    },
+    "ArtMeshBackHairL": {
+      "vertices": 70,
+      "triangles": 104
+    },
+    "ArtMeshBackHairR": {
+      "vertices": 148,
+      "triangles": 197
+    },
+    "ArtMeshTail": {
+      "vertices": 102,
+      "triangles": 138
+    }
+  },
+  "binding": {
+    "error_count": 0,
+    "warning_count": 0,
+    "degenerate_triangles": 0,
+    "inverted_triangles": 0,
+    "unbound_parameters": 0,
+    "inactive_physics_groups": 0,
+    "saturated_physics_groups": 0
+  },
+  "warnings": [
+    "检测到同名图层：back hair, bottomwear rear, legwear, footwear, bottomwear, topwear；已通过稳定图层 ID 区分。",
+    "生成模型：以下 ID 含有 Cubism 允许的字母、数字和下划线以外的字符：parameter modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353a4",
+    "生成模型：缺少方向尺寸校验所需变形器 DeformBodyXY",
+    "生成模型：缺少方向尺寸校验所需变形器 DeformBodyZBreath",
+    "生成模型：缺少方向尺寸校验所需变形器 DeformHeadContainer",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m23:636861696e2d706172616d657465723a416e696d616c5461696c3a363a7461696c23303a31, ",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m23:636861696e2d706172616d657465723a416e696d616c5461696c3a363a7461696c23303a32, ",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m23:636861696e2d706172616d657465723a416e696d616c5461696c3a363a7461696c23303a33, ",
+    "MOC3：UnsupportedChange(category=Parameter, subject=modifier:m23:636861696e2d706172616d657465723a416e696d616c5461696c3a363a7461696c23303a59, ",
+    "MOC3：UnsupportedChange(category=Part, subject=modifier:m1:7368617265642f706172743a50617274486561644163636573736f72696573, reason=IdTruncated",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d426f64795859, reason=IdTruncated(r",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d426f64794c65616e, reason=IdTruncat",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d426f64795a427265617468, reason=IdT",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d48656164526f746174696f6e, reason=I",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d48656164436f6e7461696e6572, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f4865616477656172, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d4861697246726f6e74466f6c6c6f77, re",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d4861697246726f6e7450687973696373, ",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f46726f6e7448616972536964",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m7:7368617265642f6465666f726d65723a536f75726365436861696e3a46726f6e743a31333a6672",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d466163654e696e65506f7365, reason=I",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d4d6f7574685368617065426f7468, reas",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d42726f7773, reason=IdTruncated(rec",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d42726f7753686170654c, reason=IdTru",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d42726f77536861706552, reason=IdTru",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d45796573, reason=IdTruncated(recor",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d45796553686170654c, reason=IdTrunc",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d4972697350726573657276654c, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d45796547617a654c, reason=IdTruncat",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d457965536861706552, reason=IdTrunc",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d49726973507265736572766552, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d45796547617a6552, reason=IdTruncat",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d46616365436f6e746f7572, reason=IdT",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d486169724261636b466f6c6c6f77, reas",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d486169724261636b50687973696373, re",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f4261636b48616972, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f48616e6477656172, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f4f626a65637473, reason=I",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m23:7368617265642f6465666f726d65723a536f75726365436861696e3a416e696d616c5461696c3",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d4c656773, reason=IdTruncated(recor",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f466f6f7477656172, reason",
+    "MOC3：UnsupportedChange(category=Deformer, subject=modifier:m1:7368617265642f6465666f726d65723a4465666f726d506169725f4c656777656172, reason=I",
+    "MOC3 回读后的 参数 不一致；缺少=[modifier:m7:636861696e2d706172616d657465723a46726f6e743a31333a66726f6e7420686169722333353a4c31, modifier:m7:636861696e2",
+    "MOC3 回读后的 变形器 不一致；缺少=[modifier:m1:7368617265642f6465666f726d65723a4465666f726d426f64795859, modifier:m1:7368617265642f6465666f726d65723a4465",
+    "MOC3 回读：缺少方向尺寸校验所需变形器 DeformBodyXY",
+    "MOC3 回读：缺少方向尺寸校验所需变形器 DeformBodyZBreath",
+    "MOC3 回读：缺少方向尺寸校验所需变形器 DeformHeadContainer",
+    "CMO3：UnsupportedChange(category=Document, subject=null, reason=AtlasPageNotRecomposed)",
+    "CMO3 回读：缺少方向尺寸校验所需变形器 DeformBodyXY",
+    "CMO3 回读：缺少方向尺寸校验所需变形器 DeformBodyZBreath",
+    "CMO3 回读：缺少方向尺寸校验所需变形器 DeformHeadContainer"
+  ],
+  "files": {
+    "Chen.psd2live.json": "8afd0f7ca1f369f6e02278a2ccfae79a5bb08877f9a5577751a37de8d0151145",
+    "Chen.binding.json": "33191204a4e009c6511640faf9d65353f419eb3af8b9265eeb2ac9c950ae2e65",
+    "Chen.p2l": "7ac11c984f91d145f4fd94949d3f5ddc8ea473169094b125e14e95b7a459e09f",
+    "Chen.cmo3": "a05c716c6f487addad42cd7404dd8fa96d90b5974bd52ea8e6903b76aef17771",
+    "Chen.can3": "9c9efd242c80a2c22240af78ddcafa8954dba2ab3bf26b49f5a715d5531603c5",
+    "Chen.model3.json": "2c8f394b928085f04f498b66260e7a8087e3a0a399d8b13984846606e01ae9a7",
+    "Chen.moc3": "0a38372382c214075ca215aec32c5189bd74a84461daffa6617585b6bfc4440a",
+    "Chen.4096/texture_00.png": "82105f280ccfd59f3a4389d3a65e08c595435c002652202dd1c5d1ab75fccad6",
+    "Chen.cdi3.json": "1bf67482c06eed124e7e126537a644da23d063fb2d5d9ef65b3fb2a20d4eda99",
+    "Chen.physics3.json": "a9e0cb56b98397d63905f3176050ba3055367d7ac1b7996bf037a5d3544b51bd",
+    "Chen.idle2.motion3.json": "0cfbc087ed41b155eaecfaa4947dbb8d721c93113e8b5df50c00e2b008f577b1",
+    "Chen.watch.motion3.json": "375dff5976ad41b9b16e52f5050f2c5d1de149a58ea012a20b52cf33c681dcef",
+    "Chen.blink2.motion3.json": "fc123c5a85bcaf1e34371c08d80909e2a39c75e344c9d04676e3ace384d2a0d0",
+    "Chen.nod2.motion3.json": "7a5eb9a5d9ff056b7226c20b73afecf0127d89f0d62721ba549f0e720d584a53",
+    "Chen.shake2.motion3.json": "c7a8f9c799f595f8bcb2ee48b17d01955b86634e49aade164620ecb7daa3717f",
+    "Chen.smile.exp3.json": "e24bce6394e5e5bf572689424e92744a8446b1b0dc148d8239f380942d08a33c",
+    "Chen.sad.exp3.json": "1d5ef618a98fb3cb777e60437c2835fb3a706b3d4c2f6d0eb61da159c4406a90",
+    "Chen.angry.exp3.json": "f24fe5c0fbecc65072179b1518c56498fd758967fc4dd1045ed3e884f179d7b1",
+    "Chen.surprised.exp3.json": "b434f4ebdc6000beb076722c3cd6ca67d84cc20963b9ebc251fd673a04c2a51f",
+    "Chen.shy.exp3.json": "2a14ebda9e8cf58b4d6d550ae21be9fe1c41015299906857382b0835197b120e",
+    "Chen.sleepy.exp3.json": "99cfeab903a1cf663e4107f97ea42a9accfe9127722a8541c4acb54932ca95e5",
+    "Chen.gloom.exp3.json": "ac26d67b03622b45987c092e64ae7f78565eb94c6d930374c7464d665d9926c5",
+    "Chen.p2lrt.report.json": "5ed004cbb037964f3a947b00d80980e39986c920633a7bb1349c36ed24414922",
+    "Chen.p2lrt": "8f19242d1272ec86b7236e9b230a6160a0a22f2a72aa705318ced341352f772e"
+  }
+}

@@ -4,12 +4,13 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {createHash} = require('node:crypto')
 const [, , id, staging, sourceHash] = process.argv
-assert.match(id, /^[ABCD]$/)
+assert.match(id, /^[ABCDE]$/)
 const folder = path.resolve(staging || path.join(__dirname, id, 'export'))
 const sha = data => createHash('sha256').update(data).digest('hex')
 const psd = sha(fs.readFileSync(path.join(__dirname, id, id + '.psd')))
 const audit = path.join(folder, id + '.audit.json')
 const previous = staging ? null : JSON.parse(fs.readFileSync(audit, 'utf8'))
+if (previous) assert.equal(previous.id, id)
 assert.equal(psd, previous ? previous.psd : sourceHash.toLowerCase(), id + ' PSD changed. Run export.ps1 again.')
 const hashes = {}
 function read(file, magic) {
@@ -26,6 +27,8 @@ const ref = json(id + '.model3.json').FileReferences
 const params = json(ref.DisplayInfo).Parameters.map(p => p.Id)
 const phy = json(ref.Physics)
 const p2l = json(id + '.p2lrt.report.json')
+assert.equal(meta.model, id)
+assert.deepEqual(p2l.files, [id + '.p2lrt'])
 assert.equal(p2l.compiler, '4.1.3')
 assert.deepEqual(p2l.losses, [])
 assert.equal(read(ref.Moc, 'MOC3')[4], meta.mocVersion)
@@ -67,7 +70,9 @@ const list = type => Array.from({length: api['p2l_' + type + '_count'](rig)},
 const ids = list('parameter'), meshes = list('mesh')
 assert.deepEqual([...ids].sort(), [...params].sort())
 assert.equal(meshes.length, meta.summary.drawables)
-assert.deepEqual(meshes, require('./seams.baseline.json')[id].meshNames, 'Rig ArtMesh names/order changed')
+// C and E use the 23-mesh layout with no hanging tails.
+const layout = id === 'E' ? 'C' : id
+assert.deepEqual(meshes, require('./seams.baseline.json')[layout].meshNames, 'Rig ArtMesh names/order changed')
 assert.equal(list('clip').length, motions.length)
 assert.equal(list('expression').length, ref.Expressions.length)
 api.p2l_behaviors(rig, 0)

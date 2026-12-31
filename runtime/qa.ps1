@@ -1,6 +1,8 @@
 param([ValidateSet("2D","3D","all","movie","compare","smoke","turn","trace")] [string]$Mode="all")
 $ErrorActionPreference = 'Stop'
-$bin = Join-Path $PSScriptRoot 'node_modules\electron\dist\electron.exe'
+$encodedPath = & node (Join-Path $PSScriptRoot 'engine.cjs') --path64
+if ($LASTEXITCODE -or -not $encodedPath) { throw 'Could not resolve Electron' }
+$bin = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encodedPath))
 $arguments = @('.', '--qa')
 if ($Mode -in @('movie','compare','smoke','turn','trace')) { $arguments = @('.', "--$Mode") }
 elseif ($Mode -ne 'all') { $arguments += "--only=$Mode" }

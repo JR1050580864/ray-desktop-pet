@@ -7,4 +7,10 @@ if not exist "%RAYROOT%\node_modules\electron\dist\electron.exe" (
   pause
   exit /b 1
 )
-start "" "%RAYROOT%\node_modules\electron\dist\electron.exe" "%RAYROOT%" --2d
+where.exe node.exe >nul 2>nul
+if errorlevel 1 (
+  start "" "%RAYROOT%\node_modules\electron\dist\electron.exe" "%RAYROOT%" --2d
+) else (
+  node.exe "%RAYROOT%\engine.cjs"
+  if errorlevel 1 pause
+)

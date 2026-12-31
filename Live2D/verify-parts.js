@@ -12,13 +12,25 @@ initializeCanvas(
   (width, height) => ({ width, height, data: new Uint8ClampedArray(4 * width * height) }),
 );
 const digest = (data) => createHash('sha256').update(data).digest('hex');
-const names = ['A', 'B', 'C', 'D'];
+const names = ['A', 'B', 'C', 'D', 'E'];
 const report = {};
 for (const id of names) {
   const rig = JSON.parse(fs.readFileSync(id + '/rig.json', 'utf8'));
+  assert.equal(rig.id, id);
   const { width, height, layers } = rig;
   const base = fs.readFileSync(id + '/' + rig.source);
-  const source = PNG.sync.read(base);
+  // E uses a native-resolution crop of the approved portrait. Check both
+  // the registered matte and the original texels without any resampling.
+  const original = PNG.sync.read(base);
+  if (id === 'E') {
+    assert.deepEqual([width,height], [750,1470]);
+    assert.deepEqual(rig.sheetOrigin, [515,10]);
+    assert.deepEqual(rig.canvasOrigin, [375,26]);
+    assert.equal(rig.sourceTransform, 1);
+  }
+  const source = rig.sourceTransform
+    ? { width, height, data: require('./sheets-e.cjs').project(id, original) }
+    : original;
   const bytes = fs.readFileSync(id + '/' + id + '.psd');
   const model = readPsd(bytes, { useImageData: true, skipThumbnail: true });
   const png = PNG.sync.read(fs.readFileSync(id + '/full.png'));
@@ -85,7 +97,16 @@ for (const id of names) {
     if (!composite[p + 3]) continue;
     pixels++;
     if (same) unchanged++;
-    if (composite[p + 3] === 255) opaque++;
+    if (composite[p + 3] === 255) {
+      opaque++;
+      if (id === 'E') {
+        const x = i % width + rig.sheetOrigin[0] - rig.canvasOrigin[0];
+        const y = Math.floor(i / width) + rig.sheetOrigin[1] - rig.canvasOrigin[1];
+        const q = 4 * (x + y * original.width);
+        for (let k = 0; k < 4; k++)
+          assert.equal(composite[p+k], original.data[q+k], 'E native portrait registration');
+      }
+    }
     if (supports[i] >= 2) overlap++;
   }
   assert.equal(mismatches, 0, id + ' layer stack differs from full.png');

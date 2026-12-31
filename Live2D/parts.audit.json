@@ -50,5 +50,18 @@
     "mismatches": 0,
     "sourceSha256": "ec7c2234a7d85140fe0c63f10e3ff4f7412f306f276a2fa3852a30f7b15f9269",
     "psdSha256": "237ba4f7ab6f95c5bb2e49df5d901ce7d4bf1f50aa2712d812082f545a89e4bb"
+  },
+  "E": {
+    "name": "轻便运动",
+    "width": 750,
+    "height": 1470,
+    "layers": 23,
+    "pixels": 329026,
+    "opaque": 317818,
+    "unchanged": 329026,
+    "overlap": 161672,
+    "mismatches": 0,
+    "sourceSha256": "337cdcf3369c0858d855f29506c5482d8500428de34732ac0fb92a5b90b0189b",
+    "psdSha256": "ce42739ea1011535669411c877cc91dbf6a61678173e02e54f2b8b6078a4b322"
   }
 }

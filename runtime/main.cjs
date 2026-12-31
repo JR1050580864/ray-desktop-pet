@@ -2,7 +2,8 @@ const { app, BrowserWindow, Menu, Tray, nativeImage, ipcMain, protocol, screen, 
 const { readFile, writeFile, mkdir } = require('node:fs/promises')
 const { join, resolve, sep, extname } = require('node:path')
 const { PNG } = require('pngjs')
-const sheet = require('../shared/ray.json')
+const { liveCatalog, operatorCatalog, operatorFor, outfitsFor, slotsFor, wardrobe } = require('./wardrobe.mjs')
+const sheet = { ...require('../shared/ray.json') }
 const compare = process.argv.includes('--compare')
 const trace = process.argv.includes('--trace')
 const turn = process.argv.includes('--turn')
@@ -43,9 +44,12 @@ async function assets(request) {
     return new Response(b,{headers:{'Content-Type':mime[extname(id)]}})
   }
   const file = resolve(root, name)
+  const model = /^Live2D\/([A-Za-z][\w-]*)\/[\w./-]+\.(p2lrt|png|json)$/.exec(name)
+  const permittedModel = model && (Object.hasOwn(sheet.live2D ?? sheet.outfits,model[1]) ||
+    Object.values(sheet.operators ?? {}).some(op=>Object.values(op.skins).includes(model[1])))
   if (url.hostname !== 'pet' || request.method !== 'GET' || !file.startsWith(root + sep)
     || name.includes('..') || name.includes('\\') || name.includes(':') ||
-    !/^(runtime\/([a-z0-9-]+\.mjs|index\.html|lib\/p2l[\w.]+|node_modules\/three\/[\w./-]+\.js)|Live2D\/[ABCD]\/[\w./-]+\.(p2lrt|png|json)|3D\/Ray\.glb)$/.test(name))
+    (!permittedModel && !/^(runtime\/([a-z0-9-]+\.mjs|index\.html|lib\/p2l[\w.]+|node_modules\/three\/[\w./-]+\.js)|3D\/Ray\.glb)$/.test(name)))
     return new Response('Forbidden', { status: 403 })
   try {
     return new Response(await readFile(file), { headers: { 'Content-Type': mime[extname(file)], 'Cache-Control':'no-store' } })
@@ -56,21 +60,44 @@ let win, tray, timer, drag, menuOpen = false, ignoring = false, trayKey
 // bounds outwards, so reusing the measured size on every move causes growth.
 let petSize
 const modes = ['2D','3D']
-const keys = Object.keys(sheet.outfits)
 const state = { mode: process.argv.includes('--3d') ? '3D' : sheet.defaultMode, outfit: sheet.defaultOutfit, follow: true, turn: 0 }
+// Source checkout only. The four-outfit distribution and legacy replays
+// use the common sheet and never request the optional bindings.
+if (!movie && !trace) {
+  const { statSync, readFileSync } = require('node:fs')
+  const extra = require('../shared/live2d.json')
+  const present = (...parts) => {
+    const asset = statSync(join(root,...parts), { throwIfNoEntry: false })
+    return asset?.isFile() && asset.size > 0
+  }
+  Object.assign(sheet, liveCatalog(sheet.outfits, extra, (id, file) => present('Live2D',id,file)))
+  sheet.operators = operatorCatalog(require('../shared/operators.json'), (driver,id) => {
+    if (!present('runtime',driver+'.mjs') || !present('Live2D',id,'export',id+'.p2lrt')) return false
+    try {
+      const rig = JSON.parse(readFileSync(join(root,'Live2D',id,'rig.json'),'utf8'))
+      return rig.layers?.length && rig.layers.every(({file}) =>
+        /^parts\/[\w.-]+\.png$/.test(file) && present('Live2D',id,file))
+    } catch { return false }
+  })
+}
 const clamp = (n, a, b) => Math.min(Math.max(n,a),b)
+const wear = wardrobe(sheet, state)
+const requestedOperator = args => args.find(arg=>arg.startsWith('--operator='))?.slice(11)
+const currentOperator = () => operatorFor(sheet,state.operator,state.outfit)
+if (!qa && requestedOperator(process.argv)) wear.operator(requestedOperator(process.argv))
 function send() {
   win.webContents.send('state', state)
-  const key=state.mode+state.outfit+state.follow
+  const key=[state.operator,state.mode,state.outfit,state.follow].join('/')
   if (tray && trayKey!==key) {
     trayKey=key
-    tray.setToolTip('莱伊  ·  ' + state.mode + '  /  ' + sheet.outfits[state.outfit])
+    tray.setToolTip(currentOperator().name+'  ·  ' + state.mode + '  /  ' + outfitsFor(sheet,state.mode,state.operator)[state.outfit])
     tray.setContextMenu(menu())
   }
 }
 function box(height, work = screen.getPrimaryDisplay().workArea) {
-  const h = Math.round(clamp(height, 220, Math.min(work.height - 16, 1300)))
-  return { width: Math.round(h * .55), height: h }
+  const aspect = currentOperator().aspect
+  const h = Math.round(clamp(height, 220, Math.min(work.height - 16, (work.width-16)/aspect, 1300)))
+  return { width: Math.round(h * aspect), height: h }
 }
 function reset() {
   const a = screen.getPrimaryDisplay().workArea
@@ -78,45 +105,88 @@ function reset() {
   win.setBounds({ ...petSize, x:a.x+a.width-petSize.width-32, y:a.y+a.height-petSize.height-16 })
   state.turn = 0
 }
+function resizeFromFeet(factor) {
+  const b = win.getContentBounds(), a = screen.getDisplayMatching(b).workArea
+  const s = box(petSize.height * factor, a)
+  const x = Math.round(clamp(b.x + (petSize.width-s.width)/2, a.x, a.x+a.width-s.width))
+  const y = Math.round(clamp(b.y+petSize.height-s.height, a.y, a.y+a.height-s.height))
+  petSize = s
+  win.setBounds({ ...petSize,x,y })
+}
 function action(what, value) {
   if (what === 'quit') return app.quit()
-  if (what === 'mode') state.mode = modes.includes(value) ? value : modes.find(m => m !== state.mode)
-  if (what === 'outfit') state.outfit = keys.includes(value) ? value : keys[(keys.indexOf(state.outfit)+1) % keys.length]
+  const prior = state.operator, previousAspect = currentOperator().aspect
+  if (what === 'operator') wear.operator(value)
+  if (what === 'loadFailed') {
+    const {failed,previous,reason} = value
+    if (['mode','operator','outfit'].some(k=>failed[k]!==state[k])) return
+    wear.operator(previous.operator)
+    wear.mode(previous.mode)
+    wear.choose(previous.outfit)
+    if (!testing) dialog.showMessageBox(win,{type:'error',title:'切换失败',
+      message:'未能加载这套分层模型，已保留原来的角色。',detail:String(reason)})
+  }
+  if (what === 'outfit') wear.choose(value)
+  if (prior !== state.operator || currentOperator().aspect!==previousAspect) {
+    drag = null
+    resizeFromFeet(1)
+  }
+  if (what === 'mode') wear.mode(modes.includes(value) ? value : modes.find(m => m !== state.mode))
   if (what === 'follow') state.follow = !state.follow
   if (what === 'turn' && Number.isFinite(value)) state.turn = value % 360
   if (what === 'reset') reset()
-  if (what === 'zoom' && !drag && Number.isFinite(value)) {
-    const b = win.getContentBounds(), a = screen.getDisplayMatching(b).workArea
-    const s = box(petSize.height * clamp(value, .8, 1.2), a)
-    const x = Math.round(clamp(b.x + (petSize.width-s.width)/2, a.x, a.x+a.width-s.width))
-    const y = Math.round(clamp(b.y+petSize.height-s.height, a.y, a.y+a.height-s.height))
-    petSize = s
-    win.setBounds({ ...petSize,x,y })
-  }
+  if (what === 'zoom' && !drag && Number.isFinite(value)) resizeFromFeet(clamp(value,.8,1.2))
   if (what === 'menu') {
     menuOpen = true
     drag = null
     menu().popup({window:win, callback:() => { menuOpen = false }})
     return
   }
+  if (what === 'drop' && drag && currentOperator().driver) {
+    if (Number.isFinite(value?.x) && Number.isFinite(value?.y)) pointer(value)
+    drag = null
+    pointer()
+    return
+  }
   if (what === 'drag') {
-    drag = value ? { ...screen.getCursorScreenPoint(), window: win.getContentBounds() } : null
+    // Very short drags can begin and end between two 25 ms pointer samples.
+    const point = currentOperator().driver && Number.isFinite(value?.x) && Number.isFinite(value?.y)
+      ? value : screen.getCursorScreenPoint()
+    drag = value ? { ...point, window: win.getContentBounds() } : null
     return
   }
   send()
 }
 function menu() {
+  const {operator,mode} = state
+  const options = outfitsFor(sheet,mode,operator), slots = slotsFor(sheet,mode,operator)
+  const numbers = Object.keys(options).map(id => slots.indexOf(id) + 1)
+  const name = currentOperator().name, ray = operator === 'Ray'
+  const operators = ['Ray',...Object.keys(sheet.operators ?? {})]
+  const skins = Object.entries(options).map(([id,label],i)=>({
+    id:'skin-'+id,label:id+'    '+label+(numbers[i]<=9?'\t'+numbers[i]:''),
+    type:'radio',checked:state.outfit===id,click:()=>action('outfit',id)
+  }))
+  const controls = ray ? '  ·  Tab 切换模型\n3D 下按住 Shift 拖动可转身，按 0 回正。\n按 Esc 退出。' : '\n按 Esc 退出。'
   return Menu.buildFromTemplate([
-    {label:'莱伊   /   模型', enabled:false},
-    ...modes.map(m => ({label:m === '2D' ? 'Live2D 分层模型' : '3D 骨骼模型', type:'radio', checked:state.mode === m, click:()=>action('mode',m)})),
-    {type:'separator'},
-    ...keys.map(id=>({label:id+'    '+sheet.outfits[id], type:'radio', checked:state.outfit === id, click:()=>action('outfit',id)})),
+    ...(operators.length>1 ? [
+      {id:'operators',label:'切换干员    '+name,submenu:operators.map(id=>({
+        id:'operator-'+id,label:operatorFor(sheet,id).name,type:'radio',checked:operator===id,click:()=>action('operator',id)
+      }))},
+      {id:'skins',label:'选择皮肤    '+state.outfit+' · '+options[state.outfit],submenu:skins},
+      {type:'separator'}
+    ] : [{label:'莱伊   /   模型', enabled:false}]),
+    ...modes.map(m => ({id:'mode-'+m,label:m === '2D' ? 'Live2D 分层模型' : '3D 骨骼模型', enabled:ray || m==='2D', type:'radio', checked:state.mode === m, click:()=>action('mode',m)})),
+    ...(operators.length===1 ? [{type:'separator'},...skins] : []),
     {type:'separator'},
     {label:'跟随鼠标',type:'checkbox',checked:state.follow,click:()=>action('follow')},
     {label:'3D 视角', enabled:state.mode === '3D', submenu:[['正面',0],['斜侧',35],['侧面',90],['背面',180],['另一侧',-90]].map(([label,d])=>({label, click:()=>action('turn',d)}))},
     {label:'恢复位置、大小和视角',click:()=>action('reset')},
-    {label:'操作说明',click:()=>dialog.showMessageBox(win,{title:'莱伊',message:'在头顶停留，或轻轻来回抚摸约 1.5 秒',detail:'拖动移动  ·  滚轮缩放  ·  双击换装\n右键菜单  ·  按 1 到 4 指定服装  ·  Tab 切换模型\n3D 下按住 Shift 拖动可转身，按 0 回正。\n按 Esc 退出，也可右键托盘图标。',buttons:['知道了']})},
-    {type:'separator'}, {label:'退出莱伊',click:()=>action('quit')}
+    {label:'操作说明',click:()=>dialog.showMessageBox(win,{title:name,message:'在头顶停留，或轻轻来回抚摸约 1.5 秒',
+      detail:(operators.length>1?'右键角色或托盘图标可切换干员和选择皮肤。\n':'')+
+        (['Amiya','Lemuen'].includes(operator)?'鼠标放在头部以外静止约 6–13 秒，'+name+'会随机变换表情。\n':'')+
+        '左键拖动  ·  滚轮缩放  ·  双击换装\n按 '+numbers.filter(n=>n<=9).join('、')+' 选择皮肤'+controls,buttons:['知道了']})},
+    {type:'separator'}, {label:operators.length>1?'退出桌宠':'退出莱伊',click:()=>action('quit')}
   ])
 }
 function pointer(pos = screen.getCursorScreenPoint()) {
@@ -149,7 +219,7 @@ function failure(e) {
     console.error(msg)
     return writeFile(join(qaPath,'failure.txt'), msg).finally(()=>app.exit(1))
   }
-  dialog.showErrorBox('莱伊启动失败', String(e?.message || e))
+  dialog.showErrorBox(currentOperator().name+'启动失败', String(e?.message || e))
   app.quit()
 }
 async function launch() {
@@ -157,7 +227,7 @@ async function launch() {
   protocol.handle('ray', assets)
   win = new BrowserWindow({
     width:440, height:800, frame:false, show:false, resizable:false,
-    title:'莱伊', transparent:true, hasShadow:false, backgroundColor:'#00000000',
+    title:currentOperator().name, transparent:true, hasShadow:false, backgroundColor:'#00000000',
     skipTaskbar:true, alwaysOnTop:!testing, maximizable:false, fullscreenable:false,
     webPreferences:{ preload:join(__dirname,'preload.cjs'), sandbox:true, contextIsolation:true,
       nodeIntegration:false, webSecurity:true, backgroundThrottling:false }
@@ -210,9 +280,26 @@ async function launch() {
   } else {
     reset()
     if(smoke) {
+      // With forced fractional DPI, a simulated point near the right edge
+      // can resolve to a different monitor. Keep both drag paths on the
+      // primary display, away from the normal work-area clamp.
+      const area=screen.getPrimaryDisplay().workArea
+      win.setBounds({...petSize, x:area.x+Math.floor((area.width-petSize.width)/2),
+        y:area.y+Math.floor((area.height-petSize.height)/2)})
       if (!menu().items.length || trayIcon().isEmpty()) throw Error('Tray resources unavailable')
-      setTimeout(()=>failure('Window check timeout'),20000).unref()
+      setTimeout(()=>failure('Window check timeout'),60000).unref()
       ipcMain.handle('snapshot',(_,offset)=>{
+        if (offset?.pointer) wc.send('pointer',offset.pointer)
+        if (offset?.menu) {
+          const list = menu().getMenuItemById(offset.menu)?.submenu
+          if (!list) throw Error('Missing submenu '+offset.menu)
+          if (offset.choose) {
+            const item = list.getMenuItemById(offset.choose)
+            if (!item?.enabled) throw Error('Missing or disabled choice '+offset.choose)
+            item.click()
+          }
+          return list.items.map(({id,label,checked})=>({id,label,checked}))
+        }
         if (drag && offset) {
           // Anchor simulated input on the pet, independent of the real cursor's display.
           drag.x = drag.window.x + Math.floor(drag.window.width / 2)
@@ -249,6 +336,7 @@ if (!testing && !app.requestSingleInstanceLock()) app.quit()
 else {
   app.on('second-instance',(_,args)=>{
     if(!win || win.isDestroyed()) return
+    wear.operator(requestedOperator(args) ?? 'Ray')
     reset()
     action('mode',args.includes('--3d') ? '3D':'2D')
     win.showInactive()

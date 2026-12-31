@@ -15,6 +15,12 @@ function extend({ key, id, rank, matte, owner, labels, w, x0, y0, width, height,
   const tables = Array.from({ length: 4 }, () => new Int32Array(len));
   // RGB tests are material guards on samples, never edits to visible pixels.
   function eligible(r, g, b) {
+    if (key === 'E') {
+      if (hair) return r > g + 26 && b >= g - 5 && g < 124;
+      if (leg) return r > g + 12 && g > 155 && b <= g + 4;
+      if (id === 'body') return g > 146 && r-g < 60 && b <= g+8;
+      if (!dress) return g > 100 && r > g && b <= g+4;
+    }
     if (hair) return r >= b - 3 && r > g + 18 && b > g + 4 && g < 154;
     if (leg) return summer ? r > g + 7 && r > b + 2 && g > 130 : r < 148 && g < 135 && b < 130;
     if (dress) {
@@ -78,6 +84,7 @@ function extend({ key, id, rank, matte, owner, labels, w, x0, y0, width, height,
 // the gap between upper and lower locks underneath the coat. The caller
 // restricts bridges to fully opaque pixels covered by a higher ranked panel.
 const bridges = {
+  E: {hairBackL:[252,358,375,235,375,823,237,752], hairBackR:[375,235,483,358,512,752,375,823]},
   A: {
     hairBackL: [290, 214, 317, 194, 302, 270, 270, 347, 244, 323, 267, 274],
     hairBackR: [405, 198, 426, 213, 463, 275, 492, 345, 465, 352, 423, 280],

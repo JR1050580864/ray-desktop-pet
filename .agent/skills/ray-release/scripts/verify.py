@@ -40,16 +40,19 @@ def check_assets(job):
 def check_payload(name, single, portable, work):
     forbidden_path = re.compile(
         r"(?i)(?:^|/)(?:3D|three|\.session[^/]*|\.qa|ink\.mjs|solid\.mjs)(?:/|$)"
+        r"|(?:^|/)Live2D/(?![ABCD]/)|(?:^|/)shared/(?!ray\.json$)"
+        r"|(?:^|/)runtime/(?:outfit-e|material-e|operator-player|amiya|chen|lemuen)\b"
         r"|\.(?:gltf|glb|fbx|obj|blend|psd|mp4|mov|webm)$"
     )
     forbidden_text = re.compile(
         r"""(?i)\b3d\b|\.glb|solid\.mjs|ink\.mjs|\bthree\b|三维模式|['"]Tab['"]|turnBase"""
+        r"""|切换干员|--operator=|(?:operators|live2d)\.json|(?:outfit-e|material-e|operator-player)\.mjs"""
     )
     required = {
         "runtime/lib/LICENSE-runtime", "runtime/lib/LICENSE-web", "runtime/node_modules/pngjs/LICENSE",
         "engine/LICENSE", "engine/LICENSES.chromium.html", "licenses/Python.txt", "licenses/PyInstaller.txt",
         "runtime/main.cjs", "runtime/index.html", "runtime/renderer.mjs", "runtime/validate.mjs",
-        "runtime/smoke.mjs", "shared/ray.json", "engine/electron.exe",
+        "runtime/smoke.mjs", "runtime/wardrobe.mjs", "shared/ray.json", "engine/electron.exe",
         *(f"Live2D/{key}/export/{key}.p2lrt" for key in "ABCD")
     }
     embedded = CArchiveReader(str(single))
@@ -79,6 +82,10 @@ def check_payload(name, single, portable, work):
                 continue
             data = z.read(zip_files[path])
             require(data == embedded.extract(exe_files[path]), f"Package contents differ: {path}")
+            if path == "shared/ray.json":
+                sheet = json.loads(data)
+                require(list(sheet["outfits"]) == list("ABCD") and sheet["defaultMode"] == "2D"
+                        and not {"live2D", "operators", "slots", "model"} & sheet.keys(), "Unexpected release catalog")
             if path.startswith(("runtime/", "shared/")) and path.endswith((".cjs", ".mjs", ".html", ".json")):
                 require(not forbidden_text.search(data.decode("utf8")), f"Mixed-mode runtime in {path}")
         guide = z.read(name + "/使用说明.txt").decode("utf-8-sig")

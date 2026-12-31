@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>阿米娅 · 近卫航天装修订与抱兔广袖</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#222741;--soft:#66687a;--rule:#d9d7d1;--red:#a7302e;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+body{margin:auto;max-width:1760px;padding:clamp(18px,3vw,52px);color:var(--ink);background:#faf9f5;font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+header,.row,footer,.caption,h2{display:flex;align-items:center;gap:14px}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px;justify-content:space-between}
+h1,h2,p,figure{margin:0}h1,h2{font:700 clamp(25px,2.45vw,40px)/1.3 var(--serif);letter-spacing:.04em}
+h1::before{content:"";display:inline-block;height:.83em;width:.18em;transform:skew(-14deg);background:var(--red);margin-right:.48em}
+#subtitle{margin-top:7px;color:var(--soft);font-size:14px}
+button,select{background:none;border:1px solid #cac9ca;border-radius:3px;font:inherit;color:inherit;cursor:pointer;padding:6px 14px;white-space:nowrap}
+button:hover:not(:disabled),select:hover{border-color:var(--ink)}button:disabled{opacity:.35;cursor:default}
+button[aria-pressed=true],#next:not(:disabled){background:var(--ink);color:white;border-color:var(--ink)}
+main{display:grid;grid-template-columns:clamp(190px,18vw,265px) minmax(0,1fr);gap:clamp(20px,3vw,52px);margin-top:26px}
+aside{border-right:1px solid var(--rule);padding-right:16px}
+.row{font-weight:600;color:var(--soft);font-size:14px;justify-content:space-between;margin-bottom:10px}
+nav{max-height:calc(100dvh - 222px);min-height:230px;overflow-y:auto;scrollbar-width:thin}
+a{color:inherit;text-decoration:none;overflow-wrap:anywhere}nav a{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;padding:11px 10px;border-bottom:1px solid var(--rule)}
+nav a:hover{background:#efeee9}nav a[aria-current=page]{background:#e8e8f0;box-shadow:inset 3px 0 var(--ink);font-weight:600}
+small,#number,#total{font:13px/1.5 Consolas,monospace;color:var(--soft)}
+.same{color:#326866}.change{color:var(--red)}.uncertain{color:#936121}
+i{font-size:12px;font-style:normal;max-width:6em;text-align:right}
+select{display:none}h2{font-size:clamp(22px,2vw,32px)}#status{font:600 15px/1.4 "Microsoft YaHei",sans-serif;white-space:nowrap}
+#note{margin:9px 0 20px;max-width:80em;line-height:1.8;white-space:pre-line}
+#views{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(10px,1.3vw,24px)}
+#views a{display:block;border:1px solid var(--rule);background:#fff}#views a:hover{border-color:#727792}
+.caption{padding:10px 14px;gap:10px;border-bottom:1px solid var(--rule);font-size:14px}
+.caption small{margin-left:auto;white-space:nowrap}.caption span{color:var(--red);font-size:17px}
+.stage{height:clamp(280px,calc(100dvh - 412px),710px);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#f0efed;overflow:hidden}
+.dark .stage{background:#202539;color:white}.stage canvas{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+footer{margin-top:19px;justify-content:flex-end}footer small{margin-right:auto;font-family:inherit}
+@media(max-width:980px){
+  main{display:block;margin-top:16px}aside{display:none}select{display:block;width:100%;margin-bottom:16px}footer small{display:none}
+  .caption{padding:8px;gap:6px;flex-wrap:wrap}.stage{height:clamp(220px,47vw,460px)}
+}
+@media(max-width:650px){
+  header{display:block;padding-bottom:12px}#bg{margin-top:10px;font-size:13px}
+  #views{grid-template-columns:repeat(min(2,var(--columns)),minmax(0,1fr))}.stage{height:50vw}.caption small{display:none}.caption span{margin-left:auto}
+  section{display:flex;flex-direction:column}footer{order:-1;margin:0 0 14px;gap:9px}#number{margin-right:auto}#note{font-size:14px;margin-bottom:12px}
+}
+</style>
+<header><div><h1 id="title"></h1><p id="subtitle"></p></div><button id="bg" aria-pressed="false">切换深底</button></header>
+<main>
+<aside><div class="row">复核目录 <span id="total"></span></div><nav id="toc" aria-label="复核目录"></nav></aside>
+<section>
+<select id="pick" aria-label="复核目录"></select>
+<div aria-live="polite"><h2><span id="name"></span><span id="status"></span></h2><p id="note"></p></div>
+<div id="views"></div>
+<footer><small>点击图片查看原图　·　方向键切换条目</small><span id="number"></span><button id="prev">← 上一项</button><button id="next">下一项 →</button></footer>
+</section>
+</main>
+<script type="application/json" id="data">{"title":"阿米娅 · 近卫航天装修订与抱兔广袖","subtitle":"C 款姿势对照近卫原画，面部对照已确认的三视图和 A 款。横版肤色、虹膜与刘海仍有差异。左右按角色自身方向记录。B 款已审核通过。","images":{"r4":{"name":"R4 · 皮肤 skin4","url":"../%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90/%E8%A7%92%E8%89%B2/%E9%98%BF%E7%B1%B3%E5%A8%85/%E7%9A%AE%E8%82%A4_%E9%98%BF%E7%B1%B3%E5%A8%85_skin4.png","width":2400,"height":2400,"sha256":"9a4e689bdce4844af4d9aa237dca1dd3abc0fe608f90f87b1362c2e8983cd9dd"},"r5":{"name":"R5 · 近卫 skin1","url":"../%E5%8F%82%E8%80%83%E7%B4%A0%E6%9D%90/%E8%A7%92%E8%89%B2/%E9%98%BF%E7%B1%B3%E5%A8%85/%E7%9A%AE%E8%82%A4_%E9%98%BF%E7%B1%B3%E5%A8%85(%E8%BF%91%E5%8D%AB)_skin1.png","width":2560,"height":2560,"sha256":"7900ead826ad2b61b711046e202dbf9266bf1d03e5e17cb78c4f0f947ed03427"},"b":{"name":"B · 抱兔广袖（已通过）","url":"B-%E9%98%BF%E7%B1%B3%E5%A8%85-%E6%8A%B1%E5%85%94%E5%B9%BF%E8%A2%96-%E6%9C%8D%E9%A5%B0%E6%8B%86%E8%A7%A3.png","width":1054,"height":1492,"sha256":"3ffe0ceb76b3678f470ef9d445128f40685bea81834910eb9e318161cc4f03ef"},"c":{"name":"C · 横版修订稿","url":"C-%E9%98%BF%E7%B1%B3%E5%A8%85-%E8%BF%91%E5%8D%AB%E8%88%AA%E5%A4%A9%E8%A3%85-%E6%9C%8D%E9%A5%B0%E6%8B%86%E8%A7%A3.png","width":1536,"height":1024,"sha256":"64ffb8e186196630c5454346e305a12b627766bea9ce104e0db62d0cef1fa6bf"},"a1":{"name":"A1 · 戴帽正立","url":"A-%E9%98%BF%E7%B1%B3%E5%A8%85-%E6%AD%A3%E9%9D%A2%E7%AB%8B%E7%BB%98.png","width":941,"height":1672,"sha256":"de9bc0d1435fe9fc65dfef3c0363fff4c5f714ef0aa2f17d8909682e204d6128"},"a2":{"name":"A2 · 戴帽伸手","url":"A-%E9%98%BF%E7%B1%B3%E5%A8%85-%E6%9C%8D%E9%A5%B0%E6%8B%86%E8%A7%A3.png","width":1054,"height":1492,"sha256":"9e5bb83069e52920e67518da987e05022d320b222f3145adeec476aeb306d195"},"body":{"name":"01 · 已确认的角色设定","url":"01-%E9%98%BF%E7%B1%B3%E5%A8%85-%E5%BD%A2%E4%BD%93%E4%B8%8E%E9%9D%A2%E9%83%A8%E4%B8%89%E8%A7%86%E5%9B%BE.png","width":1536,"height":1024,"sha256":"473c537e927fe6158776fb34791c4d8325b34324fc7c270bfb2f766b1c7bb7f0"},"old":{"name":"C · 旧竖版","url":"%E8%BF%87%E7%A8%8B%E7%A8%BF/C-%E8%BF%91%E5%8D%AB%E8%88%AA%E5%A4%A9%E8%A3%85-%E7%AB%96%E7%89%88%E5%A4%8D%E6%A0%B8%E7%A8%BF.png","width":1054,"height":1492,"sha256":"01c0dae5637e437f88c8d0df2339792df030b3ada803acd816a66010038f8704"},"p":{"name":"C · 坐姿复绘","url":"C-%E9%98%BF%E7%B1%B3%E5%A8%85-%E8%BF%91%E5%8D%AB%E8%88%AA%E5%A4%A9%E8%A3%85-%E5%9D%90%E5%A7%BF%E5%A4%8D%E7%BB%98.png","width":1254,"height":1254,"sha256":"38c02ff4f9753b1af7fdded74ce7074f68efeb7c16259a83dca05c2234e27a3d"},"t":{"name":"C · 横版初稿","url":"%E8%BF%87%E7%A8%8B%E7%A8%BF/C-%E8%BF%91%E5%8D%AB%E8%88%AA%E5%A4%A9%E8%A3%85-%E6%A8%AA%E7%89%88%E5%88%9D%E7%A8%BF.png","width":1536,"height":1024,"sha256":"7b2b59c195dda67569062f7a6f32ebc6ed675ffaf0c7c1afa52afbff0be390c1"},"first":{"name":"C · 手势修订前","url":"%E8%BF%87%E7%A8%8B%E7%A8%BF/C-%E8%BF%91%E5%8D%AB%E8%88%AA%E5%A4%A9%E8%A3%85-%E5%9D%90%E5%A7%BF%E5%A4%8D%E7%BB%98%E5%88%9D%E7%A8%BF.png","width":1254,"height":1254,"sha256":"16ed8d7fb08740307c8a4133a325b92167f10732b42cc138caa906f3e8b2b776"}},"items":[{"title":"C · 整体姿势","status":"待审阅","note":"原画两膝叠近、两靴分开，剑尖和发梢分向两侧。旧版中轴过直，修订稿给剑、球体和后发增加了横向空间。","views":[["r5",810,610,1105,1200],["old",146,123,686,1281],["c",310,41,894,976]]},{"title":"C · 佩剑长轴","status":"已修正","note":"从剑尖看向右髋护手，原画与水平线约成 39°，旧稿 56°，横版约 40°。新稿护手、柄尾与剑尖方向更连贯。","views":[["r5",812,1057,609,571],["old",142,642,469,565],["c",310,393,508,464]]},{"title":"C · 吊带与护手","status":"已修正","note":"近乎竖直的黑吊带从衣摆内侧接向宽护手，胸牌另有独立细带。右栏挂点放大图按可见结构示意。","views":[["r5",1030,938,360,450],["p",358,318,391,485],["c",1204,595,252,198]]},{"title":"C · 腰肩和坐姿","status":"已修正","note":"肩和髋朝不同方向转动。座球托住臀部，右大腿在前，两膝在画面右侧靠近。","views":[["r5",1000,830,632,749],["old",257,317,532,818],["p",301,195,692,820]]},{"title":"C · 膝踝和靴子","status":"已修正","note":"近侧小腿向画面左下回收，远侧小腿斜向右下。两踝间距接近一颗座球直径，远靴略低。","views":[["r5",1090,1162,590,649],["old",280,745,455,677],["c",546,482,518,540]]},{"title":"C · 触月的右手","status":"已修正","note":"掌心斜向上，中指伸到月球下缘，食指较直，拇指在画面右侧，无名指与小指错落弯曲。","views":[["r5",953,642,235,302],["old",185,138,210,293],["c",430,44,198,253]]},{"title":"C · 五指近看","status":"已修正","note":"复绘初稿的食指与拇指重合，已经补出食指。修订后触月的手能分辨五个指尖。","views":[["r5",1022,746,143,151],["first",298,104,172,166],["p",298,104,172,166]]},{"title":"C · 脸和视线","status":"对照","note":"两稿都抬头看向小月球，嘴微张。独立坐姿稿的虹膜下缘有较强的暖金反光。横版主图的反光变为浅蓝，眼尾的细睫也更少。","views":[["r5",966,617,487,414],["p",244,4,518,421],["c",424,43,427,335]]},{"title":"C · 两张主稿的肤色和眼睛","status":"有差异","note":"从左至右为三视图转脸、独立坐姿稿和横版主图。下颌取样依次为 #FCE4D1、#FBE3D3、#FCDECE。横版从脸颊到下颌都偏粉。两张主稿的嘴和下巴位置相近。","views":[["body",1097,597,233,233],["p",521,196,175,175],["c",654,191,133,133]]},{"title":"C · 右栏仰望与微笑","status":"有差异","note":"依次对照三视图、C 款仰望、C 款微笑和 A2 微笑。两张 C 款小像的刘海分束、上睑细线与虹膜层次均有简化。微笑时下颌偏粉最明显。","views":[["body",1097,597,233,233],["c",1241,73,130,130],["c",1244,246,142,142],["a2",820,335,169,169]]},{"title":"C · 后伸左手与发梢","status":"已修正","note":"左手在后，腕部被银色扩口护具和衣摆遮去一部分。长发从手后延伸，转弯向下回钩。","views":[["r5",1303,835,601,609],["old",559,420,270,412],["p",646,219,600,642]]},{"title":"C · 袖口和尖鳍","status":"推定","note":"主图、平铺图和右下单品均有双金条。护具的内圈和尖鳍接合方式据外轮廓补画。","views":[["r5",1322,839,285,388],["c",726,207,241,296],["c",1194,785,282,193],["c",74,50,227,323]]},{"title":"C · 配件小图","status":"已修正","note":"右栏挂点近景按主图加宽了护手。右下改为单独展示护臂和开口。","views":[["t",1193,383,277,609],["c",1193,383,277,609]]},{"title":"C · 两张修订图","status":"待审阅","note":"左图便于看完整服装，右图便于放大人物。可点击图片查看原尺寸。","views":[["c",0,0,1536,1024],["p",0,0,1254,1254]]},{"title":"两页服设","status":"C 待审","note":"B 款审核通过，原图保持不变。C 款改为横版，人物和右髋佩剑均已重画，等待审阅。","views":[["b",0,0,1054,1492],["c",0,0,1536,1024]]},{"title":"五官与表情","status":"C 有差异","note":"三视图、B 款和 C 款都保留了内收的颊发。C 款横版肤色偏粉，虹膜下半圈趋于单一的浅蓝。抬头与转脸会改变轮廓，不能据此判定脸型已经改变。","views":[["body",1026,60,460,431],["b",375,251,309,321],["c",612,145,236,212]]},{"title":"B · 坐姿和广袖","status":"对照","note":"右膝略高，双手抱兔，裙尾朝画面左下。横向飘发收窄，云纹只用来交代坐姿。","views":[["r4",254,412,1745,1875],["b",116,77,703,1375]]},{"title":"B · 耳坠和发髻","status":"简化","note":"耳尖各有金色环坠，耳根另有金饰。金梳后方两处小突起在审阅稿中合成一处盘发，耳坠小结用珠饰概括。","views":[["r4",1012,436,480,534],["b",385,84,351,462],["b",814,700,229,229]]},{"title":"B · 领饰和手势","status":"相符","note":"青色窄环与金项饰分层，胸结在兔后。右手覆背、左手托底，兔冠金黄，颈带绿色。","views":[["r4",917,844,536,462],["b",308,446,428,349],["b",813,925,238,241]]},{"title":"B · 袖缘与内衬","status":"相符","note":"紫色回纹包边沿袖口连续延伸，内衬含浅灰白叠褶。平铺形态为补画。","views":[["r4",1124,1055,633,577],["b",528,650,289,530],["b",816,1171,232,298]]},{"title":"B · 长裙与垂带","status":"简化","note":"裙面散布小金花，月相带从左膝边垂下。审阅稿中纱层较厚，遮住了原画的踝部金线。","views":[["r4",492,1153,987,1141],["b",137,705,615,749],["b",7,1042,162,413]]},{"title":"A1 与 A2 · 立绘备选","status":"已确认","note":"A1 和 A2 继续保留原姿势。B 的服设已通过，C 为静态修订稿。","views":[["a1",0,0,941,1672],["a2",166,49,708,1409]]}]}</script>
+<script>(function render({title, subtitle, items, images}) {
+  const byId = id => document.getElementById(id)
+  const el = (tag, content, cls) => {
+    const node = document.createElement(tag)
+    if (content != null) node.textContent = content
+    if (cls) node.className = cls
+    return node
+  }
+  const serial = n => String(n).padStart(2, '0')
+  const tone = value => /^(吻合|一致|已修正|已修复|相符)$/.test(value) ? 'same' :
+    /推定|未知|补全|待核|待定|推测|提案/.test(value) ? 'uncertain' : 'change'
+  byId('title').textContent = title
+  byId('subtitle').textContent = subtitle
+  byId('total').textContent = serial(items.length)
+  const nav = byId('toc'), select = byId('pick')
+  let current = -1
+  items.forEach((item, i) => {
+    const link = el('a')
+    link.href = '#' + (i + 1)
+    link.append(el('small', serial(i+1)), el('span', item.title), el('i', item.status, tone(item.status)))
+    link.title = item.status
+    nav.append(link)
+    select.add(new Option(serial(i+1) + '　' + item.title + ' · ' + item.status, i))
+  })
+  function panel([id,x,y,w,h]) {
+    const ref = images[id], link = el('a'), box = el('div', null, 'stage')
+    const caption = el('div', null, 'caption')
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.href = ref.url
+    link.title = '打开原图 · ' + ref.name + '　(' + x + ', ' + y + ')'
+    caption.append(el('b', ref.name), el('small', w + ' × ' + h), el('span', '↗'))
+    // Render just the requested rectangle at the original pixel density.
+    // Normal alpha compositing keeps hidden RGB values out of the preview.
+    const img = new Image()
+    img.onload = () => {
+      if (!link.isConnected) return
+      const view = el('canvas')
+      view.width = w; view.height = h
+      view.getContext('2d').drawImage(img, x,y,w,h, 0,0,w,h)
+      box.replaceChildren(view)
+    }
+    img.onerror = () => box.replaceChildren(el('span', '未找到原图，请检查相对路径'))
+    link.append(caption, box)
+    img.src = ref.url
+    return link
+  }
+  function show() {
+    const index = Number(location.hash.slice(1)) - 1
+    current = Number.isInteger(index) && index >= 0 && index < items.length ? index : 0
+    const item = items[current]
+    for (const [i, link] of [...nav.children].entries()) link.setAttribute('aria-current', i===current ? 'page' : 'false')
+    nav.children[current].scrollIntoView({block:'nearest'})
+    select.value = current
+    byId('name').textContent = item.title
+    byId('status').textContent = item.status
+    byId('status').className = tone(item.status)
+    byId('note').textContent = item.note
+    byId('number').textContent = serial(current+1) + ' / ' + serial(items.length)
+    byId('prev').disabled = !current
+    byId('next').disabled = current === items.length-1
+    const grid = byId('views')
+    grid.style.setProperty('--columns', Math.min(3, item.views.length))
+    grid.replaceChildren(...item.views.map(panel))
+  }
+  function move(n) {
+    if (n >= 0 && n < items.length) location.hash = n + 1
+  }
+  byId('prev').onclick = () => move(current - 1)
+  byId('next').onclick = () => move(current + 1)
+  byId('bg').onclick = () => {
+    const dark = document.body.classList.toggle('dark')
+    byId('bg').setAttribute('aria-pressed', dark)
+    byId('bg').textContent = dark ? '切换浅底' : '切换深底'
+  }
+  select.onchange = () => move(+select.value)
+  addEventListener('keydown', e => {
+    if (e.target === select || e.ctrlKey || e.metaKey || e.altKey) return
+    if (e.key === 'ArrowLeft') move(current-1)
+    if (e.key === 'ArrowRight') move(current+1)
+  })
+  addEventListener('hashchange', show)
+  show()
+})(JSON.parse(document.getElementById('data').textContent))</script>
+</html>

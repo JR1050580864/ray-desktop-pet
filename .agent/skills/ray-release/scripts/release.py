@@ -10,7 +10,7 @@ import sys
 import tempfile
 import zipfile
 
-from github_release import (ENV, ORIGIN, OWNER, GitHub, confirm, digest, publish, require,
+from github_release import (ENV, ORIGIN, OWNER, REPO, GitHub, confirm, digest, publish, require,
                             version_assets)
 
 HERE = Path(__file__).resolve().parent
@@ -118,7 +118,12 @@ def build(tag, commit):
         subprocess.run(["node", "runtime/test.mjs"], cwd=src, check=True)
         subprocess.run([VENV, "-X", "utf8", HERE / "build.py", "--source", src, "--job", job,
                         "--commit", commit], cwd=ROOT, check=True)
-    subprocess.run([VENV, "-X", "utf8", HERE / "verify.py", "--job", job], cwd=ROOT, check=True)
+    # Run the independent install test from the host Python. On some Windows
+    # desktops a venv launcher under Documents cannot create a temp profile.
+    # Import the archive reader from the exact environment that built the EXE.
+    verify_env = {**ENV, "PYTHONPATH": str(VENV.parents[1] / "Lib/site-packages"), "PYTHONNOUSERSITE": "1"}
+    subprocess.run([sys.executable, "-X", "utf8", HERE / "verify.py", "--job", job],
+                   cwd=ROOT, env=verify_env, check=True)
     return job
 
 
@@ -158,6 +163,7 @@ def clean(commit):
 
 def ship(api, args, head, published, drafts, remote, tags):
     tag = args.tag
+    require(api.public_tag in (None, tag), "公开同步授权与版本不符。")
     require(head == args.commit and versions(ROOT)[0] == tag, "请指定当前提交的完整 SHA 和版本。")
     clean(head)
     require(tag not in drafts or drafts[tag] == head, "同名草稿的目标提交不一致。")
@@ -173,7 +179,7 @@ def ship(api, args, head, published, drafts, remote, tags):
     if done:
         confirm(api, tag, head, expected)
     else:
-        api.private()
+        api.verify_target()
         require(refs() == (remote, tags), "构建期间远端分支或标签发生变化。")
         if remote != head:
             git("-c", "push.followTags=false", "push", "origin", head + ":refs/heads/main")
@@ -190,14 +196,19 @@ def ship(api, args, head, published, drafts, remote, tags):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan", help="只读检查").add_argument("--offline", action="store_true")
-    sub.add_parser("prepare", help="仅更新本地版本字段").add_argument("--tag", required=True)
+    plan = sub.add_parser("plan", help="只读检查")
+    plan.add_argument("--offline", action="store_true")
+    setup = sub.add_parser("prepare", help="仅更新本地版本字段")
+    setup.add_argument("--tag", required=True)
     sub.add_parser("preview", help="本地试打包当前提交，不推送、不复用").add_argument("--commit", required=True)
     release = sub.add_parser("ship", help="验收、推送、创建或续传草稿、发布并校验")
     release.add_argument("--tag", required=True)
     release.add_argument("--commit", required=True)
     release.add_argument("--summary", required=True)
     release.add_argument("--relay", action="store_true", help="仅在直传中断后，允许使用私有仓库 Actions")
+    for command in (plan, setup, release):
+        command.add_argument("--public-target", metavar="OWNER/REPO@vX.Y.Z",
+                             help="仅在用户明确同意公开该版本的源码、模型和发行附件后指定。默认为私有。")
     args = parser.parse_args()
     require(git("branch", "--show-current") == "main", "请核对当前分支，应为 main。")
     head = git("rev-parse", "HEAD")
@@ -210,7 +221,13 @@ def main():
     for flags in ([], ["--push"]):
         require(git("remote", "get-url", *flags, "--all", "origin") == ORIGIN, "仓库 URL 不符合预期。")
     offline = getattr(args, "offline", False)
-    api = None if offline else GitHub()
+    public_tag = None
+    if args.public_target is not None:
+        repo, _, public_tag = args.public_target.partition("@")
+        require(repo == REPO and TAG.fullmatch(public_tag) and not offline
+                and public_tag == getattr(args, "tag", public_tag), "公开仓库或版本指定错误。")
+        require(not getattr(args, "relay", False), "公开发布只允许直传。")
+    api = None if offline else GitHub(public_tag=public_tag)
     rows = [] if offline else api.releases()
     drafts = {r["tag_name"]: r["target_commitish"] for r in rows if r["draft"]}
     published = {r["tag_name"] for r in rows if not r["draft"]}
@@ -218,7 +235,8 @@ def main():
     declared = versions(ROOT)[0]
     if args.cmd == "plan":
         dirty = git("status", "--porcelain", "--untracked-files=all")
-        print("仅本地" if offline else "已确认私有仓库 " + ORIGIN, "\nHEAD", head,
+        target = "仅本地" if offline else ("已确认公开仓库 " if public_tag else "已确认私有仓库 ") + ORIGIN
+        print(target, "\nHEAD", head,
               "\nmain", remote, "\n当前版本", declared, "\n草稿", "未联网检查" if offline else drafts,
               "\n变更\n" + dirty)
         print("建议", proposal(declared, tags, head, dirty, drafts))

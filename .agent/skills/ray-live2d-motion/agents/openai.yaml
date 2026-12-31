@@ -1,4 +1,4 @@
 interface:
-  display_name: "莱伊 · Live2D 换装与动态校准"
-  short_description: "沿用晴湾逐浪的面部比例，校准莱伊换装后的转头、追视、发丝与衣物动态"
-  default_prompt: "用 $ray-live2d-motion 按 D 套第九版基准调整莱伊的换装动态，并做同轨迹前后对比。"
+  display_name: "桌宠 · Live2D 建模与动态校准"
+  short_description: "按已审服设和表情制作多干员 Live2D 桌宠，以莱伊 D9 复验追视、换装和互动"
+  default_prompt: "用 $ray-live2d-motion 核对角色和服设的确认范围，按获批姿势与表情制作 Live2D，接入随机待机和触摸反馈，自审修正后给我看动态对照。"

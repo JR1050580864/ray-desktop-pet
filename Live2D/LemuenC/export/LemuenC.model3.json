@@ -1,0 +1,95 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "LemuenC.moc3",
+		"Textures": [
+			"LemuenC.4096/texture_00.png"
+		],
+		"Physics": "LemuenC.physics3.json",
+		"DisplayInfo": "LemuenC.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "微笑",
+				"File": "LemuenC.smile.exp3.json"
+			},
+			{
+				"Name": "悲伤",
+				"File": "LemuenC.sad.exp3.json"
+			},
+			{
+				"Name": "生气",
+				"File": "LemuenC.angry.exp3.json"
+			},
+			{
+				"Name": "惊讶",
+				"File": "LemuenC.surprised.exp3.json"
+			},
+			{
+				"Name": "害羞",
+				"File": "LemuenC.shy.exp3.json"
+			},
+			{
+				"Name": "困倦",
+				"File": "LemuenC.sleepy.exp3.json"
+			},
+			{
+				"Name": "阴沉",
+				"File": "LemuenC.gloom.exp3.json"
+			},
+			{
+				"Name": "欢笑",
+				"File": "LemuenC.joy.exp3.json"
+			},
+			{
+				"Name": "担忧",
+				"File": "LemuenC.worry.exp3.json"
+			},
+			{
+				"Name": "祈愿",
+				"File": "LemuenC.pray.exp3.json"
+			},
+			{
+				"Name": "释然",
+				"File": "LemuenC.relief.exp3.json"
+			},
+			{
+				"Name": "决意",
+				"File": "LemuenC.resolve.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "LemuenC.idle2.motion3.json"
+				},
+				{
+					"File": "LemuenC.watch.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "LemuenC.blink2.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "LemuenC.nod2.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "LemuenC.shake2.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

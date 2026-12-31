@@ -27,7 +27,9 @@ def omit(text, *prefixes):
 def main_process(js):
     js = section(js, "const compare =", "const smoke =", "const qa = process.argv.includes('--qa')\n")
     js = omit(js, "const only =", "const modes =", "state.turn =", "if (what === 'mode')",
-              "if (what === 'turn'", "...modes.map(", "{label:'3D 视角'")
+              "if (what === 'turn'", "{label:'3D 视角'", "const requestedOperator =",
+              "if (!qa && requestedOperator(", "wear.operator(requestedOperator(", "if (what === 'operator')")
+    js = replace(js, "liveCatalog, operatorCatalog, ", "")
     js = section(js, "const qaPath =", "app.setAppUserModelId(", """const profile = process.env.RAY_PACKAGED_DATA || join(app.getPath('appData'),'RayDesktopPet')
 const qaPath = join(profile, 'checks')
 app.setPath('userData', profile)
@@ -36,11 +38,23 @@ app.setPath('userData', profile)
     js = section(js, "  if ((turn || compare)", "  const file = resolve(root, name)")
     js = replace(js, r"|node_modules\/three\/[\w./-]+\.js", "")
     js = replace(js, r"|3D\/Ray\.glb", "")
+    js = section(js, "  const permittedModel = ", "  if (url.hostname !== 'pet'",
+                 "  const permittedModel = model && Object.hasOwn(sheet.outfits, model[1])\n")
     js = section(js, "const state = ", "const clamp = ",
                  "const state = { mode: '2D', outfit: sheet.defaultOutfit, follow: true }\n")
-    js = replace(js, "莱伊   /   模型", "莱伊   /   Live2D")
+    # The source version puts outfits under a submenu when extra operators
+    # are installed. The release always has one flat list of Ray's four skins.
+    js = section(js, "  const name = currentOperator().name,", "  const skins = ",
+                 "  const name = currentOperator().name\n")
+    js = section(js, "  const controls = ray ?", "    {label:'跟随鼠标'", r"""  const controls = '\n按 Esc 退出。'
+  return Menu.buildFromTemplate([
+    {label:'莱伊   /   Live2D',enabled:false}, {type:'separator'}, ...skins, {type:'separator'},
+""")
     js = replace(js, "恢复位置、大小和视角", "恢复位置和大小")
-    js = section(js, "  ·  Tab 切换模型", r"\n按 Esc")
+    js = section(js, "      detail:(operators.length", "'左键拖动", "      detail:")
+    js = replace(js, "operators.length>1?'退出桌宠':'退出莱伊'", "'退出莱伊'")
+    js = section(js, "        if (offset?.menu)", "        if (drag && offset)",
+                 "        if (offset?.menu) return menu().items.filter(i=>i.id).map(i=>i.id)\n")
     js = section(js, "    setTimeout(()=>failure('QA timeout')", "    ipcMain.handle('proof'",
                  "    setTimeout(()=>failure('QA timeout'),120000).unref()\n")
     js = section(js, "      if(trace &&", "      await writeFile(join(qaPath,id+'.png')",
@@ -60,7 +74,9 @@ def renderer(js):
 """)
     js = replace(js, "active, solidModel,", "active,")
     js = replace(js, "mode === '3D' ? mode : mode + id", "mode + id")
-    js = section(js, "    let next\n", "    if (current !== token)", "    const next = await puppet(canvas(),id)\n")
+    js = section(js, "    let next\n", "      const el = canvas()", "    let next\n    {\n")
+    js = section(js, "        if (operator === 'Ray')", "      } catch (error)",
+                 "        next = await puppet(el,id)\n")
     js = replace(js, "document.title=mode==='2D'?", "document.title=")
     js = replace(js, ":'莱伊'\n", "\n")
     js = section(js, "    if (trace || turn)", "    const { validate }")
@@ -69,7 +85,7 @@ def renderer(js):
     js = replace(js, " || !!turnBase", "")
     js = replace(js, "(state.mode==='2D' ? 15.5 : 1000/42)", "15.5")
     js = js.replace(" && !turnBase", "")
-    js = section(js, "    if(state.mode === '3D'", "  function release()",
+    js = section(js, "    if(state.mode === '3D'", "  function release(",
                  "    dragging=true;pet.action('drag',true)\n  })\n")
     js = replace(js, " turnBase=null;", "")
     return omit(js, "if(e.key === 'Tab')", "if(e.key === '0')")
@@ -79,18 +95,39 @@ def validate(js):
     js = replace(js, "Behavior,only", "Behavior")
     js = replace(js, "const modes = only ? [only] : ['2D','3D']", "const mode = '2D'")
     js = replace(js, "for(const mode of modes) ", "")
+    js = replace(js, "profile.driver==='lemuen' && ", "")
+    js = section(js, "      if(['amiya','lemuen']", "ctx.drawImage(model.canvas,(w-h*.36)", "      ")
     js = section(js, "    if (mode === '3D')", "    report[id]=")
     js = replace(js, "if(!only) {", "{")
     return re.sub(r",\s*turn:0", "", js)
 
 
 def smoke(js):
+    js = section(js, "  const menu = ", "  await sleep(300)", """  const ids=await pet.snapshot({menu:true})
+  if(ids.join(',')!=='skin-A,skin-B,skin-C,skin-D')throw Error('Unexpected release menu: '+ids)
+""")
     js = section(js, "  await wait(s=>state.mode==='3D'", "  press('4')")
     # Retain the checkout's own drag test, whether inline or in a helper.
     js = section(js, "  pet.action('turn',90)", "  await wait(s=>s.state.turn===0")
     js = replace(js, "  await wait(s=>s.state.turn===0,'reset')",
                  "  await wait(s=>state.mode==='2D' && s.state.mode==='2D' && get().info.parameters,'Live2D outfit')")
+    js = section(js, "  if(sheet.operators?.Chen)", "  pet.action('reset')", """  press('5')
+  if((await pet.snapshot()).state.outfit!=='D') throw Error('Unexpected fifth outfit')
+  dispatchEvent(new MouseEvent('dblclick'))
+  await wait(s=>state.outfit==='A' && s.state.outfit==='A','cycle back to A')
+""")
     return omit(js, "press('Tab')", "await wait(()=>state.mode==='2D' && state.outfit==='D'")
+
+
+def ray_puppet(js):
+    # Drop the optional fifth outfit before following the renderer module graph.
+    js = replace(js, "// A-C and E registration.", "// A-C registration.")
+    js = omit(js, "import {profilesE,", "...profilesE,", "let inertiaE", "if(!profilesE[id])")
+    js = section(js, " if(profilesE[v.outfit])", " const idle=(1-f.hover)")
+    js = replace(js, ",E=profilesE[id],P=v.project", ",P=v.project")
+    js = section(js, "   if(E){", "   const body=cloth(id,f,v,c)")
+    js = replace(js, "const E=profilesE[id],cuts=E?surfacesE:masks(id)", "const cuts=masks(id)")
+    return replace(js, "ctx=>E?attachE(ctx,prepare10):attach(ctx,id,cuts)", "ctx=>attach(ctx,id,cuts)")
 
 
 def stage(repo, target, pkg):
@@ -130,6 +167,10 @@ def stage(repo, target, pkg):
         seen.add(name)
         if name not in modules:
             js = (source / name).read_text(encoding="utf8")
+            if name == "puppet10.mjs":
+                js = ray_puppet(js)
+            elif name == "wardrobe.mjs":
+                js = section(js, "// Reserve the published number", "export function operatorFor(")
             modules[name] = js.replace("Ray.glb turntable", "reference turntable")
             (runtime / name).write_text(modules[name], encoding="utf8")
         pending.extend(re.findall(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)['"]\./([\w-]+\.mjs)(?=['"?])""", modules[name]))

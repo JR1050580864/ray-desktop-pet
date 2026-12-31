@@ -1,3 +1,5 @@
+import { operatorFor, outfitsFor } from './wardrobe.mjs'
+
 function sample(model) {
   const {canvas,gl}=model, w=canvas.width, h=canvas.height
   const data=new Uint8Array(w*h*4)
@@ -15,10 +17,13 @@ function sample(model) {
 export async function validate({sheet,select,Behavior,only}) {
   const report = {}
   const modes = only ? [only] : ['2D','3D']
-  for(const mode of modes) for(const outfit of Object.keys(sheet.outfits)) {
-    const id = mode+'-'+outfit, model = await select(mode,outfit)
-    const state = {mode, outfit, turn:0}
-    const behavior = new Behavior(sheet,()=>.4)
+  const operators = ['Ray',...Object.keys(sheet.operators ?? {})]
+  for(const mode of modes) for(const operator of operators) for(const outfit of Object.keys(outfitsFor(sheet,mode,operator))) {
+    const id = [mode,operator==='Ray'?'':operator,outfit].filter(Boolean).join('-')
+    const model = await select(mode,outfit,operator)
+    const state = {mode, operator, outfit, turn:0}
+    const profile=operatorFor(sheet,operator,outfit)
+    const behavior = new Behavior({...sheet,head:profile.head},()=>.4)
     let f
     function advance(frames,xy) {
       for(let i=0; i<frames;i++) f=behavior.step(1/30,...xy(i/30))
@@ -26,6 +31,8 @@ export async function validate({sheet,select,Behavior,only}) {
     const shots = {}
     let original
     async function snap(pose,override={}) {
+      if(profile.driver==='lemuen' && ['hover','pet'].includes(pose) && f.state!==pose)
+        throw Error(id+' '+pose+' 未触发，当前状态 '+f.state)
       const props = {...f,...override}
       for(let i=0;i<4;i++) model.draw(props,1/30,state)
       const {bounds,coverage,data} = sample(model)
@@ -45,7 +52,11 @@ export async function validate({sheet,select,Behavior,only}) {
       const w=model.canvas.width,h=model.canvas.height
       const ctx=c.getContext('2d')
       ctx.fillStyle='#f6f3f0';ctx.fillRect(0,0,c.width,c.height)
-      ctx.drawImage(model.canvas,(w-h*.36)/2,h*.006,h*.36,h*.355,0,0,620,612)
+      if(['amiya','lemuen'].includes(profile.driver)){
+        const span=Math.min(w,h/profile.aspect), tall=span/profile.aspect
+        const side=tall*profile.head.radius*3.7
+        ctx.drawImage(model.canvas,(w-span)/2+profile.head.x*span-side/2,(h-tall)/2+profile.head.y*tall-.89*tall*profile.head.radius,side,side,0,0,620,612)
+      }else ctx.drawImage(model.canvas,(w-h*.36)/2,h*.006,h*.36,h*.355,0,0,620,612)
       await pet.proof(id+'-face-'+pose,c.toDataURL())
     }
     advance(3,()=>[0,0])

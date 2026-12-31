@@ -1,4 +1,4 @@
-// node runtime/test10.mjs [--before] [--save] [--json]
+// node runtime/test10.mjs [--e] [--before] [--save] [--json]
 // Independently measure real P2L vertices. Do not take fitted face anchors as
 // measurements, and never infer head roll from the eyes under test.
 import assert from 'node:assert/strict'
@@ -11,6 +11,8 @@ import {makeShape9} from './puppet9.mjs'
 
 const file=path=>new URL(path,import.meta.url),read=path=>readFileSync(file(path))
 const before=process.argv.includes('--before')
+const outfitE=process.argv.includes('--e')
+const ids=outfitE?['E']:['A','B','C']
 const revision=before?null:await import('./puppet10.mjs')
 const sheet=JSON.parse(read('../shared/ray.json'))
 const driver=()=>new Behavior(sheet,()=>.46)
@@ -172,7 +174,7 @@ const report={
   sample:'每套 81 个固定输入，横纵各从 −1 至 +1，步长 0.25，每点预热 45 帧。24、30、60、120 Hz 各 9 秒，前 6 秒每 0.75 秒换向，后 3 秒连续扫视。眼白、虹膜动态统计仅取两眼开度均大于 0.93 的帧，比例检查覆盖全程。百分比相对各自正视。',
   D:await run('D',9)
 }
-for(const id of 'ABC'){
+for(const id of ids){
   const old=await run(id,4)
   const next=before?undefined:await run(id,10)
   for(const v of [old,next].filter(Boolean)){
@@ -185,7 +187,7 @@ const json=JSON.stringify(report,(_,v)=>typeof v==='number'?round(v):v,2)+'\n'
 if(process.argv.includes('--json'))process.stdout.write(json)
 else{
   const table=[]
-  for(const id of 'DABC'){
+  for(const id of ['D',...ids]){
     const versions=id==='D'?[report.D]:Object.values(report[id]).filter(Boolean)
     for(const v of versions){
       const d=Object.values(v.dynamic)
@@ -200,7 +202,7 @@ else{
   console.table(table)
 }
 if(!before){
-  for(const id of 'ABC'){
+  for(const id of ids){
     const {old,next}=report[id],ref=report.D
     for(const k of dims){
       assert(Math.abs(next.origin[k]-ref.origin[k])<1,id+' frontal drift vs D: '+k)
@@ -222,5 +224,5 @@ if(!before){
       }
     }
   }
-  if(process.argv.includes('--save'))writeFileSync(file('../分析/第十版比例.json'),json)
+  if(process.argv.includes('--save'))writeFileSync(file(outfitE?'../分析/E2-D9校准比例.json':'../分析/第十版比例.json'),json)
 }

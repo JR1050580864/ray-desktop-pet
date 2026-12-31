@@ -1,14 +1,14 @@
 // Exercise the actual preload bridge, main window and renderer in a hidden
 // process. No physical keyboard or pointer input is generated.
-export async function exercise(state,get) {
+export async function exercise(state,get,sheet,tick) {
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
   const wait=async (test,name)=>{
-    for(let i=0;i<80;i++){
+    for(let i=0;i<180;i++){
       const s=await pet.snapshot()
       if(test(s))return s
       await sleep(30)
     }
-    throw Error('Failed: '+name)
+    throw Error('Failed: '+name+' '+JSON.stringify(await pet.snapshot()))
   }
   const press=key=>dispatchEvent(new KeyboardEvent('keydown',{key}))
   async function checkDrag() {
@@ -26,7 +26,8 @@ export async function exercise(state,get) {
       const {bounds:b}=await pet.snapshot({x,y})
       if(b.width!==start.width || b.height!==start.height)
         throw Error(`Drag resized ${start.width}x${start.height} to ${b.width}x${b.height} at (${x},${y})`)
-      if(b.x!==origin.x+x || b.y!==origin.y+y) throw Error(`Drag missed offset (${x},${y})`)
+      if(b.x!==origin.x+x || b.y!==origin.y+y)
+        throw Error(`Drag missed offset (${x},${y}) from (${origin.x},${origin.y}), got (${b.x},${b.y})`)
     }
     // Replay five seconds of stationary input, then cross fractional pixel boundaries.
     await hold()
@@ -39,6 +40,12 @@ export async function exercise(state,get) {
     await hold()
     for(let i=0;i<=31;i++) await check(i,i)
     await release()
+  }
+  const menu = (menu,choose)=>pet.snapshot({menu,choose})
+  if (state.operator !== 'Ray') {
+    if (get().info.model !== sheet.operators[state.operator].skins[state.outfit]) throw Error('Wrong startup model')
+    await menu('operators','operator-Ray')
+    await wait(s=>s.state.operator==='Ray' && state.operator==='Ray' && get().info.version===10,'enter Ray')
   }
   await sleep(300)
   const b=(await pet.snapshot()).bounds
@@ -53,6 +60,28 @@ export async function exercise(state,get) {
   await wait(s=>state.outfit==='B' && s.state.outfit==='B','next outfit')
   press('Tab')
   await wait(s=>state.mode==='3D' && get().info.bones && s.state.mode==='3D','switch to 3D')
+  if(sheet.live2D?.E) {
+    const worn = (mode,id) => wait(s=>s.state.mode===mode && s.state.outfit===id &&
+      state.mode===mode && state.outfit===id && (mode==='2D'?get().info.parameters:get().info.bones),mode+' '+id)
+    press('5')
+    if((await pet.snapshot()).state.outfit!=='B') throw Error('Invalid 3D outfit shortcut')
+    press('Tab')
+    await worn('2D','B')
+    press('5')
+    await worn('2D','E')
+    press('Tab')
+    await worn('3D','B')
+    press('Tab')
+    await worn('2D','E')
+    press('6')
+    if((await pet.snapshot()).state.outfit!=='E') throw Error('Unused 2D shortcut changed outfit')
+    dispatchEvent(new MouseEvent('dblclick'))
+    await worn('2D','A')
+    press('5')
+    await worn('2D','E')
+    press('Tab')
+    await worn('3D','A')
+  }
   press('4')
   await wait(s=>s.state.outfit==='D' && state.outfit==='D','hotkey')
   pet.action('turn',90)
@@ -62,6 +91,127 @@ export async function exercise(state,get) {
   await checkDrag()
   press('Tab')
   await wait(()=>state.mode==='2D' && state.outfit==='D' && get().info.parameters,'return to 2D')
+  if(sheet.operators?.Chen) {
+    // Invoke the native menu items built for the pet and the tray.
+    const worn = (operator,outfit)=>wait(s=>state.operator===operator && s.state.operator===operator &&
+      state.outfit===outfit && s.state.outfit===outfit && get().info.parameters,operator+' '+outfit)
+    const check = (ok,label)=>{if(!ok) throw Error('Operator menu: '+label)}
+    const original = (await pet.snapshot()).bounds
+    check((await menu('operators')).some(i=>i.id==='operator-Ray'&&i.checked),'selected Ray')
+    const chosen = sheet.live2D.E?'E':'A'
+    await menu('skins','skin-'+chosen)
+    await worn('Ray',chosen)
+    await menu('operators','operator-Chen')
+    const chen = await worn('Chen','A')
+    check(get().info.model==='Chen' && get().info.nativeMeshes>0,'actual Chen rig')
+    check(chen.bounds.width>original.width && Math.abs(chen.bounds.height-original.height)<=1,'fit canvas')
+    const skins = await menu('skins')
+    check(skins.length===Object.keys(sheet.operators.Chen.skins).length &&
+      skins.some(i=>i.id==='skin-A'&&i.checked),'local skin list')
+    check((await menu('operators')).some(i=>i.id==='operator-Chen'&&i.checked),'selected Chen')
+    press('5')
+    press('Tab')
+    check((await pet.snapshot()).state.operator==='Chen' && state.mode==='2D','unsupported keys')
+    const {x,y} = sheet.operators.Chen.head
+    const point = (u,v)=>pet.snapshot({pointer:[u,v,false]})
+    await point(.01,.01)
+    tick()
+    await wait(s=>s.ignoring,'transparent corner')
+    await point(x,y)
+    for(let i=0;i<22;i++) tick()
+    check(tick()==='hover' && !(await pet.snapshot()).ignoring,'Chen head hover')
+    for (let i=0;i<54;i++) {
+      await point(x+.04*Math.sin(.47*i),y)
+      tick()
+    }
+    check(tick()==='pet','Chen head stroke')
+    await point(1.15,.4)
+    check(tick()==='idle','Chen gaze recovery')
+    await checkDrag()
+    // Release between polling ticks. The final screen coordinate must still
+    // reach the main process even with no intermediate pointer sample.
+    const pre=(await pet.snapshot()).bounds
+    pet.action('drag',{x:pre.x+100,y:pre.y+90})
+    pet.action('drop',{x:pre.x+76,y:pre.y+90})
+    const post=await pet.snapshot()
+    check(!post.drag&&post.bounds.x===pre.x-24&&post.bounds.y===pre.y,'Chen short drag')
+    await menu('operators','operator-Ray')
+    const back = await worn('Ray',chosen)
+    check(Math.abs(back.bounds.width-original.width)<=1,'restore width')
+    await menu('skins','skin-A')
+    await worn('Ray','A')
+    await menu('operators','operator-Chen')
+    await worn('Chen','A')
+    check(get().info.model==='Chen','same skin ID, different operator')
+    await menu('operators','operator-Ray')
+    await worn('Ray','A')
+    check(get().info.version===10 && document.querySelectorAll('canvas').length<=2,'restore Ray and release canvas')
+    // Supersede an in-flight switch. No stale canvas may replace the last pick.
+    await menu('operators','operator-Chen')
+    await menu('operators','operator-Ray')
+    await menu('skins','skin-D')
+    await worn('Ray','D')
+    check(get().info.version===9 && document.querySelectorAll('canvas').length<=2,'rapid switch')
+  }
+  for(const operator of ['Amiya','Lemuen']) {
+    if(!sheet.operators?.[operator])continue
+    const op=sheet.operators[operator]
+    // Chromium receives resize separately from the menu IPC. Do not replay
+    // a full stroke synchronously into the previous outfit's viewport.
+    const worn=key=>wait(s=>Math.abs(s.bounds.width-innerWidth)<=1 && Math.abs(s.bounds.height-innerHeight)<=1 &&
+      s.state.operator===operator && state.operator===operator &&
+      state.outfit===key && s.state.outfit===key && get().info.model===op.skins[key],operator+' '+key)
+    const point=(x,y)=>pet.snapshot({pointer:[x,y,false]})
+    await menu('operators','operator-'+operator)
+    const first=Object.keys(op.skins)[0]
+    await worn(first)
+    if(operator==='Lemuen')await checkDrag()
+    for(const [i,key] of op.slots.entries()){
+      if(!op.skins[key])continue
+      if(key==='C')await menu('skins','skin-C')
+      else press(String(i+1))
+      const {bounds}=await worn(key)
+      const {aspect,head}=op.frames[key]??op
+      if(Math.abs(bounds.width-bounds.height*aspect)>1)throw Error(operator+' window '+key)
+      await point(.005,.005)
+      tick()
+      await wait(s=>s.ignoring,key+' transparent corner')
+      await point(head.x,head.y)
+      for(let j=0;j<22;j++)tick()
+      const reaction=tick(),opaque=!(await pet.snapshot()).ignoring
+      if(reaction!=='hover'||!opaque)throw Error(key+' hover '+JSON.stringify({reaction,opaque,head,bounds,viewport:[innerWidth,innerHeight],canvas:[get().canvas.width,get().canvas.height]}))
+      for(let j=0;j<54;j++){
+        await point(head.x+.033*Math.sin(.44*j)/aspect,head.y)
+        tick()
+      }
+      if(tick()!=='pet')throw Error(key+' stroke')
+      await point(1.15,.4)
+      if(tick()!=='idle')throw Error(key+' recovery')
+    }
+    const expression=get().info.expression
+    for(let j=0;j<420 && !(expression.amount>.8);j++)tick()
+    if(!(expression.amount>.8))throw Error(operator+' idle timeout')
+    await point(1.16,.4)
+    for(let j=0;j<8;j++)tick()
+    if(expression.amount!==0||expression.name)throw Error(operator+' idle cancel')
+    dispatchEvent(new MouseEvent('dblclick'))
+    await worn(first)
+    if(operator==='Lemuen' && op.skins.C && sheet.operators?.Amiya?.skins.C){
+      await menu('skins','skin-C')
+      await worn('C')
+      await menu('operators','operator-Amiya')
+      await wait(()=>state.operator==='Amiya' && get().info.model===sheet.operators.Amiya.skins[Object.keys(sheet.operators.Amiya.skins)[0]],'restore Amiya')
+      await menu('skins','skin-C')
+      await wait(()=>get().info.model===sheet.operators.Amiya.skins.C,'other skin C')
+      await menu('operators','operator-Lemuen')
+      await worn('C')
+      if(get().info.expression.amount>0)throw Error('Expression leaked across operators')
+      press('1');press('2');press('3');press('1')
+      await worn(first)
+    }
+    await menu('operators','operator-Ray')
+    await wait(s=>s.state.operator==='Ray' && state.operator==='Ray' && get().info.version,'restore Ray')
+  }
   pet.action('reset')
   await wait(s=>s.bounds.height===b.height,'window size')
   await sleep(250)

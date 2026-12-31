@@ -47,4 +47,21 @@ for (const id of Object.keys(baseline)) {
       ' interior seam probes',
   );
 }
+// No historical scans exist for E. Test its cuts directly without
+// treating a newly generated image as a pre-existing baseline.
+{
+  const id = 'E';
+  const scans = scan(__dirname, id);
+  const cuts = Object.keys(scans[4].gapByCut);
+  for (const [radius, result] of Object.entries(scans)) {
+    assert.equal(result.total, 0, id + ' interior gap under ' + radius + ' px translation');
+  }
+  audit[id] = {
+    canvas: [neutral[id].width, neutral[id].height], cuts, directions: 8,
+    displacementScale: neutral[id].width / 500,
+    overlap: neutral[id].overlap,
+    gapSamples: Object.fromEntries(Object.entries(scans).map(([r, v]) => [r, v.total])),
+  };
+  console.log(id, 'no exposed pixels across', cuts.length * 8 * Object.keys(scans).length, 'interior seam probes');
+}
 fs.writeFileSync('seams.audit.json', JSON.stringify(audit, null, 2) + '\n');

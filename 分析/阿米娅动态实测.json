@@ -1,0 +1,110 @@
+{
+  "24": {
+    "sequence": "wonder sky smile down sky wonder smile down sky smile wonder down",
+    "A1": {
+      "earTopPx": 5,
+      "headStepPx": 7.653,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "A2": {
+      "earTopPx": 49.67,
+      "headStepPx": 6.812,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "B": {
+      "earTopPx": 96.57,
+      "headStepPx": 5.399,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "C": {
+      "earTopPx": 5,
+      "headStepPx": 4.532,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 9.947598300641403e-14
+    }
+  },
+  "30": {
+    "sequence": "wonder sky smile down sky wonder smile down sky smile wonder down",
+    "A1": {
+      "earTopPx": 5,
+      "headStepPx": 6.062,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "A2": {
+      "earTopPx": 49.671,
+      "headStepPx": 5.396,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "B": {
+      "earTopPx": 96.569,
+      "headStepPx": 4.25,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "C": {
+      "earTopPx": 5,
+      "headStepPx": 3.582,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 9.237055564881302e-14
+    }
+  },
+  "60": {
+    "sequence": "wonder sky smile down sky wonder smile down sky smile wonder down",
+    "A1": {
+      "earTopPx": 5,
+      "headStepPx": 3.074,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "A2": {
+      "earTopPx": 49.703,
+      "headStepPx": 2.736,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "B": {
+      "earTopPx": 96.587,
+      "headStepPx": 2.166,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "C": {
+      "earTopPx": 5,
+      "headStepPx": 1.822,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 8.526512829121202e-14
+    }
+  },
+  "120": {
+    "sequence": "wonder sky smile down sky wonder smile down sky smile wonder down",
+    "A1": {
+      "earTopPx": 5,
+      "headStepPx": 1.536,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "A2": {
+      "earTopPx": 49.705,
+      "headStepPx": 1.368,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "B": {
+      "earTopPx": 96.584,
+      "headStepPx": 1.086,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 0
+    },
+    "C": {
+      "earTopPx": 5,
+      "headStepPx": 0.912,
+      "returnToCenter": 0.0227,
+      "moonDriftPx": 9.237055564881302e-14
+    }
+  }
+}

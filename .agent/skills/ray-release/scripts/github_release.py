@@ -1,4 +1,4 @@
-"""GitHub Releases for this one private repository. No credentials in arguments or files."""
+"""GitHub Releases for this repository. Private by default, never infer public consent."""
 import hashlib
 import http.client
 import json
@@ -31,7 +31,8 @@ class APIError(RuntimeError):
 
 
 class GitHub:
-    def __init__(self):
+    def __init__(self, *, public_tag=None):
+        self.public_tag = public_tag
         request = f"protocol=https\nhost=github.com\nusername={OWNER}\npath={REPO}.git\n\n"
         r = subprocess.run(["git", "credential", "fill"], input=request, env=ENV,
                            capture_output=True, text=True)
@@ -39,7 +40,7 @@ class GitHub:
         require(not r.returncode and fields.get("username", "").lower() == OWNER.lower()
                 and fields.get("password"), "请检查当前账号的 Git Credential Manager 登录状态。")
         self._token = fields["password"]
-        self.private()
+        self.verify_target()
 
     def request(self, method, route="", data=None, upload=None):
         # Fixed hosts. Never follow a redirect with an authorization header.
@@ -71,11 +72,14 @@ class GitHub:
                 stream.close()
             conn.close()
 
-    def private(self):
+    def verify_target(self):
         meta = self.request("GET")
-        require(meta["private"] and meta["full_name"] == REPO and meta["owner"]["type"] == "User"
+        visibility = "public" if self.public_tag else "private"
+        require(meta["id"] == 1514607757 and meta["visibility"] == visibility
+                and meta["private"] == (visibility == "private") and not meta["archived"]
+                and meta["full_name"] == REPO and meta["owner"]["type"] == "User"
                 and meta["default_branch"] == "main" and meta["permissions"]["push"],
-                "仓库、可见性、默认分支或写入权限与预期不符。")
+                f"请核对仓库、可见性（要求 {visibility}）、默认分支和写入权限。")
 
     def releases(self):
         result = []
@@ -134,9 +138,10 @@ def missing_assets(release, expected):
 
 
 def publish(api, job, tag, commit, summary, allow_relay=False):
+    require(api.public_tag in (None, tag), "公开发布授权与版本不符。")
     assets = version_assets(job / "dist", tag)
     expected = {p.name: (p.stat().st_size, digest(p)) for p in assets}
-    api.private()
+    api.verify_target()
     require(api.request("GET", "/git/ref/heads/main")["object"]["sha"] == commit,
             "远端 main 已发生变化，请重新核对。")
     matches = [r for r in api.releases() if r["tag_name"] == tag]
@@ -188,7 +193,8 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
     if missing:
         require(allow_relay, "大文件直传未完成，草稿已保留。核对 Actions 额度后可用 --relay 继续。")
         import relay
-        api.private()
+        api.verify_target()
+        require(api.public_tag is None, "私有仓库的 Actions 中转不适用于公开发布。")
         (job / "relay-started").touch()
         transfer = relay.relay(job, draft["id"], tag, commit, [p for p in assets if p.name in missing])
         print("临时传输任务", transfer, flush=True)
@@ -200,7 +206,7 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
                 raise RuntimeError("任务未成功，请检查 " + runs[0]["html_url"])
             time.sleep(10)
     require(not remaining(), "附件尚未齐全，保留草稿及断点。")
-    api.private()
+    api.verify_target()
     require(api.request("GET", "/git/ref/heads/main")["object"]["sha"] == commit,
             "上传期间远端分支发生变化，保留草稿。")
     require(not any(t["ref"] == "refs/tags/"+tag for t in
@@ -210,7 +216,7 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
 
 
 def confirm(api, tag, commit, expected=None):
-    api.private()
+    api.verify_target()
     release = api.request("GET", "/releases/tags/" + tag)
     require(not release["draft"] and not release["prerelease"] and release["published_at"]
             and release["tag_name"] == tag and release["target_commitish"] == commit,

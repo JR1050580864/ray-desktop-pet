@@ -1,0 +1,87 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "AmiyaA2.moc3",
+		"Textures": [
+			"AmiyaA2.4096/texture_00.png"
+		],
+		"Physics": "AmiyaA2.physics3.json",
+		"DisplayInfo": "AmiyaA2.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "微笑",
+				"File": "AmiyaA2.smile.exp3.json"
+			},
+			{
+				"Name": "悲伤",
+				"File": "AmiyaA2.sad.exp3.json"
+			},
+			{
+				"Name": "生气",
+				"File": "AmiyaA2.angry.exp3.json"
+			},
+			{
+				"Name": "微讶",
+				"File": "AmiyaA2.surprised.exp3.json"
+			},
+			{
+				"Name": "害羞",
+				"File": "AmiyaA2.shy.exp3.json"
+			},
+			{
+				"Name": "困倦",
+				"File": "AmiyaA2.sleepy.exp3.json"
+			},
+			{
+				"Name": "阴沉",
+				"File": "AmiyaA2.gloom.exp3.json"
+			},
+			{
+				"Name": "凝望",
+				"File": "AmiyaA2.focus.exp3.json"
+			},
+			{
+				"Name": "垂眸",
+				"File": "AmiyaA2.lowered.exp3.json"
+			},
+			{
+				"Name": "仰望",
+				"File": "AmiyaA2.upward.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "AmiyaA2.idle2.motion3.json"
+				},
+				{
+					"File": "AmiyaA2.watch.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "AmiyaA2.blink2.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "AmiyaA2.nod2.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "AmiyaA2.shake2.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

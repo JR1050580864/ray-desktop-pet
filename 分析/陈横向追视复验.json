@@ -1,0 +1,1630 @@
+{
+  "units": "source px, degrees, normalized gaze and width, ms polling",
+  "turns": [
+    {
+      "far": {
+        "shoulder": [
+          0.207,
+          -1.72
+        ],
+        "upper": [
+          0.309,
+          -1.756
+        ],
+        "wrist": [
+          4.561,
+          -3.932
+        ]
+      },
+      "near": {
+        "shoulder": [
+          -2.984,
+          1.72
+        ],
+        "upper": [
+          -2.89,
+          1.756
+        ],
+        "wrist": [
+          -1.313,
+          3.932
+        ]
+      }
+    },
+    {
+      "near": {
+        "shoulder": [
+          2.984,
+          1.72
+        ],
+        "upper": [
+          2.89,
+          1.756
+        ],
+        "wrist": [
+          1.313,
+          3.932
+        ]
+      },
+      "far": {
+        "shoulder": [
+          -0.207,
+          -1.72
+        ],
+        "upper": [
+          -0.309,
+          -1.756
+        ],
+        "wrist": [
+          -4.561,
+          -3.932
+        ]
+      }
+    }
+  ],
+  "before": {
+    "hz": 60,
+    "poll": 16,
+    "centerCrossMs": {
+      "gaze": 30.323,
+      "nose": 116.677,
+      "collar": 151.5,
+      "buckle": 165.205,
+      "hip": 187.976
+    },
+    "sweep": {
+      "states": [
+        "idle"
+      ],
+      "span": {
+        "rollDeg": 1.455,
+        "nose": 42.157,
+        "collar": 18.735,
+        "belt": 17.66,
+        "hip": 8.426,
+        "jawRelativeToNeck": 13.472,
+        "headYRelativeToCollar": 0,
+        "eye": 1.985
+      },
+      "tiltReversalsBeforeFaceFrames": 0,
+      "minHornY": 7.139,
+      "minHalfWidth": 0.824,
+      "maxCutError": 0
+    },
+    "elevated": {
+      "states": [
+        "idle"
+      ],
+      "span": {
+        "rollDeg": 1.455,
+        "nose": 41.964,
+        "collar": 18.735,
+        "belt": 17.66,
+        "hip": 8.426,
+        "jawRelativeToNeck": 13.29,
+        "headYRelativeToCollar": 0,
+        "eye": 1.985
+      },
+      "tiltReversalsBeforeFaceFrames": 0,
+      "minHornY": 3.659,
+      "minHalfWidth": 0.824,
+      "maxCutError": 0
+    },
+    "stroke": {
+      "states": [
+        "pet"
+      ],
+      "span": {
+        "rollDeg": 1.867,
+        "nose": 11.929,
+        "collar": 5.25,
+        "belt": 4.23,
+        "hip": 1.605,
+        "jawRelativeToNeck": 3.8,
+        "headYRelativeToCollar": 0.527,
+        "eye": 0.404
+      },
+      "tiltReversalsBeforeFaceFrames": 127,
+      "minHornY": 7.536,
+      "minHalfWidth": 0.966,
+      "maxCutError": 0
+    },
+    "reversal": {
+      "states": [
+        "idle",
+        "hover"
+      ],
+      "span": {
+        "rollDeg": 1.808,
+        "nose": 44.839,
+        "collar": 20.386,
+        "belt": 20.234,
+        "hip": 10.375,
+        "jawRelativeToNeck": 13.724,
+        "headYRelativeToCollar": 0.262,
+        "eye": 1.995
+      },
+      "tiltReversalsBeforeFaceFrames": 0,
+      "minHornY": 7.041,
+      "minHalfWidth": 0.801,
+      "maxCutError": 0
+    },
+    "drag": {
+      "states": [
+        "idle"
+      ],
+      "span": {
+        "rollDeg": 0.024,
+        "nose": 0.623,
+        "collar": 0.139,
+        "belt": 0.115,
+        "hip": 0.043,
+        "jawRelativeToNeck": 0.288,
+        "headYRelativeToCollar": 0,
+        "eye": 0
+      },
+      "tiltReversalsBeforeFaceFrames": 0,
+      "minHornY": 6.276,
+      "minHalfWidth": 0.826,
+      "maxCutError": 0
+    },
+    "release": {
+      "states": [
+        "idle"
+      ],
+      "span": {
+        "rollDeg": 1.478,
+        "nose": 43.306,
+        "collar": 19.983,
+        "belt": 19.903,
+        "hip": 10.243,
+        "jawRelativeToNeck": 13.113,
+        "headYRelativeToCollar": 0,
+        "eye": 1.992
+      },
+      "tiltReversalsBeforeFaceFrames": 0,
+      "minHornY": 6.661,
+      "minHalfWidth": 0.806,
+      "maxCutError": 0
+    }
+  },
+  "checks": [
+    {
+      "hz": 24,
+      "poll": 16,
+      "centerCrossMs": {
+        "gaze": 33.573,
+        "nose": 113.461,
+        "collar": 148.765,
+        "buckle": 155.278,
+        "hip": 184.29
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.724,
+          "nose": 25.741,
+          "collar": 9.144,
+          "belt": 8.779,
+          "hip": 3.617,
+          "jawRelativeToNeck": 10.753,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.835,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.724,
+          "nose": 25.711,
+          "collar": 9.144,
+          "belt": 8.779,
+          "hip": 3.617,
+          "jawRelativeToNeck": 10.727,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.082,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.201,
+          "nose": 7.436,
+          "collar": 2.695,
+          "belt": 2.391,
+          "hip": 0.696,
+          "jawRelativeToNeck": 2.911,
+          "headYRelativeToCollar": 0.699,
+          "eye": 0.405
+        },
+        "tiltReversalsBeforeFaceFrames": 58,
+        "minHornY": 8.067,
+        "minHalfWidth": 0.981,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.109,
+          "nose": 27.343,
+          "collar": 9.958,
+          "belt": 9.795,
+          "hip": 4.402,
+          "jawRelativeToNeck": 11.07,
+          "headYRelativeToCollar": 0.401,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.776,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.412,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.383,
+          "collar": 9.768,
+          "belt": 9.624,
+          "hip": 4.346,
+          "jawRelativeToNeck": 10.613,
+          "headYRelativeToCollar": 0.381,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.193,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 24,
+      "poll": 25,
+      "centerCrossMs": {
+        "gaze": 33.573,
+        "nose": 113.461,
+        "collar": 148.765,
+        "buckle": 155.278,
+        "hip": 184.29
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.726,
+          "nose": 25.801,
+          "collar": 9.149,
+          "belt": 8.791,
+          "hip": 3.615,
+          "jawRelativeToNeck": 10.739,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.833,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.726,
+          "nose": 25.771,
+          "collar": 9.149,
+          "belt": 8.791,
+          "hip": 3.615,
+          "jawRelativeToNeck": 10.713,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.08,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.171,
+          "nose": 7.394,
+          "collar": 2.656,
+          "belt": 2.356,
+          "hip": 0.689,
+          "jawRelativeToNeck": 2.977,
+          "headYRelativeToCollar": 0.699,
+          "eye": 0.406
+        },
+        "tiltReversalsBeforeFaceFrames": 71,
+        "minHornY": 8.066,
+        "minHalfWidth": 0.981,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.109,
+          "nose": 27.342,
+          "collar": 9.958,
+          "belt": 9.795,
+          "hip": 4.402,
+          "jawRelativeToNeck": 11.069,
+          "headYRelativeToCollar": 0.401,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.776,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.409,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.383,
+          "collar": 9.767,
+          "belt": 9.624,
+          "hip": 4.346,
+          "jawRelativeToNeck": 10.613,
+          "headYRelativeToCollar": 0.381,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.193,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 30,
+      "poll": 16,
+      "centerCrossMs": {
+        "gaze": 30.899,
+        "nose": 112.693,
+        "collar": 148.808,
+        "buckle": 155.473,
+        "hip": 184.611
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.726,
+          "nose": 25.76,
+          "collar": 9.172,
+          "belt": 8.784,
+          "hip": 3.598,
+          "jawRelativeToNeck": 10.773,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.836,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.726,
+          "nose": 25.73,
+          "collar": 9.172,
+          "belt": 8.784,
+          "hip": 3.598,
+          "jawRelativeToNeck": 10.747,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.083,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.238,
+          "nose": 7.265,
+          "collar": 2.586,
+          "belt": 2.297,
+          "hip": 0.689,
+          "jawRelativeToNeck": 2.871,
+          "headYRelativeToCollar": 0.699,
+          "eye": 0.403
+        },
+        "tiltReversalsBeforeFaceFrames": 70,
+        "minHornY": 8.043,
+        "minHalfWidth": 0.981,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.1,
+          "nose": 27.343,
+          "collar": 9.956,
+          "belt": 9.794,
+          "hip": 4.401,
+          "jawRelativeToNeck": 11.071,
+          "headYRelativeToCollar": 0.397,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.777,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.425,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.381,
+          "collar": 9.765,
+          "belt": 9.623,
+          "hip": 4.346,
+          "jawRelativeToNeck": 10.615,
+          "headYRelativeToCollar": 0.394,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.194,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 30,
+      "poll": 25,
+      "centerCrossMs": {
+        "gaze": 30.899,
+        "nose": 112.693,
+        "collar": 148.808,
+        "buckle": 155.473,
+        "hip": 184.611
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.724,
+          "nose": 25.713,
+          "collar": 9.156,
+          "belt": 8.764,
+          "hip": 3.611,
+          "jawRelativeToNeck": 10.766,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.983
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.835,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.724,
+          "nose": 25.683,
+          "collar": 9.156,
+          "belt": 8.764,
+          "hip": 3.611,
+          "jawRelativeToNeck": 10.74,
+          "headYRelativeToCollar": 0.194,
+          "eye": 1.983
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.082,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.16,
+          "nose": 7.445,
+          "collar": 2.651,
+          "belt": 2.347,
+          "hip": 0.691,
+          "jawRelativeToNeck": 2.933,
+          "headYRelativeToCollar": 0.699,
+          "eye": 0.402
+        },
+        "tiltReversalsBeforeFaceFrames": 79,
+        "minHornY": 8.077,
+        "minHalfWidth": 0.981,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.1,
+          "nose": 27.343,
+          "collar": 9.956,
+          "belt": 9.794,
+          "hip": 4.401,
+          "jawRelativeToNeck": 11.071,
+          "headYRelativeToCollar": 0.397,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.777,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.413,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.381,
+          "collar": 9.764,
+          "belt": 9.623,
+          "hip": 4.346,
+          "jawRelativeToNeck": 10.615,
+          "headYRelativeToCollar": 0.394,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.194,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 60,
+      "poll": 16,
+      "centerCrossMs": {
+        "gaze": 30.323,
+        "nose": 113.125,
+        "collar": 151.502,
+        "buckle": 158.42,
+        "hip": 187.976
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.727,
+          "nose": 25.826,
+          "collar": 9.164,
+          "belt": 8.782,
+          "hip": 3.577,
+          "jawRelativeToNeck": 10.843,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.985
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.84,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.727,
+          "nose": 25.795,
+          "collar": 9.164,
+          "belt": 8.782,
+          "hip": 3.577,
+          "jawRelativeToNeck": 10.816,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.985
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.085,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.251,
+          "nose": 7.315,
+          "collar": 2.575,
+          "belt": 2.281,
+          "hip": 0.682,
+          "jawRelativeToNeck": 2.979,
+          "headYRelativeToCollar": 0.702,
+          "eye": 0.404
+        },
+        "tiltReversalsBeforeFaceFrames": 136,
+        "minHornY": 8.036,
+        "minHalfWidth": 0.982,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.089,
+          "nose": 27.355,
+          "collar": 9.964,
+          "belt": 9.799,
+          "hip": 4.403,
+          "jawRelativeToNeck": 11.09,
+          "headYRelativeToCollar": 0.395,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.776,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.437,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.385,
+          "collar": 9.773,
+          "belt": 9.626,
+          "hip": 4.347,
+          "jawRelativeToNeck": 10.633,
+          "headYRelativeToCollar": 0.418,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.193,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 60,
+      "poll": 25,
+      "centerCrossMs": {
+        "gaze": 30.323,
+        "nose": 113.125,
+        "collar": 151.502,
+        "buckle": 158.42,
+        "hip": 187.976
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.727,
+          "nose": 25.793,
+          "collar": 9.151,
+          "belt": 8.758,
+          "hip": 3.573,
+          "jawRelativeToNeck": 10.835,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.838,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.727,
+          "nose": 25.763,
+          "collar": 9.151,
+          "belt": 8.758,
+          "hip": 3.573,
+          "jawRelativeToNeck": 10.809,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.084,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.269,
+          "nose": 7.886,
+          "collar": 2.786,
+          "belt": 2.45,
+          "hip": 0.696,
+          "jawRelativeToNeck": 3.298,
+          "headYRelativeToCollar": 0.702,
+          "eye": 0.403
+        },
+        "tiltReversalsBeforeFaceFrames": 146,
+        "minHornY": 8.018,
+        "minHalfWidth": 0.98,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.095,
+          "nose": 27.356,
+          "collar": 9.965,
+          "belt": 9.8,
+          "hip": 4.403,
+          "jawRelativeToNeck": 11.09,
+          "headYRelativeToCollar": 0.398,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.776,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.427,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.385,
+          "collar": 9.772,
+          "belt": 9.626,
+          "hip": 4.347,
+          "jawRelativeToNeck": 10.633,
+          "headYRelativeToCollar": 0.418,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.193,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 120,
+      "poll": 16,
+      "centerCrossMs": {
+        "gaze": 30.001,
+        "nose": 114.313,
+        "collar": 153.901,
+        "buckle": 160.774,
+        "hip": 190.593
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.728,
+          "nose": 25.84,
+          "collar": 9.161,
+          "belt": 8.771,
+          "hip": 3.565,
+          "jawRelativeToNeck": 10.891,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.839,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.728,
+          "nose": 25.81,
+          "collar": 9.161,
+          "belt": 8.771,
+          "hip": 3.565,
+          "jawRelativeToNeck": 10.865,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.084,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.269,
+          "nose": 7.688,
+          "collar": 2.687,
+          "belt": 2.369,
+          "hip": 0.686,
+          "jawRelativeToNeck": 3.221,
+          "headYRelativeToCollar": 0.704,
+          "eye": 0.403
+        },
+        "tiltReversalsBeforeFaceFrames": 272,
+        "minHornY": 8.014,
+        "minHalfWidth": 0.981,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.089,
+          "nose": 27.366,
+          "collar": 9.972,
+          "belt": 9.805,
+          "hip": 4.405,
+          "jawRelativeToNeck": 11.111,
+          "headYRelativeToCollar": 0.397,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.777,
+        "minHalfWidth": 0.925,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.434,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.39,
+          "collar": 9.78,
+          "belt": 9.63,
+          "hip": 4.349,
+          "jawRelativeToNeck": 10.648,
+          "headYRelativeToCollar": 0.426,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.194,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    },
+    {
+      "hz": 120,
+      "poll": 25,
+      "centerCrossMs": {
+        "gaze": 30.001,
+        "nose": 114.313,
+        "collar": 153.901,
+        "buckle": 160.774,
+        "hip": 190.593
+      },
+      "sweep": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.728,
+          "nose": 25.836,
+          "collar": 9.156,
+          "belt": 8.768,
+          "hip": 3.56,
+          "jawRelativeToNeck": 10.889,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.838,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "elevated": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.728,
+          "nose": 25.806,
+          "collar": 9.156,
+          "belt": 8.768,
+          "hip": 3.56,
+          "jawRelativeToNeck": 10.863,
+          "headYRelativeToCollar": 0.195,
+          "eye": 1.984
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 4.083,
+        "minHalfWidth": 0.931,
+        "maxCutError": 0
+      },
+      "stroke": {
+        "states": [
+          "pet"
+        ],
+        "span": {
+          "rollDeg": 1.275,
+          "nose": 8.175,
+          "collar": 2.868,
+          "belt": 2.52,
+          "hip": 0.705,
+          "jawRelativeToNeck": 3.485,
+          "headYRelativeToCollar": 0.704,
+          "eye": 0.403
+        },
+        "tiltReversalsBeforeFaceFrames": 302,
+        "minHornY": 8.01,
+        "minHalfWidth": 0.98,
+        "maxCutError": 0
+      },
+      "reversal": {
+        "states": [
+          "idle",
+          "hover"
+        ],
+        "span": {
+          "rollDeg": 1.092,
+          "nose": 27.365,
+          "collar": 9.972,
+          "belt": 9.805,
+          "hip": 4.405,
+          "jawRelativeToNeck": 11.111,
+          "headYRelativeToCollar": 0.398,
+          "eye": 1.995
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.777,
+        "minHalfWidth": 0.925,
+        "maxCutError": 0
+      },
+      "drag": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0,
+          "nose": 0,
+          "collar": 0,
+          "belt": 0,
+          "hip": 0,
+          "jawRelativeToNeck": 0,
+          "headYRelativeToCollar": 0,
+          "eye": 0
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 6.431,
+        "minHalfWidth": 0.93,
+        "maxCutError": 0
+      },
+      "release": {
+        "states": [
+          "idle"
+        ],
+        "span": {
+          "rollDeg": 0.739,
+          "nose": 26.39,
+          "collar": 9.78,
+          "belt": 9.63,
+          "hip": 4.349,
+          "jawRelativeToNeck": 10.648,
+          "headYRelativeToCollar": 0.426,
+          "eye": 1.992
+        },
+        "tiltReversalsBeforeFaceFrames": 0,
+        "minHornY": 7.194,
+        "minHalfWidth": 0.926,
+        "maxCutError": 0
+      }
+    }
+  ],
+  "previousGrabs": [
+    {
+      "hz": 60,
+      "x": 0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.704,
+      "peakReleaseSpeed": 109.241,
+      "drift": {
+        "noseVsCrownX": 16.445,
+        "noseVsCrownY": 0.361,
+        "eyesVsCrownX": 9.964,
+        "bangVsCrownX": 12.605,
+        "shoulderWidth": 21.023,
+        "shoulderHeightDifference": 13.987,
+        "noseX": 22.775,
+        "hornRootX": 8.63
+      }
+    },
+    {
+      "hz": 60,
+      "x": -0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.693,
+      "peakReleaseSpeed": 108.667,
+      "drift": {
+        "noseVsCrownX": 15.404,
+        "noseVsCrownY": 0.339,
+        "eyesVsCrownX": 9.279,
+        "bangVsCrownX": 11.159,
+        "shoulderWidth": 20.015,
+        "shoulderHeightDifference": 13.655,
+        "noseX": 21.509,
+        "hornRootX": 4.595
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0.1,
+      "y": -0.18,
+      "firstFrameReleaseJump": 0.165,
+      "peakReleaseSpeed": 25.022,
+      "drift": {
+        "noseVsCrownX": 5.74,
+        "noseVsCrownY": 3.904,
+        "eyesVsCrownX": 3.476,
+        "bangVsCrownX": 4.64,
+        "shoulderWidth": 2.36,
+        "shoulderHeightDifference": 4.728,
+        "noseX": 7.898,
+        "hornRootX": 2.494
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0,
+      "y": -0.48,
+      "firstFrameReleaseJump": 0.006,
+      "peakReleaseSpeed": 2.208,
+      "drift": {
+        "noseVsCrownX": 0.609,
+        "noseVsCrownY": 6.409,
+        "eyesVsCrownX": 0.368,
+        "bangVsCrownX": 0.823,
+        "shoulderWidth": 0.003,
+        "shoulderHeightDifference": 0.23,
+        "noseX": 0.75,
+        "hornRootX": 0.153
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0.8,
+      "y": 0.6,
+      "firstFrameReleaseJump": 0.704,
+      "peakReleaseSpeed": 109.241,
+      "drift": {
+        "noseVsCrownX": 16.342,
+        "noseVsCrownY": 7.975,
+        "eyesVsCrownX": 9.881,
+        "bangVsCrownX": 12.541,
+        "shoulderWidth": 21.023,
+        "shoulderHeightDifference": 13.987,
+        "noseX": 22.672,
+        "hornRootX": 8.63
+      }
+    }
+  ],
+  "grabs": [
+    {
+      "hz": 24,
+      "x": 0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.945,
+      "peakReleaseSpeed": 140.745,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 24,
+      "x": -0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.886,
+      "peakReleaseSpeed": 135.257,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.228,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 24,
+      "x": 0.1,
+      "y": -0.18,
+      "firstFrameReleaseJump": 0.315,
+      "peakReleaseSpeed": 40.924,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 24,
+      "x": 0,
+      "y": -0.48,
+      "firstFrameReleaseJump": 0.029,
+      "peakReleaseSpeed": 2.746,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 24,
+      "x": 0.8,
+      "y": 0.6,
+      "firstFrameReleaseJump": 0.943,
+      "peakReleaseSpeed": 140.659,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 30,
+      "x": 0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.598,
+      "peakReleaseSpeed": 141.867,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 30,
+      "x": -0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.56,
+      "peakReleaseSpeed": 136.354,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.228,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 30,
+      "x": 0.1,
+      "y": -0.18,
+      "firstFrameReleaseJump": 0.202,
+      "peakReleaseSpeed": 41.181,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 30,
+      "x": 0,
+      "y": -0.48,
+      "firstFrameReleaseJump": 0.019,
+      "peakReleaseSpeed": 2.758,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 30,
+      "x": 0.8,
+      "y": 0.6,
+      "firstFrameReleaseJump": 0.597,
+      "peakReleaseSpeed": 141.788,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.147,
+      "peakReleaseSpeed": 143.073,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 60,
+      "x": -0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.137,
+      "peakReleaseSpeed": 137.54,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.228,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0.1,
+      "y": -0.18,
+      "firstFrameReleaseJump": 0.05,
+      "peakReleaseSpeed": 41.398,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0,
+      "y": -0.48,
+      "firstFrameReleaseJump": 0.005,
+      "peakReleaseSpeed": 2.8,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 60,
+      "x": 0.8,
+      "y": 0.6,
+      "firstFrameReleaseJump": 0.146,
+      "peakReleaseSpeed": 143.008,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 120,
+      "x": 0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.037,
+      "peakReleaseSpeed": 143.187,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 120,
+      "x": -0.8,
+      "y": 0,
+      "firstFrameReleaseJump": 0.034,
+      "peakReleaseSpeed": 137.651,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.228,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 120,
+      "x": 0.1,
+      "y": -0.18,
+      "firstFrameReleaseJump": 0.013,
+      "peakReleaseSpeed": 41.507,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 120,
+      "x": 0,
+      "y": -0.48,
+      "firstFrameReleaseJump": 0.001,
+      "peakReleaseSpeed": 2.816,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.229,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    },
+    {
+      "hz": 120,
+      "x": 0.8,
+      "y": 0.6,
+      "firstFrameReleaseJump": 0.037,
+      "peakReleaseSpeed": 143.119,
+      "drift": {
+        "noseVsCrownX": 0,
+        "noseVsCrownY": 0,
+        "eyesVsCrownX": 0,
+        "bangVsCrownX": 0.23,
+        "shoulderWidth": 0,
+        "shoulderHeightDifference": 0,
+        "noseX": 0,
+        "hornRootX": 0
+      }
+    }
+  ]
+}

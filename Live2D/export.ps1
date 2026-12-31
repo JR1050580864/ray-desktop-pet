@@ -1,7 +1,7 @@
 # Works with Windows PowerShell 5.1 and PowerShell 7. Run from any directory.
 [CmdletBinding()]
 param(
-    [ValidateSet('A','B','C','D')][string[]]$Outfit = @('A','B','C','D'),
+    [ValidateSet('A','B','C','D','E')][string[]]$Outfit = @('A','B','C','D'),
     [switch]$Prepare,
     [switch]$VerifyOnly
 )

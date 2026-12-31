@@ -1,4 +1,4 @@
 interface:
-  display_name: "角色服饰拆解"
-  short_description: "从角色立绘提取共同特征，绘制同姿势选装对照和带表情、材质、随身物的设定页"
-  default_prompt: "使用 $character-outfit-sheet，依据这批立绘画同姿势选装对照和竖版衣件拆解图。"
+  display_name: "角色立绘、服设与分阶段审阅"
+  short_description: "从核心立绘到角色设定、服设和个性表情，自审返修并经两次确认后交接 Live2D"
+  default_prompt: "使用 $character-outfit-sheet 整理核心和皮肤立绘，先自审修正角色设定给我确认，通过后再做含个性表情的服设，等我确认所选款再衔接 Live2D。"

@@ -1,9 +1,10 @@
-// A-C registration. D9 owns the head solution and remains independently runnable.
+// A-C and E registration. D9 owns the head solution and remains independently runnable.
 // All distances are in the 980-high reference frame. Coordinates are screen sided.
 import {puppet as accepted,makeShape9} from './puppet9.mjs'
 import {puppet as layered} from './puppet4.mjs?portrait=9a'
 import {shape,fade} from './shape4.mjs'
 import {offset7} from './torso7.mjs'
+import {profilesE,shapeE,makeInertiaE,attachE,surfacesE} from './outfit-e.mjs'
 
 const clamp=x=>Math.max(-1,Math.min(1,x))
 const mix=(x,y,t)=>x+t*(y-x)
@@ -12,6 +13,7 @@ const shift=([u,v],x,y)=>[u+x,v+y]
 // White and iris centres, then travel per unit of native gaze. Keep the
 // white, lashes and folds together; remove only P2L's own pupil excursion.
 const profiles={
+ ...profilesE,
  A:{cx:-.65,cy:166,chin:[-.5,208.298],nose:[-1,178.296],lip:[0,192.5],
     eyes:[[-22.02,166.5,-21.5,168.51,2.35],[19.51,165.5,18,167.49,2.5]],
     crossX:.05,crossY:.066,travel:1.74,
@@ -26,6 +28,11 @@ const profiles={
     shoulder:231,waist:382,weight:.73,sleeve:7.4,tie:485,length:191,amplitude:26}
 }
 export function prepare10(v,f){
+ if(profilesE[v.outfit]){
+   // One lid phase through rapid reversals. The original asynchronous
+   // blink could put just one eye below the closed-lash threshold.
+   f.eyeL=f.eyeR=(f.eyeL+f.eyeR)*.5
+ }
  const idle=(1-f.hover)*(1-f.pet)
  f.profileTurn=.5*v.yaw
  f.smile+=.105*idle
@@ -105,19 +112,26 @@ function cloth(id,f,v,c){
 
 export function makeShape10(){
  const solve=makeShape9()
+ let inertiaE
  return (id,f,dt)=>{
    const v=solve('D',f,dt)
+   if(!profilesE[id])inertiaE=undefined
    if(id==='D')return v
-   const c=profiles[id],C=id==='C',P=v.project,body=cloth(id,f,v,c)
+   const c=profiles[id],C=id==='C',E=profilesE[id],P=v.project
+   if(E){
+     inertiaE??=makeInertiaE()
+     return shapeE(id,f,v,c,inertiaE(f,dt))
+   }
+   const body=cloth(id,f,v,c)
    const dx=c.cx-.67,dy=c.cy-156.66
    const put=p=>shift(p,dx,dy)
    const ref=v.face9,a=v.yaw,gy=v.nativeGazeY,gx=clamp(1.11*f.gazeX-.24*a)
    const face9={...ref,eyes:ref.eyes.map(put),pupils:ref.pupils.map(put),
      nose:put(ref.nose),chin:put(ref.chin),mouth:put(ref.mouth)}
-   const regs=c.eyes.map(([x,y,ix,iy,r],i)=>{
+   const regs=c.eyes.map(([x,y,ix,iy,r,crossX=c.crossX,crossY=c.crossY,travel=c.travel],i)=>{
      const o=ref.sockets[i].src
-     return {x:o.x-x,y:o.y-y,ix:o.ix-ix+(2.26-r)*gx+c.crossX*gy,
-       iy:o.iy-iy+(c.travel-1.93)*gy+c.crossY*gx}
+     return {x:o.x-x,y:o.y-y,ix:o.ix-ix+(2.26-r)*gx+crossX*gy,
+       iy:o.iy-iy+(travel-1.93)*gy+crossY*gx}
    })
    function project(name,x,y){
      if(name.startsWith('edge_'))name=name.slice(5)
@@ -151,7 +165,7 @@ export function makeShape10(){
      }
      return body(name,x,y)
    }
-   return {...v,face9,project}
+   return {...v,face9,project,outfit:id}
  }
 }
 
@@ -183,9 +197,10 @@ function installMasks(p,rig,sets){
  const gl=p.gl
  for(const m of sets.layers){
    const cv=document.createElement('canvas')
-   cv.width=m.w*2;cv.height=m.h*2
+   const scale=2
+   cv.width=m.w*scale;cv.height=m.h*scale
    const ctx=cv.getContext('2d')
-   ctx.setTransform(2,0,0,2,2*(250-m.x),-2*m.y)
+   ctx.setTransform(scale,0,0,scale,scale*(250-m.x),-scale*m.y)
    ctx.fillStyle='#fff';ctx.fill(new Path2D(m.path),'evenodd')
    gl.activeTexture(gl.TEXTURE0)
    gl.bindTexture(gl.TEXTURE_2D,p.textures[p.meshes[rig.parts[m.id].index].texture])
@@ -205,7 +220,7 @@ function attach({p,rig,eyes,detail},id,sets){
  },head(target,view,f){
    const yaw=view.yaw
    part('hairShell')
-   part('hairShell',1,0,'edge_hairShell',id==='C'?[0,-16]:[-7,-13])
+   if(mask('hairShell'))part('hairShell',1,0,'edge_hairShell',id==='C'?[0,-16]:[-7,-13])
    part('skin');part('nose',1,0,'skin')
    for(const name of ['templeL','templeR','fringe'])
      part(name,.093+.045*yaw*yaw,[.98,.67,.73],'skin',[.86*yaw,1.4+.4*yaw*yaw])
@@ -221,7 +236,8 @@ function attach({p,rig,eyes,detail},id,sets){
      const shade=.05*Math.max(0,(side==='L'?-1:1)*yaw)
      part('temple'+side,1,shade);part('hairFront'+side,1,shade,mask('hairFront'+side))
    }
-   part('fringe');part('accessory')
+   part('fringe')
+   part('accessory')
    return {...face,roll:view.eyeRoll,pupils:view.face9.pupils.map(([x,y])=>[x+250,y])}
  }}
 }
@@ -229,7 +245,7 @@ function attach({p,rig,eyes,detail},id,sets){
 export function puppet(canvas,id){
  if(id==='D')return accepted(canvas,id)
  if(!profiles[id])throw new Error('Missing outfit registration: '+id)
- const cuts=masks(id)
- return layered(canvas,id,{version:10,sets:[cuts],attach:ctx=>attach(ctx,id,cuts),shape:makeShape10(),
+ const E=profilesE[id],cuts=E?surfacesE:masks(id)
+ return layered(canvas,id,{version:10,sets:[cuts],attach:ctx=>E?attachE(ctx,prepare10):attach(ctx,id,cuts),shape:makeShape10(),
    landmarks:({face9:t})=>({nose:t.nose,chin:t.chin})})
 }

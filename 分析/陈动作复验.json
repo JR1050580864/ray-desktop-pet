@@ -1,0 +1,264 @@
+{
+  "units": "drawing pixels / ms",
+  "drift": 0.01254611428773289,
+  "reboundDrift": 0.057059257811652,
+  "delayMs": 16.67,
+  "check": [
+    {
+      "toRight": {
+        "Hz": 24,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.586989,
+          "timeMs": 125,
+          "rebound": -0.003582,
+          "reboundMs": 708.33,
+          "after800msPx": 0.002639
+        },
+        "lower": {
+          "peak": 1.909261,
+          "timeMs": 166.67,
+          "rebound": -0.368205,
+          "reboundMs": 416.67,
+          "after800msPx": 0.053369
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 21.006415,
+        "hairLagPx": 18.383301,
+        "handLagPx": 2.526332,
+        "tailPeakSpeedPxPerSec": 142.876443,
+        "releasedChestPx": 0.07753
+      },
+      "toLeft": {
+        "Hz": 24,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.586658,
+          "timeMs": 125,
+          "rebound": -0.00254,
+          "reboundMs": 666.67,
+          "after800msPx": 0.001398
+        },
+        "lower": {
+          "peak": 1.908895,
+          "timeMs": 166.67,
+          "rebound": -0.366685,
+          "reboundMs": 416.67,
+          "after800msPx": 0.049764
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.56456,
+        "hairLagPx": 18.486924,
+        "handLagPx": 2.680941,
+        "tailPeakSpeedPxPerSec": 160.591082,
+        "releasedChestPx": 0.077581
+      }
+    },
+    {
+      "toRight": {
+        "Hz": 30,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.597909,
+          "timeMs": 100,
+          "rebound": -0.003551,
+          "reboundMs": 700,
+          "after800msPx": 0.002466
+        },
+        "lower": {
+          "peak": 1.912623,
+          "timeMs": 166.67,
+          "rebound": -0.389446,
+          "reboundMs": 400,
+          "after800msPx": 0.054481
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.957517,
+        "hairLagPx": 18.361606,
+        "handLagPx": 2.554628,
+        "tailPeakSpeedPxPerSec": 150.892742,
+        "releasedChestPx": 0.077595
+      },
+      "toLeft": {
+        "Hz": 30,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.597496,
+          "timeMs": 100,
+          "rebound": -0.002469,
+          "reboundMs": 700,
+          "after800msPx": 0.001218
+        },
+        "lower": {
+          "peak": 1.91223,
+          "timeMs": 166.67,
+          "rebound": -0.388068,
+          "reboundMs": 400,
+          "after800msPx": 0.050858
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.54322,
+        "hairLagPx": 18.461344,
+        "handLagPx": 2.672925,
+        "tailPeakSpeedPxPerSec": 167.791298,
+        "releasedChestPx": 0.077644
+      }
+    },
+    {
+      "toRight": {
+        "Hz": 60,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.5952,
+          "timeMs": 116.67,
+          "rebound": -0.004116,
+          "reboundMs": 683.33,
+          "after800msPx": 0.00275
+        },
+        "lower": {
+          "peak": 1.938874,
+          "timeMs": 150,
+          "rebound": -0.37967,
+          "reboundMs": 400,
+          "after800msPx": 0.054204
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.807579,
+        "hairLagPx": 18.304184,
+        "handLagPx": 2.547569,
+        "tailPeakSpeedPxPerSec": 159.924033,
+        "releasedChestPx": 0.077632
+      },
+      "toLeft": {
+        "Hz": 60,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.594806,
+          "timeMs": 116.67,
+          "rebound": -0.003083,
+          "reboundMs": 683.33,
+          "after800msPx": 0.001517
+        },
+        "lower": {
+          "peak": 1.93827,
+          "timeMs": 150,
+          "rebound": -0.378363,
+          "reboundMs": 400,
+          "after800msPx": 0.050619
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.37999,
+        "hairLagPx": 18.397496,
+        "handLagPx": 2.652102,
+        "tailPeakSpeedPxPerSec": 172.099318,
+        "releasedChestPx": 0.077679
+      }
+    },
+    {
+      "toRight": {
+        "Hz": 120,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.594447,
+          "timeMs": 108.33,
+          "rebound": -0.004442,
+          "reboundMs": 616.67,
+          "after800msPx": 0.003106
+        },
+        "lower": {
+          "peak": 1.926042,
+          "timeMs": 150,
+          "rebound": -0.368424,
+          "reboundMs": 400,
+          "after800msPx": 0.053479
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.680619,
+        "hairLagPx": 18.290059,
+        "handLagPx": 2.536451,
+        "tailPeakSpeedPxPerSec": 164.401397,
+        "releasedChestPx": 0.077648
+      },
+      "toLeft": {
+        "Hz": 120,
+        "states": [
+          "idle",
+          "hover",
+          "pet"
+        ],
+        "upper": {
+          "peak": 0.594012,
+          "timeMs": 108.33,
+          "rebound": -0.003628,
+          "reboundMs": 675,
+          "after800msPx": 0.001808
+        },
+        "lower": {
+          "peak": 1.925389,
+          "timeMs": 150,
+          "rebound": -0.36716,
+          "reboundMs": 400,
+          "after800msPx": 0.050174
+        },
+        "maxFootSlipPx": 0,
+        "tailRootErrorPx": 0,
+        "upperSleeveErrorPx": 0,
+        "anchorErrorPx": 0,
+        "tailLagPx": 20.249628,
+        "hairLagPx": 18.37289,
+        "handLagPx": 2.640346,
+        "tailPeakSpeedPxPerSec": 173.253027,
+        "releasedChestPx": 0.077692
+      }
+    }
+  ]
+}

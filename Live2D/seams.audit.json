@@ -150,5 +150,33 @@
       "16": 0
     },
     "stable": "2915bd0c3d1bd7a407c3d28df6a63b0c67371eda6a6b3790b96e9c7f1d3ec9a5"
+  },
+  "E": {
+    "canvas": [
+      750,
+      1470
+    ],
+    "cuts": [
+      "legL",
+      "body",
+      "skirt",
+      "armL",
+      "tie",
+      "earL",
+      "head",
+      "hairFrontL",
+      "fringe"
+    ],
+    "directions": 8,
+    "displacementScale": 1.5,
+    "overlap": 161672,
+    "gapSamples": {
+      "4": 0,
+      "6": 0,
+      "8": 0,
+      "10": 0,
+      "12": 0,
+      "16": 0
+    }
   }
 }
