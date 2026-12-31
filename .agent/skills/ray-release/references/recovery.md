@@ -13,6 +13,12 @@ python -m venv .tools\packaging\venv
 
 GitHub 连接使用本机 Git Credential Manager。不要显示、保存、转发口令或令牌。认证失败时检查当前 Git 登录的仓库访问权限。仅本地查看可用 `plan --offline`，离线结果不证明远端版本或权限。远端领先时可先 `git fetch --no-tags origin main`，核对差异，避免覆盖其他提交。
 
+## 交付目录启动失败
+
+- 单文件版在进入 Python 前就要创建临时目录。若看到 `Could not create temporary directory!`，先比对本次 EXE 和验收清单，再核对文件、项目目录、用户临时目录的 Windows 完整性标签。即使账户有普通写权限，低完整性进程仍可能无法写入用户临时目录。另查内置 Electron 能否启动。
+- 先在独立测试环境检查包内容，再从根目录 `dist/` 的最终路径分别启动单文件版和已解压的 `RayPet.exe`，使用各自所在目录作工作目录。保留系统的 `TEMP`、`TMP` 和 `LOCALAPPDATA`，检查 `--qa` 生成的新报告是否覆盖所有皮肤，并跑完 `--smoke`。修复启动问题时另做一次不带参数的桌宠窗口实测。
+- 用系统 Python 运行发布脚本。同盘时由脚本在 `%LOCALAPPDATA%\RayDesktopPet\Staging` 准备已验收的安装文件，再移入交付目录。续传时校对原路径、文件标识和验收摘要。如果浏览器或资源管理器提示 SmartScreen，另行检查签名与信誉。保留 Windows 的安全检查和项目权限。
+
 ## 判断上次的进度
 
 - 运行 `plan` 核对 main、HEAD、版本和草稿。查找 `.tools/packaging/receipts/<tag>-<完整提交号>.json`，其中 job 对应 `.tools/packaging/builds/<job>/` 下的 `catalog.json`、`validation.json` 和原验收副本。上传仅从根目录 `dist/` 取文件。续传时脚本从验收副本核对并恢复根目录输出。本地 preview 不产生续传凭据。

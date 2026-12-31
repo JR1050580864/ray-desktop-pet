@@ -12,12 +12,13 @@ import zipfile
 
 from github_release import ENV, ORIGIN, OWNER, REPO, GitHub, confirm, publish, require
 from distribution import inventory, promote
+from stage_live2d import model_files
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STORE = ROOT / ".tools/packaging"
 VENV = STORE / "venv/Scripts/python.exe"
-INPUTS = ("runtime", "shared", "Live2D")
+INPUTS = ("runtime", "shared")
 SKILL = ".agent/skills/ray-release"
 TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 
@@ -27,6 +28,24 @@ def git(*args):
                         "-c", "core.quotepath=false", *args], env=ENV, cwd=ROOT,
                        stdout=subprocess.PIPE, check=True)
     return p.stdout.decode("utf8").rstrip("\r\n")
+
+
+def check_source(base, head):
+    """Check every new tree, including files force-added and later removed."""
+    require(not git("status", "--porcelain", "--", ".gitignore"), "请先提交源码同步规则。")
+    git("merge-base", "--is-ancestor", base, head)
+    revisions = git("rev-list", base + ".." + head).splitlines() or [head]
+    for revision in revisions:
+        paths = git("ls-tree", "-r", "-z", "--name-only", revision)
+        result = subprocess.run(["git", "check-ignore", "--no-index", "--stdin", "-z"],
+                                cwd=ROOT, input=paths.encode("utf8"), stdout=subprocess.PIPE)
+        require(result.returncode in (0, 1), "无法核对源码同步范围。")
+        excluded = result.stdout.decode("utf8").split("\0")[:-1]
+        require(not excluded, f"{revision[:8]} 含本地专用文件，禁止推送 {excluded[:8]}")
+        embedded = subprocess.run(["git", "grep", "-IlE", "data:(image|video)/[^; ]+;base64,[a-zA-Z0-9+/]{64}",
+                                   revision, "--"], cwd=ROOT)
+        require(embedded.returncode == 1, f"请核对 {revision[:8]} 中的嵌入图片或视频。")
+    print("源码范围检查通过，已检查提交数", len(revisions), flush=True)
 
 
 def number(tag):
@@ -96,6 +115,9 @@ def snapshot(commit, dest):
     git("archive", "--format=zip", "-0", "--output=" + str(archive), commit, "--", *INPUTS)
     with zipfile.ZipFile(archive) as bundle:
         bundle.extractall(dest)
+    # Source archives deliberately contain no artwork or model exports.
+    models = model_files(ROOT, dest, dest)
+    print("已从本机载入 Live2D 运行文件", len(models), flush=True)
     for name in ("electron/package.json", "electron/dist", "pngjs"):
         src, dst = [p / "runtime/node_modules" / name for p in (ROOT, dest)]
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -119,6 +141,8 @@ def build(tag, commit):
         subprocess.run(["node", "runtime/test-wardrobe.mjs", "--installed"], cwd=src, check=True)
         subprocess.run([VENV, "-X", "utf8", HERE / "build.py", "--source", src, "--job", job,
                         "--commit", commit], cwd=ROOT, check=True)
+        require(model_files(src, src) == model_files(job / "payload", src),
+                "打包后的 Live2D 资源与构建快照不同。")
     # Run the independent install test from the host Python. On some Windows
     # desktops a venv launcher under Documents cannot create a temp profile.
     # Import the archive reader from the exact environment that built the EXE.
@@ -159,7 +183,7 @@ def validated(tag, commit, new):
 def clean(commit):
     require(git("rev-parse", "HEAD") == commit and git("branch", "--show-current") == "main",
             "HEAD 或分支变化，请重新核对。")
-    require(not git("status", "--porcelain", "--untracked-files=all", "--", *INPUTS, SKILL)
+    require(not git("status", "--porcelain", "--untracked-files=all", "--", *INPUTS, "Live2D", SKILL, ".gitignore")
             and not git("diff", "--cached", "--name-only"), "构建输入、技能或暂存区存在未提交的变更。")
     require(git("ls-files", "--", SKILL + "/scripts/release.py"), "请先把发布技能纳入项目。")
 
@@ -175,13 +199,16 @@ def ship(api, args, head, published, drafts, remote, tags):
         require(tags.get(tag) == head, "已发布版本对应其他提交。")
     else:
         require(tag not in tags, "标签已存在，不会覆盖。")
-        git("merge-base", "--is-ancestor", remote, head)
+        check_source(remote, head)
         print("待推送的提交\n" + git("log", "--oneline", remote + ".." + head), flush=True)
     job, dist, expected = validated(tag, head, not done and tag not in drafts)
     clean(head)
     if done:
         confirm(api, tag, head, expected)
     else:
+        if tag not in drafts:
+            require(model_files(ROOT, ROOT) == model_files(job / "payload", ROOT),
+                    "本地模型与本次验收副本不同，请在上传前核对。")
         api.verify_target()
         require(refs() == (remote, tags), "构建期间远端分支或标签发生变化。")
         if remote != head:
@@ -201,6 +228,8 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     plan = sub.add_parser("plan", help="只读检查")
     plan.add_argument("--offline", action="store_true")
+    check = sub.add_parser("check-source", help="只读核对待推送提交，不打包或写入远端")
+    check.add_argument("--base", default="origin/main")
     setup = sub.add_parser("prepare", help="仅更新本地版本字段")
     setup.add_argument("--tag", required=True)
     sub.add_parser("preview", help="本地试打包当前提交，不推送、不复用").add_argument("--commit", required=True)
@@ -211,10 +240,13 @@ def main():
     release.add_argument("--relay", action="store_true", help="仅在直传中断后允许使用同一仓库的 Actions 续传")
     for command in (plan, setup, release):
         command.add_argument("--public-target", metavar="OWNER/REPO@vX.Y.Z",
-                             help="仅在用户明确同意公开该版本的源码、模型和发行附件后指定。默认为私有。")
+                             help="仅在用户明确同意公开该版本的源码和发行附件后指定。默认为私有。")
     args = parser.parse_args()
     require(git("branch", "--show-current") == "main", "请核对当前分支，应为 main。")
     head = git("rev-parse", "HEAD")
+    if args.cmd == "check-source":
+        check_source(git("rev-parse", "--verify", "--end-of-options", args.base + "^{commit}"), head)
+        return
     if args.cmd == "preview":
         require(head == args.commit, "提交号不匹配。")
         tag = "v" + json.loads(git("show", head + ":runtime/package.json"))["version"]
@@ -239,6 +271,14 @@ def main():
     declared = versions(ROOT)[0]
     if args.cmd == "plan":
         dirty = git("status", "--porcelain", "--untracked-files=all")
+        # Ignored model edits are release inputs even when Git is clean.
+        receipt = STORE / "receipts" / f"{declared}-{head}.json"
+        if tags.get(declared) == head and not dirty and receipt.is_file():
+            job = json.loads(receipt.read_bytes())["job"]
+            require(re.fullmatch(r"live-[a-z0-9_]+", job), "验收记录不匹配。")
+            payload = STORE / "builds" / job / "payload"
+            if payload.is_dir() and model_files(ROOT, ROOT) != model_files(payload, ROOT):
+                dirty = "本地 Live2D 运行文件有更新，打包时读取，不提交素材。"
         target = "仅本地" if offline else ("已确认公开仓库 " if public_tag else "已确认私有仓库 ") + ORIGIN
         print(target, "\nHEAD", head,
               "\nmain", remote, "\n当前版本", declared, "\n草稿", "未联网检查" if offline else drafts,

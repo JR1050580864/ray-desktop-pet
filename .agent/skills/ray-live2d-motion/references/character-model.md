@@ -1,6 +1,6 @@
 # 从服设到实机的检查表
 
-用于已委托制作的桌宠角色。按[两次用户确认和版本交接](../../character-outfit-sheet/references/handoff.md)找到本次获批的角色基准、各款主图、姿势和表情。若服设尚未确认，回到[静态出图阶段](../../character-outfit-sheet/SKILL.md)。纯动作修复沿用已有定稿。以下做法来自[阿米娅](../../../../Live2D/Amiya/说明.md)和[蕾缪安](../../../../Live2D/Lemuen/说明.md)，按实际结构选用。
+用于已委托制作的桌宠角色。按[两次用户确认和版本交接](../../character-outfit-sheet/references/handoff.md)找到本次获批的角色基准、各款主图、姿势和表情。若服设尚未确认，回到[静态出图阶段](../../character-outfit-sheet/SKILL.md)。纯动作修复沿用已有定稿。以下做法来自阿米娅（`Live2D/Amiya/说明.md`）和蕾缪安（`Live2D/Lemuen/说明.md`），按实际结构选用。
 
 ## 1　对准原稿再分层
 

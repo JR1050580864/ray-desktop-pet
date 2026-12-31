@@ -112,7 +112,7 @@ def notes(tag, commit, summary, shared):
 
 {summary.strip()}
 
-一个应用包含 {len(actors)} 位干员、{sum(map(len, actors.values()))} 款 Live2D 皮肤。3D 工程保留在源码仓库中。
+一个应用包含 {len(actors)} 位干员、{sum(map(len, actors.values()))} 款 Live2D 皮肤。运行所需的模型已内置，请下载下方的单文件版或便携版。源码包不含美术素材和模型。
 
 {lineup}
 

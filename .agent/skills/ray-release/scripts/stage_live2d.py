@@ -1,8 +1,69 @@
 """Select the Live2D runtime in the disposable payload, never in the checkout."""
+import hashlib
 import json
 import re
 import shutil
 import subprocess
+
+
+def model_files(source, catalog, destination=None):
+    """Read only the local runtime files referenced by the committed catalog."""
+    def read(name):
+        return json.loads((catalog / "shared" / name).read_bytes())
+
+    ray = set(read("ray.json")["outfits"]) | set(read("live2d.json"))
+    others = {skin["model"] for op in read("operators.json").values() for skin in op["skins"].values()}
+    source = source.resolve(strict=True)
+    hashes = {}
+
+    def take(name):
+        path = source / name
+        if not path.is_file() or path.resolve() != path or not path.stat().st_size:
+            raise RuntimeError(f"缺少有效的本地 Live2D 运行文件 {name}。请先恢复或导出模型。")
+        data = path.read_bytes()
+        hashes[name] = hashlib.sha256(data).hexdigest()
+        if destination is not None:
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as output:
+                output.write(data)
+        return data
+
+    for model in sorted(ray | others):
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", model):
+            raise ValueError(f"Invalid Live2D model ID: {model}")
+        root = f"Live2D/{model}/"
+        take(root + f"export/{model}.p2lrt")
+        rig = json.loads(take(root + "rig.json"))
+        if rig["id"] != model or not rig["layers"]:
+            raise ValueError(f"Invalid rig for {model}")
+        for path in sorted({layer["file"] for layer in rig["layers"]}):
+            if not re.fullmatch(r"parts/[\w.-]+\.png", path, re.ASCII):
+                raise ValueError(f"Unexpected layer path in {model}: {path}")
+            take(root + path)
+        if model not in ray:
+            continue
+        sections = ["head4", "back4"]
+        if model == "D":
+            sections.extend(["turn", "gaze5", "flow6"])
+        for section in sections:
+            folder = root + section + "/"
+            layers = json.loads(take(folder + "parts.json"))["layers"]
+            images = {layer["file"] for layer in layers}
+            if section == "head4":
+                # layers4.mjs also substitutes retouched rig layers by ID.
+                for layer in rig["layers"]:
+                    key = layer["id"]
+                    if model == "D" and key in ("body", "armR"):
+                        continue
+                    if re.fullmatch(r"hairFront[LR]|fringe|ear[LR]|body|armR", key) or (
+                            model == "C" and key == "accessory"):
+                        images.add(key + ".png")
+            for image in sorted(images):
+                if not re.fullmatch(r"[\w.-]+\.png", image, re.ASCII):
+                    raise ValueError(f"Unexpected texture in {folder}: {image}")
+                take(folder + image)
+    return hashes
 
 
 def replace(text, old, new):
@@ -124,15 +185,10 @@ def stage(repo, target, pkg):
     sheet.pop("base", None)
     sheet.pop("model", None)
     sheet["defaultMode"] = "2D"
-    extra = json.loads((repo / "shared/live2d.json").read_bytes())
     operators = json.loads((repo / "shared/operators.json").read_bytes())
-    ray_skins = [*sheet["outfits"], *extra]
     drivers = {op["driver"] for op in operators.values()}
-    models = {skin["model"] for op in operators.values() for skin in op["skins"].values()}
     if any(not re.fullmatch(r"[a-z][a-z0-9-]*", d) for d in drivers):
         raise RuntimeError("Invalid Live2D driver in shared/operators.json")
-    if any(not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", m) for m in [*models, *ray_skins]):
-        raise RuntimeError("Invalid Live2D model ID")
     (target / "shared").mkdir()
     (target / "shared/ray.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf8")
     package = {key: pkg[key] for key in ("name", "version", "private", "main")}
@@ -184,18 +240,5 @@ def stage(repo, target, pkg):
         include("runtime/node_modules/pngjs/" + part)
     include("shared/live2d.json")
     include("shared/operators.json")
-    for outfit in ray_skins:
-        for part in ("rig.json", "parts", "head4", "back4", f"export/{outfit}.p2lrt"):
-            include(f"Live2D/{outfit}/{part}")
-    for part in ("turn", "gaze5", "flow6"):
-        include("Live2D/D/" + part)
-    for model in sorted(models):
-        root = f"Live2D/{model}/"
-        include(root + f"export/{model}.p2lrt")
-        include(root + "rig.json")
-        rig = json.loads((repo / root / "rig.json").read_bytes())
-        for path in sorted({layer["file"] for layer in rig["layers"]}):
-            if not re.fullmatch(r"parts/[\w.-]+\.png", path, re.ASCII):
-                raise RuntimeError(f"Unexpected Live2D layer path in {model}: {path}")
-            include(root + path)
+    model_files(repo, repo, target)
     return modules["main.cjs"], sheet
