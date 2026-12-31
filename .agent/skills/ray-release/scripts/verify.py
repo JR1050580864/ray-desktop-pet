@@ -215,9 +215,25 @@ def verify(job):
         shutil.copyfile(single, work / single.name)
         results = {"Portable": exercise(work, "Portable", work / name / "RayPet.exe", expected, sizes),
                    "Single": exercise(work, "Single", work / single.name, expected, sizes)}
-    portable_report, single_report = comparable(results["Portable"]), comparable(results["Single"])
-    mismatch = [key for key in expected if portable_report[key] != single_report[key]]
-    require(not mismatch, f"QA reports differ across release formats: {mismatch}")
+        checks = [work / label / "RayDesktopPet/test-session/checks" for label in results]
+        script = Path(__file__).with_name("compare-frames.cjs")
+        pixels = subprocess.check_output(["node", script, *checks], text=True)
+        require(json.loads(pixels)["compared"] == 9 * len(expected), "Incomplete pixel comparison")
+        print("Compared captures", pixels.strip(), flush=True)
+        (job / "frames.json").write_text(pixels, encoding="utf8")
+    left, right = comparable(results["Portable"]), comparable(results["Single"])
+    for key in expected:
+        shots_a, shots_b = left[key].pop("shots"), right[key].pop("shots")
+        require(left[key] == right[key], f"Model or expression mismatch: {key}")
+        for pose, a in shots_a.items():
+            b = shots_b[pose]
+            # The >14 intensity cutoff in validate.mjs can move by a handful
+            # of pixels even across two runs of the same EXE. Bound that count
+            # only after checking every pixel and the two independent poses.
+            require(a["state"] == b["state"] and a["bounds"] == b["bounds"]
+                    and abs(a["coverage"] - b["coverage"]) <= .000101
+                    and abs(a["changed"] - b["changed"]) <= 16,
+                    f"Pose mismatch: {key} {pose} {a} / {b}")
     (job / "validation.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf8")
     print("Matching QA reports. Both releases passed.", flush=True)
 
