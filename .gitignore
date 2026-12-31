@@ -1,5 +1,6 @@
 node_modules/
 .tools/
+/dist/
 .cache/
 *.blend[0-9]
 __pycache__/

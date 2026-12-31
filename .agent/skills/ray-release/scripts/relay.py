@@ -1,4 +1,4 @@
-"""Optional, resumable transfer to a *pre-verified private draft* via GitHub Actions."""
+"""Optional, resumable transfer to the verified draft in the same repository."""
 import hashlib
 import json
 import os
@@ -10,7 +10,7 @@ import time
 
 REPO = "JR1050580864/ray-desktop-pet"
 URL = f"https://github.com/{REPO}.git"
-BLOCK = 32 * 1024 * 1024
+BLOCK = 19 * 1024 * 1024
 TAG = r"v[0-9]+\.[0-9]+\.[0-9]+"
 SHA = r"[0-9a-f]{40}"
 
@@ -37,7 +37,7 @@ def _save(job, state):
     tmp.replace(job / "relay.json")
 
 
-def _prepare(job, release_id, tag, commit, files):
+def _prepare(job, release_id, tag, commit, files, private=True):
     token = secrets.token_hex(8)
     branch = f"transfer/ray-{tag}-{token}"
     db = job / f"relay-{token}.git"
@@ -72,7 +72,8 @@ def _prepare(job, release_id, tag, commit, files):
     add_blob("checks.txt", checks.encode())
     yaml = Path(__file__).with_name("relay.yml").read_text(encoding="utf-8")
     for key, value in {"TAG": tag, "ID": str(release_id), "COMMIT": commit, "REPO": REPO,
-                       "BRANCH": branch, "RESTORE": "\n          ".join(restore)}.items():
+                       "BRANCH": branch, "PRIVATE": "true" if private else "false",
+                       "RESTORE": "\n          ".join(restore)}.items():
         yaml = yaml.replace(f"@{key}@", value)
     # The only commit with a workflow comes after all binary checkpoints.
     workflow = _git(db, "hash-object", "-w", "--stdin", stdin=yaml.encode())
@@ -82,7 +83,7 @@ def _prepare(job, release_id, tag, commit, files):
     tree.append(f"040000 tree {workflow}\t.github\n")
     checkpoint(f"Attach verified Live2D files to draft {tag}")
     _git(db, "update-ref", "refs/heads/staging", chain[-1])
-    state = dict(id=release_id, tag=tag, commit=commit, token=token, chain=chain, files=digests)
+    state = dict(id=release_id, tag=tag, commit=commit, token=token, chain=chain, files=digests, private=private)
     _save(job, state)
     return state
 
@@ -105,9 +106,11 @@ def _tip(db, ref):
     return line.split()[0] if line else ""
 
 
-def relay(job: Path, release_id: int, tag: str, commit: str, missing: list[Path]) -> str:
+def relay(job: Path, release_id: int, tag: str, commit: str, missing: list[Path], *, private=True) -> str:
     """After caller checks destination and draft, stage missing assets and return the run's head SHA."""
     job = job.resolve(strict=True)
+    if any(p.resolve().parent != job.parents[3] / "dist" for p in missing):
+        raise RuntimeError("续传仅允许项目根目录 dist 中的验收附件。")
     if (type(release_id) is not int or release_id <= 0 or not re.fullmatch(TAG, tag)
             or not re.fullmatch(SHA, commit)):
         raise RuntimeError("发布参数不合法")
@@ -119,7 +122,9 @@ def relay(job: Path, release_id: int, tag: str, commit: str, missing: list[Path]
     record = job / "relay.json"
     state = json.loads(record.read_text(encoding="utf-8")) if record.exists() else None
     if not state or state.get("closed"):
-        state = _prepare(job, release_id, tag, commit, missing)
+        state = _prepare(job, release_id, tag, commit, missing, private)
+    if state.get("private", True) != private:
+        raise RuntimeError("中转记录与本次仓库可见性不同。")
     if (state["id"], state["tag"], state["commit"]) != (release_id, tag, commit):
         raise RuntimeError("不能沿用其他发布的临时分支")
     for f in missing:
@@ -134,7 +139,7 @@ def relay(job: Path, release_id: int, tag: str, commit: str, missing: list[Path]
     for index in range(chain.index(tip) + 1 if tip else 0, len(chain)):
         new = chain[index]
         print(f"{ref} {index + 1}/{len(chain)}", flush=True)
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 _git(db, "push", f"--force-with-lease={ref}:{tip}", "origin", f"{new}:{ref}")
                 break
@@ -142,7 +147,7 @@ def relay(job: Path, release_id: int, tag: str, commit: str, missing: list[Path]
                 current = _tip(db, ref)
                 if current == new:
                     break
-                if current != tip or attempt == 2:
+                if current != tip or attempt == 5:
                     raise
                 time.sleep(2)
         tip = new

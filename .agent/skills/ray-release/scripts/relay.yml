@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   attach:
-    if: github.repository == '@REPO@' && github.event.repository.private && github.actor == 'JR1050580864' && !github.event.deleted
+    if: github.repository == '@REPO@' && github.repository_id == '1514607757' && github.event.repository.private == @PRIVATE@ && github.actor == 'JR1050580864' && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,7 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           draft="repos/@REPO@/releases/@ID@"
-          gh api "repos/@REPO@" | jq -e '.private == true'
+          gh api "repos/@REPO@" | jq -e '.id == 1514607757 and .private == @PRIVATE@ and .default_branch == "main"'
+          gh api "repos/@REPO@/git/ref/heads/main" | jq -e '.object.sha == "@COMMIT@"'
           while read -r digest file <&3; do
             gh api "$draft" > draft.json
             jq -e '.draft and .tag_name=="@TAG@" and .target_commitish=="@COMMIT@"' draft.json

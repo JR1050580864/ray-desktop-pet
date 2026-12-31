@@ -16,6 +16,42 @@ import zipfile
 from stage_live2d import stage
 
 
+def catalog(repo):
+    """Read the complete source catalog before staging can filter any skin."""
+    def read(name):
+        return json.loads((repo / "shared" / name).read_bytes())
+
+    ray = read("ray.json")
+    extra = read("live2d.json")
+    operators = read("operators.json")
+    if ray["outfits"].keys() & extra.keys() or "Ray" in operators:
+        raise ValueError("Overlapping Live2D catalog entries")
+    outfits = {**ray["outfits"], **extra}
+    models = {f"2D-{skin}": skin for skin in outfits}
+    menu = [(ray["name"], outfits)]
+    for operator, item in operators.items():
+        labels = {}
+        for key, skin in item["skins"].items():
+            qa_id = f"2D-{operator}-{key}"
+            if qa_id in models:
+                raise ValueError(f"Ambiguous QA identifier: {qa_id}")
+            models[qa_id] = skin["model"]
+            labels[key] = skin["name"]
+        if not labels:
+            raise ValueError(f"Empty operator: {operator}")
+        menu.append((item["name"], labels))
+    return models, menu
+
+
+def skin_guide(menu):
+    rows = []
+    for name, outfits in menu:
+        choices = [f"{str(i) + ' 键 ' if i <= 9 else ''}{key} {label}"
+                   for i, (key, label) in enumerate(outfits.items(), 1)]
+        rows.append(f"  {name}　" + "、".join(choices))
+    return "\n".join(rows)
+
+
 def build(repo, job, commit):
     if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64") or struct.calcsize("P") != 8:
         raise RuntimeError("Use 64-bit Python on Windows x64")
@@ -47,7 +83,12 @@ def build(repo, job, commit):
     if (modules / "electron/dist/version").read_text().strip() != pkg["dependencies"]["electron"]:
         raise RuntimeError("Electron binary version mismatch")
 
+    models, menu = catalog(repo)
     main, sheet = stage(repo, target, pkg)
+    if catalog(target) != (models, menu):
+        raise RuntimeError("Live2D catalog changed during packaging")
+    (job / "catalog.json").write_text(json.dumps(models, indent=2), encoding="utf8")
+    print(f"Live2D: {len(menu)} operators, {len(models)} skins", flush=True)
     licenses = target / "licenses"
     licenses.mkdir()
     shutil.copyfile(Path(sys.base_prefix) / "LICENSE.txt", licenses / "Python.txt")
@@ -70,23 +111,29 @@ kids=[StringFileInfo([StringTable('080404b0',[
  StringStruct('ProductName','莱伊桌宠'), StringStruct('ProductVersion','{version}'),
  StringStruct('OriginalFilename','RayPet.exe')])]),
  VarFileInfo([VarStruct('Translation',[2052,1200])])])""", encoding="utf8")
-    outfits = "、".join(f"{key} {value}" for key, value in sheet["outfits"].items())
     info = fr"""莱伊桌宠    Live2D    v{version}    Windows x64
 项目快照    {commit}
 
 完整解压后，双击 RayPet.exe。请保留同目录的 _internal 文件夹。
-无需另装 Python、Node.js 或 Electron。莱伊启动后会出现在主屏右下方。
+无需另装 Python、Node.js 或 Electron。{sheet["name"]}启动后会出现在主屏右下方。
 如窗口不在视野内，单击系统托盘的兔子图标可复位。
 
+切换干员和皮肤
+  全部 {len(menu)} 位干员和 {len(models)} 款皮肤共用一个桌宠窗口。
+  右键角色或托盘图标，在「切换干员」中选人，再到「选择皮肤」中换装。
+  双击角色可轮换当前干员的皮肤。单击角色后，也可按下方数字键换装。
+  本次运行期间，切回一位干员时会恢复上次为其选择的皮肤。
+
+{skin_guide(menu)}
+
 操作
-  右键人物或托盘图标可查看菜单。滚轮缩放，按住左键拖动移动。
-  在头顶停留或轻轻来回抚摸。双击换装，点击角色后按 1、2、3、4 指定服饰。
-  {outfits}。
+  滚轮缩放，按住左键拖动角色。在菜单中可暂停或恢复「跟随鼠标」。
+  鼠标停在头顶，轻轻来回移动约 1.5 秒即可摸头，无需按键。
   按 Esc 或在托盘菜单中选择退出。
 
 本地数据
   配置和缓存位于 %LOCALAPPDATA%\RayDesktopPet。
-  主程序和四套服饰均可离线运行。
+  主程序和全部皮肤均可离线运行。
 
 组件许可
   _internal\pet\engine 下的 LICENSE 和 LICENSES.chromium.html

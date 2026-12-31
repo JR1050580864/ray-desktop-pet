@@ -101,12 +101,20 @@ def version_assets(dist, tag):
     return [manifest, *paths]
 
 
-def notes(tag, commit, summary):
+def notes(tag, commit, summary, shared):
+    sheet, extra, operators = [json.loads((shared / name).read_bytes()) for name in
+                               ("ray.json", "live2d.json", "operators.json")]
+    actors = {sheet["name"]: list(sheet["outfits"].values()) + list(extra.values())}
+    for profile in operators.values():
+        actors[profile["name"]] = [item["name"] for item in profile["skins"].values()]
+    lineup = "\n".join(f"- **{name}**　{'、'.join(skins)}" for name, skins in actors.items())
     return f"""## 莱伊桌宠 · Live2D · Windows x64
 
 {summary.strip()}
 
-本次发行包包含砂岩行装、夜班巡线、风铃假日、晴湾逐浪四套服饰，仅提供 Live2D 模式。3D 工程保留在源码仓库中。
+一个应用包含 {len(actors)} 位干员、{sum(map(len, actors.values()))} 款 Live2D 皮肤。3D 工程保留在源码仓库中。
+
+{lineup}
 
 | 下载文件 | 使用方式 |
 | --- | --- |
@@ -114,9 +122,9 @@ def notes(tag, commit, summary):
 | *-Single.exe | 双击后等待内置组件展开 |
 | SHA256SUMS.txt | 用 PowerShell 的 Get-FileHash 核对 SHA-256 |
 
-在角色头顶来回轻抚，无需按键。单击角色后按 1–4 换装，滚轮缩放，左键拖动，Esc 退出。单击系统托盘兔子图标可复位。
+右键角色或托盘图标切换干员和皮肤。双击换装，或单击角色后按菜单中的数字键。滚轮缩放，左键拖动，Esc 退出。单击托盘兔子图标复位。
 
-两种包均已完成四套服饰的渲染和窗口交互测试。当前 EXE 未做数字签名。
+两种包均已完成全部皮肤的渲染和窗口交互测试。当前 EXE 未做数字签名。
 
 [源码快照 {commit[:7]}](https://github.com/{REPO}/commit/{commit})"""
 
@@ -137,10 +145,13 @@ def missing_assets(release, expected):
     return missing
 
 
-def publish(api, job, tag, commit, summary, allow_relay=False):
+def publish(api, job, dist, tag, commit, summary, verified, allow_relay=False):
     require(api.public_tag in (None, tag), "公开发布授权与版本不符。")
-    assets = version_assets(job / "dist", tag)
+    require(dist == job.parents[3] / "dist" and dist == dist.resolve(), "只允许上传项目根目录 dist 的附件。")
+    assets = version_assets(dist, tag)
     expected = {p.name: (p.stat().st_size, digest(p)) for p in assets}
+    require(expected == {name: tuple(spec) for name, spec in verified.items()},
+            "dist 内的文件与本次验收结果不符。")
     api.verify_target()
     require(api.request("GET", "/git/ref/heads/main")["object"]["sha"] == commit,
             "远端 main 已发生变化，请重新核对。")
@@ -151,7 +162,8 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
     else:
         draft = api.request("POST", "/releases", {
             "tag_name": tag, "target_commitish": commit, "draft": True, "prerelease": False,
-            "name": f"莱伊桌宠 {tag} · Live2D · Windows x64", "body": notes(tag, commit, summary)})
+            "name": f"莱伊桌宠 {tag} · Live2D · Windows x64",
+            "body": notes(tag, commit, summary, job / "payload/shared")})
     check_draft(draft, tag, commit)
     route = "/releases/" + str(int(draft["id"]))
 
@@ -176,7 +188,8 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
         # Do not compete with a previous transfer job in the same workspace.
         if (job / "relay-started").exists() or (allow_relay and interrupted.exists()):
             break
-        print("上传", path.name, flush=True)
+        require(digest(path) == expected[path.name][1], "附件在验收后发生变化。")
+        print("上传", path, flush=True)
         try:
             api.request("POST", route + "/assets?name=" + quote(path.name), upload=path)
         except APIError as exc:
@@ -194,9 +207,11 @@ def publish(api, job, tag, commit, summary, allow_relay=False):
         require(allow_relay, "大文件直传未完成，草稿已保留。核对 Actions 额度后可用 --relay 继续。")
         import relay
         api.verify_target()
-        require(api.public_tag is None, "私有仓库的 Actions 中转不适用于公开发布。")
+        require(api.request("GET", "/actions/permissions")["enabled"], "此仓库未启用 Actions。")
+        require(all(digest(p) == expected[p.name][1] for p in assets), "续传前 dist 校验失败。")
         (job / "relay-started").touch()
-        transfer = relay.relay(job, draft["id"], tag, commit, [p for p in assets if p.name in missing])
+        transfer = relay.relay(job, draft["id"], tag, commit, [p for p in assets if p.name in missing],
+                               private=api.public_tag is None)
         print("临时传输任务", transfer, flush=True)
         for _ in range(40):
             if not remaining():

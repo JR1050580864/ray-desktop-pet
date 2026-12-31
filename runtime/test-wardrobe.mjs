@@ -5,7 +5,8 @@ import { liveCatalog, operatorCatalog, operatorFor, outfitsFor, slotsFor, wardro
 
 const read = file => JSON.parse(readFileSync(new URL('../shared/' + file, import.meta.url)))
 const base = read('ray.json'), extra = read('live2d.json')
-const common = [...'ABCD'], full = [...common, 'E']
+const common = Object.keys(base.outfits), full = [...common, ...Object.keys(extra)]
+assert.deepEqual(full.slice(0,5), [...'ABCDE'])
 const build = available => ({ ...base, ...liveCatalog(base.outfits, extra, available) })
 const sheet = build(() => true)
 const ids = (s, mode) => Object.keys(outfitsFor(s, mode))
@@ -16,7 +17,7 @@ assert.deepEqual(slotsFor(sheet, '2D'), full)
 assert.deepEqual(slotsFor(sheet, '3D'), common)
 
 const partial = build((id, file) => id !== 'E' || file !== 'export/E.p2lrt')
-assert.deepEqual(ids(partial, '2D'), common)
+assert.deepEqual(ids(partial, '2D'), full.filter(k=>k!=='E'))
 assert.deepEqual(slotsFor(partial, '2D'), full)
 const absent = { mode: '2D', outfit: 'A' }
 wardrobe(partial, absent).choose('E')
@@ -45,8 +46,10 @@ for (const outfit of common) for (const id of Object.keys(extra)) {
 }
 const entries = read('operators.json')
 const sample = {...sheet,operators:operatorCatalog(entries,(_,model)=>model!=='AmiyaB')}
-assert.deepEqual(slotsFor(sample,'2D','Amiya'),['A1','A2','B','C'])
-assert.deepEqual(Object.keys(outfitsFor(sample,'2D','Amiya')),['A1','A2','C'])
+const amiya = Object.keys(entries.Amiya.skins)
+assert.deepEqual(amiya.slice(0,4),['A1','A2','B','C'])
+assert.deepEqual(slotsFor(sample,'2D','Amiya'),amiya)
+assert.deepEqual(Object.keys(outfitsFor(sample,'2D','Amiya')),amiya.filter(k=>k!=='B'))
 assert.equal(operatorFor(sample,'Amiya','C').aspect,1)
 assert.equal(operatorFor(sample,'Amiya','A1').aspect,entries.Amiya.aspect)
 assert.deepEqual(operatorFor(sample,'Amiya','A2').head,entries.Amiya.skins.A2.head)
@@ -70,8 +73,10 @@ switcher.choose('B')
 switcher.operator('Lemuen')
 assert.equal(local.outfit,'C')
 const absentB = operatorCatalog(entries,(_,m)=>m!=='LemuenB').Lemuen
-assert.deepEqual(absentB.slots,['A','B','C'])
-assert.deepEqual(Object.keys(absentB.skins),['A','C'])
+const lemuen=Object.keys(entries.Lemuen.skins)
+assert.deepEqual(lemuen.slice(0,3),['A','B','C'])
+assert.deepEqual(absentB.slots,lemuen)
+assert.deepEqual(Object.keys(absentB.skins),lemuen.filter(k=>k!=='B'))
 const trial = {
   ...entries.Chen,
   skins:{A:entries.Chen.skins.A,B:{name:'未完成',model:'Pending'},C:{name:'试装',model:'Sample'}}
@@ -116,8 +121,11 @@ if (process.argv.includes('--installed')) {
     }
     return true
   })
-  assert.deepEqual(Object.keys(roster.Lemuen.skins),['A','B','C'])
+  assert.deepEqual(Object.keys(roster),Object.keys(entries))
+  for (const [id,entry] of Object.entries(entries)) {
+    assert.deepEqual(Object.keys(roster[id].skins),Object.keys(entry.skins))
+    for (const [key,skin] of Object.entries(entry.skins)) assert.equal(roster[id].skins[key],skin.model)
+  }
   assert.equal(roster.Chen.skins.A,'Chen')
-  assert.deepEqual(Object.keys(roster.Amiya.skins),['A1','A2','B','C'])
   console.log('Additional Live2D manifests and bindings present')
 }

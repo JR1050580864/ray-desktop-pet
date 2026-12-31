@@ -10,8 +10,8 @@ import sys
 import tempfile
 import zipfile
 
-from github_release import (ENV, ORIGIN, OWNER, REPO, GitHub, confirm, digest, publish, require,
-                            version_assets)
+from github_release import ENV, ORIGIN, OWNER, REPO, GitHub, confirm, publish, require
+from distribution import inventory, promote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -116,6 +116,7 @@ def build(tag, commit):
         snapshot(commit, src)
         require(versions(src)[0] == tag, "提交与版本号不匹配。")
         subprocess.run(["node", "runtime/test.mjs"], cwd=src, check=True)
+        subprocess.run(["node", "runtime/test-wardrobe.mjs", "--installed"], cwd=src, check=True)
         subprocess.run([VENV, "-X", "utf8", HERE / "build.py", "--source", src, "--job", job,
                         "--commit", commit], cwd=ROOT, check=True)
     # Run the independent install test from the host Python. On some Windows
@@ -129,9 +130,10 @@ def build(tag, commit):
 
 def evidence(job, tag):
     report = json.loads((job / "validation.json").read_bytes())
-    require(all(set(report[key]) == {"2D-" + s for s in "ABCD"} for key in ("Portable", "Single")),
-            "两种发行包必须各自通过 A–D 验收。")
-    return {p.name: [p.stat().st_size, digest(p)] for p in version_assets(job / "dist", tag)}
+    catalog = json.loads((job / "catalog.json").read_bytes())
+    require(catalog and all(set(report[key]) == set(catalog) for key in ("Portable", "Single")),
+            "两种发行包必须通过全部干员和皮肤的验收。")
+    return inventory(job / "dist", tag)
 
 
 def validated(tag, commit, new):
@@ -149,8 +151,9 @@ def validated(tag, commit, new):
             re.fullmatch(r"live-[a-z0-9_]+", record["job"]), "验收记录不匹配。")
     job = STORE / "builds" / record["job"]
     require(evidence(job, tag) == record["files"], "本地文件与原验收记录不一致，停止续传。")
-    print("验收文件", job / "dist", flush=True)
-    return job, record["files"]
+    dist = promote(ROOT, job, tag, record["files"])
+    print("已验收的发行文件", dist, flush=True)
+    return job, dist, record["files"]
 
 
 def clean(commit):
@@ -174,7 +177,7 @@ def ship(api, args, head, published, drafts, remote, tags):
         require(tag not in tags, "标签已存在，不会覆盖。")
         git("merge-base", "--is-ancestor", remote, head)
         print("待推送的提交\n" + git("log", "--oneline", remote + ".." + head), flush=True)
-    job, expected = validated(tag, head, not done and tag not in drafts)
+    job, dist, expected = validated(tag, head, not done and tag not in drafts)
     clean(head)
     if done:
         confirm(api, tag, head, expected)
@@ -184,7 +187,7 @@ def ship(api, args, head, published, drafts, remote, tags):
         if remote != head:
             git("-c", "push.followTags=false", "push", "origin", head + ":refs/heads/main")
         require(refs()[0] == head, "推送后远端 main 校验失败。")
-        publish(api, job, tag, head, args.summary, allow_relay=args.relay)
+        publish(api, job, dist, tag, head, args.summary, expected, allow_relay=args.relay)
     tip, actual = refs()
     require(actual.get(tag) == head and tip == head, "远端 main 或标签与验收提交不符。")
     import relay
@@ -205,7 +208,7 @@ def main():
     release.add_argument("--tag", required=True)
     release.add_argument("--commit", required=True)
     release.add_argument("--summary", required=True)
-    release.add_argument("--relay", action="store_true", help="仅在直传中断后，允许使用私有仓库 Actions")
+    release.add_argument("--relay", action="store_true", help="仅在直传中断后允许使用同一仓库的 Actions 续传")
     for command in (plan, setup, release):
         command.add_argument("--public-target", metavar="OWNER/REPO@vX.Y.Z",
                              help="仅在用户明确同意公开该版本的源码、模型和发行附件后指定。默认为私有。")
@@ -216,7 +219,9 @@ def main():
         require(head == args.commit, "提交号不匹配。")
         tag = "v" + json.loads(git("show", head + ":runtime/package.json"))["version"]
         number(tag)
-        print(evidence(build(tag, head), tag))
+        job = build(tag, head)
+        files = evidence(job, tag)
+        print(promote(ROOT, job, tag, files), files)
         return
     for flags in ([], ["--push"]):
         require(git("remote", "get-url", *flags, "--all", "origin") == ORIGIN, "仓库 URL 不符合预期。")
@@ -226,7 +231,6 @@ def main():
         repo, _, public_tag = args.public_target.partition("@")
         require(repo == REPO and TAG.fullmatch(public_tag) and not offline
                 and public_tag == getattr(args, "tag", public_tag), "公开仓库或版本指定错误。")
-        require(not getattr(args, "relay", False), "公开发布只允许直传。")
     api = None if offline else GitHub(public_tag=public_tag)
     rows = [] if offline else api.releases()
     drafts = {r["tag_name"]: r["target_commitish"] for r in rows if r["draft"]}
