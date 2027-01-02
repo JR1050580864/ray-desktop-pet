@@ -31,7 +31,7 @@ export async function validate({sheet,select,Behavior,only}) {
     const shots = {}
     let original
     async function snap(pose,override={}) {
-      if(profile.driver==='lemuen' && ['hover','pet'].includes(pose) && f.state!==pose)
+      if(['lemuen','humus','marcille','yao','dagda','lutuo','zhisong','meila','ensemble-pose','phantom'].includes(profile.driver) && ['hover','pet'].includes(pose) && f.state!==pose)
         throw Error(id+' '+pose+' 未触发，当前状态 '+f.state)
       const props = {...f,...override}
       for(let i=0;i<4;i++) model.draw(props,1/30,state)
@@ -52,8 +52,8 @@ export async function validate({sheet,select,Behavior,only}) {
       const w=model.canvas.width,h=model.canvas.height
       const ctx=c.getContext('2d')
       ctx.fillStyle='#f6f3f0';ctx.fillRect(0,0,c.width,c.height)
-      if(['amiya','lemuen'].includes(profile.driver)){
-        const span=Math.min(w,h/profile.aspect), tall=span/profile.aspect
+      if(['amiya','lemuen','humus','marcille','yao','dagda','lutuo','zhisong','meila','ensemble-pose','phantom'].includes(profile.driver)){
+        const span=Math.min(w,h*profile.aspect), tall=span/profile.aspect
         const side=tall*profile.head.radius*3.7
         ctx.drawImage(model.canvas,(w-span)/2+profile.head.x*span-side/2,(h-tall)/2+profile.head.y*tall-.89*tall*profile.head.radius,side,side,0,0,620,612)
       }else ctx.drawImage(model.canvas,(w-h*.36)/2,h*.006,h*.36,h*.355,0,0,620,612)

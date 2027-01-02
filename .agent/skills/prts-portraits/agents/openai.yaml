@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRTS 干员立绘下载与归档"
+  short_description: "按干员名从 PRTS 下载精英零、精英二和全部时装原图，校验后分目录归档"
+  default_prompt: "用 $prts-portraits 按我给出的干员名单下载精英零、精英二和全部可选时装原图，分目录归档并核对缺图。"

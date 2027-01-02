@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__CSP__'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五人服设与动作回放 · Live2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei UI",sans-serif;color:#252933;background:#f7f6f2}
+main{width:min(1410px,94vw);margin:0 auto 50px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 16px;border-bottom:1px solid #d3d4d0}
+h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.04em}h1 span{color:#aa422d;margin-right:9px}header small,small,footer{color:#646973}
+nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+nav{gap:26px;margin:12px 0 16px}
+button,select{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer}
+button:hover,a:hover{color:#b74731}button:focus-visible{outline:2px solid #b74731}
+nav button{font-size:18px;font-weight:600;padding:5px 0;border-bottom:3px solid transparent}nav button.on{border-color:#bc462b;color:#9f3921}
+nav small{font-weight:400;font-size:13px;margin-left:8px}
+.grid{display:grid;grid-template-columns:minmax(325px,39%) 1fr;gap:30px}
+#stage{background:#242834;position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5;border-radius:4px}
+#stage>*{position:absolute;width:100%;height:100%;object-fit:contain}
+#stage img{padding:10px}
+#stage.pale{background:#eee9de}
+#stage.check{background:repeating-conic-gradient(#aaa 0% 25%,#ccc 25% 50%) 0 0/24px 24px}
+select{width:100%;border:1px solid #c6c7c1;font-weight:600;font-size:17px;padding:9px 12px;border-radius:4px;background:white}
+.row{margin:10px 0} .row button{font-size:14px;padding:4px 10px;border:1px solid #d4d2ce;border-radius:3px}
+.row button.on{background:#313540;color:white;border-color:#313540}
+h2{font-size:18px;margin:20px 0 5px}h2 small{font-size:13px;font-weight:400;margin-left:12px}
+#faces{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+#faces button{padding:0;background:white;display:grid;grid-template-columns:1fr 1fr;border:1px solid #dddcd5;border-radius:4px;overflow:hidden}
+#faces button.on{outline:2px solid #be4c2c}
+#faces span{grid-column:1/3;padding:5px;font-size:14px}
+.cell{display:block;width:100%;aspect-ratio:1;background-size:600% 100%;background-position:center;background-repeat:no-repeat}
+#refs{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:10px}
+a{color:#38445b;text-underline-offset:3px}
+#refs a{text-decoration:none;background:#edece6;text-align:center;border-radius:4px;overflow:hidden;padding-bottom:4px}
+#refs img{width:100%;height:106px;display:block;object-fit:cover;object-position:center;margin-bottom:4px}
+#note{color:#616671;font-size:14px;min-height:28px}
+footer{font-size:13px;padding:14px 0;border-top:1px solid #cecfca;margin-top:16px}
+footer a{margin-right:14px}#count{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.grid{display:block}#stage{max-height:66vh;margin:auto}nav{gap:12px}nav button{font-size:16px}nav small,header small{display:none}#faces{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<header><h1><span>Live2D</span>服设与动作回放</h1><small>5 位干员　/　23 套服装　/　33 个姿势　/　198 个表情</small></header>
+<nav id="people"></nav>
+<div class="grid">
+<section>
+<div id="stage"><video id="movie" autoplay loop muted controls playsinline></video><img id="still" hidden alt="姿势与表情"></div>
+<div class="row" id="modes"></div>
+<div class="row"><button id="background">切换背景</button><a id="zoom" target="_blank">打开原尺寸</a><small id="count"></small></div>
+</section>
+<section>
+<select id="choose" aria-label="服装与姿势"></select>
+<div class="row"><button id="prev">← 上一姿势</button><button id="next">下一姿势 →</button><a id="art" target="_blank">查看服设原图 ↗</a>　<a id="project" target="_blank">模型工程 ↗</a></div>
+<p id="note"></p>
+<h2>表情对照<small>每格左侧为服设原图，右侧为桌宠。点击可看全身。</small></h2>
+<div id="faces"></div>
+<h2>动作与轮廓<small>点击图片查看大图</small></h2>
+<div id="refs"></div>
+</section>
+</div>
+<footer><p>短片由本机桌宠驱动以 24 帧每秒受控回放，包含追视、折返、悬停、轻抚、移开和第 5 格表情。桌面待机时，六种表情按轮次随机播放。</p>
+<p>从项目根目录打开「启动桌宠.cmd」，右键切换干员和皮肤，双击轮换当前干员的姿势。独立 Cubism 文件使用自身的参数和物理，部分动作与口型由桌宠额外绘制。</p>
+<a href="./验收记录.md">验收记录</a><a href="./多帧率实测.json">多帧率实测</a><a href="./渲染实测.json">WebGL 实测</a></footer>
+</main>
+<script>
+const data=/*MANIFEST*/null
+const el=id=>document.getElementById(id)
+let current,mode,background=0
+function button(root,text,click,active){
+ const b=document.createElement('button')
+ b.textContent=text
+ b.classList.toggle('on',!!active)
+ b.onclick=click
+ el(root).appendChild(b)
+ return b
+}
+const names=Object.keys(data)
+function display(k){
+ mode=k
+ const item=current,base=item.base
+ const isMovie=k==='video',url=base+(isMovie?'.mp4':'-'+k+'.png')
+ const video=el('movie')
+ video.hidden=!isMovie
+ el('still').hidden=isMovie
+ if(isMovie){video.poster=base+'-neutral.png';video.src=url;video.play().catch(()=>{})}
+ else{video.pause();el('still').src=url}
+ el('zoom').href=url
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===k))
+}
+function select(op,id){
+ if(!data[op])op=names[0]
+ const {name,skins}=data[op],keys=Object.keys(skins)
+ if(!skins[id])id=keys[0]
+ const index=keys.indexOf(id),item=current=skins[id]
+ const {base,art,rects,labels,keys:anim}=item
+ const hash='#'+op+'-'+id
+ if(location.hash!==hash)history.pushState(null,'',hash)
+ el('people').replaceChildren()
+ for(const key of names){
+  const b=button('people',data[key].name,()=>select(key),op===key)
+  const small=document.createElement('small');small.textContent=Object.keys(data[key].skins).length+' 姿势';b.append(small)
+ }
+ const reel=document.createElement('a')
+ reel.textContent='▶　88 秒总览'
+ reel.href='五人动作总览.mp4'
+ reel.target='_blank'
+ reel.style.cssText='margin-left:auto;color:#9f3921;font-weight:600'
+ el('people').append(reel)
+ el('count').textContent=(index+1)+' / '+keys.length
+ el('choose').replaceChildren(...keys.map(k=>new Option(k+'　'+skins[k].title,k)))
+ el('choose').value=id
+ el('choose').onchange=e=>select(op,e.target.value)
+ el('prev').onclick=()=>select(op,keys[(index+keys.length-1)%keys.length])
+ el('next').onclick=()=>select(op,keys[(index+1)%keys.length])
+ el('art').href=art
+ el('project').href='../../Live2D/'+op+id+'/'
+ el('note').textContent=item.note
+ el('modes').replaceChildren()
+ for(const [k,v] of Object.entries({video:'动态',neutral:'原姿',left:'左转',right:'右转',blink:'眨眼',hover:'悬停',pet:'轻抚'}))
+  button('modes',v,()=>display(k)).dataset.mode=k
+ el('faces').replaceChildren()
+ labels.forEach((label,i)=>{
+  const b=button('faces','',()=>display(anim[i]))
+  b.dataset.mode=anim[i]
+  const [x,y,w,h]=rects[i],side=Math.min(w,h*.87)
+  const src=document.createElement('div'),dst=document.createElement('div')
+  src.className=dst.className='cell'
+  src.style.backgroundImage='url("'+art+'")'
+  src.style.backgroundSize=(153600/side)+'% '+(102400/side)+'%'
+  src.style.backgroundPosition=((x+(w-side)/2)*100/(1536-side))+'% '+((y+Math.max(0,h-side-24)*.5)*100/(1024-side))+'%'
+  dst.style.backgroundImage='url("'+base+'-expressions.png")'
+  dst.style.backgroundPosition=(i*20)+'% 50%'
+  const cap=document.createElement('span')
+  cap.textContent=label
+  b.append(src,dst,cap)
+ })
+ el('refs').replaceChildren()
+ for(const [k,label] of [['nine','九向追视'],['motion','折返与轻抚'],['edges','四种背景']]){
+  const a=document.createElement('a'),img=document.createElement('img')
+  a.href=img.src=base+'-'+k+'.png';a.target='_blank';img.alt=label;a.append(img,label);el('refs').append(a)
+ }
+ display('video')
+}
+el('background').onclick=()=>{
+ if(mode==='video')display('neutral')
+ el('stage').className=['','pale','check'][++background%3]
+}
+function load(){select(...location.hash.slice(1).split('-'))}
+onpopstate=onhashchange=()=>{if(location.hash.slice(1)!==current.base.replace('/','-'))load()}
+load()
+</script>
+</html>

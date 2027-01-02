@@ -62,7 +62,9 @@ if (require.main === module) {
   else if (process.argv.includes('--path')) console.log(exe)
   else {
     const operator = process.argv.find(arg=>/^--operator=[A-Za-z][\w-]*$/.test(arg))
-    const child = spawn(exe,[__dirname,'--2d',...(operator?[operator]:[])],{cwd:__dirname,detached:true,stdio:'ignore'})
+    const mode = process.argv.find(arg=>arg==='--3d' || arg==='--2d')
+    const args = mode==='--3d' ? [mode] : [mode,operator].filter(Boolean)
+    const child = spawn(exe,[__dirname,...args],{cwd:__dirname,detached:true,stdio:'ignore'})
     child.unref()
   }
 }

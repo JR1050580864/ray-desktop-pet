@@ -3,6 +3,7 @@ const { readFile, writeFile, mkdir } = require('node:fs/promises')
 const { join, resolve, sep, extname } = require('node:path')
 const { PNG } = require('pngjs')
 const { liveCatalog, operatorCatalog, operatorFor, outfitsFor, slotsFor, wardrobe } = require('./wardrobe.mjs')
+const { contains, desktopLayout, fitHeight } = require('./viewport.mjs')
 const sheet = { ...require('../shared/ray.json') }
 const compare = process.argv.includes('--compare')
 const trace = process.argv.includes('--trace')
@@ -56,9 +57,8 @@ async function assets(request) {
   } catch { return new Response('Missing ' + name, { status: 404 }) }
 }
 let win, tray, timer, drag, menuOpen = false, ignoring = false, trayKey
-// Keep the requested DIP size. At fractional DPI, Electron can round the
-// bounds outwards, so reusing the measured size on every move causes growth.
-let petSize
+let feet, petBounds, hostBounds, displayId, zoomHeight
+let ready = false
 const modes = ['2D','3D']
 const state = { mode: process.argv.includes('--3d') ? '3D' : sheet.defaultMode, outfit: sheet.defaultOutfit, follow: true, turn: 0 }
 // Source checkout only. The four-outfit distribution and legacy replays
@@ -84,6 +84,8 @@ const clamp = (n, a, b) => Math.min(Math.max(n,a),b)
 const wear = wardrobe(sheet, state)
 const requestedOperator = args => args.find(arg=>arg.startsWith('--operator='))?.slice(11)
 const currentOperator = () => operatorFor(sheet,state.operator,state.outfit)
+const widest = Math.max(operatorFor(sheet).aspect, ...Object.values(sheet.operators ?? {}).flatMap(op =>
+  [op.aspect, ...Object.values(op.frames).map(frame => frame.aspect)]))
 if (!qa && requestedOperator(process.argv)) wear.operator(requestedOperator(process.argv))
 function send() {
   win.webContents.send('state', state)
@@ -94,24 +96,40 @@ function send() {
     tray.setContextMenu(menu())
   }
 }
-function box(height, work = screen.getPrimaryDisplay().workArea) {
-  const aspect = currentOperator().aspect
-  const h = Math.round(clamp(height, 220, Math.min(work.height - 16, (work.width-16)/aspect, 1300)))
-  return { width: Math.round(h * aspect), height: h }
+function place(display, height, moving = false) {
+  displayId = display.id
+  const {bounds, host} = desktopLayout(display.workArea, widest, currentOperator().aspect, height, feet, moving)
+  petBounds = bounds
+  // Fractional DPI can round native bounds outwards. Compare requests,
+  // never feed the measured size back into either the pet or the host.
+  // Even after a partial drag off-screen, leave the old picture in place
+  // while its replacement loads if both rectangles fit the existing host.
+  if (!hostBounds || host.width !== hostBounds.width || host.height !== hostBounds.height ||
+      !contains(hostBounds,bounds) || (moving && (host.x !== hostBounds.x || host.y !== hostBounds.y))) {
+    win.setBounds(host)
+    hostBounds = host
+  }
+  const origin = win.getContentBounds()
+  state.viewport = {...bounds, x:bounds.x-origin.x, y:bounds.y-origin.y}
 }
 function reset() {
-  const a = screen.getPrimaryDisplay().workArea
-  petSize = box(Math.min(a.height * .58, 650), a)
-  win.setBounds({ ...petSize, x:a.x+a.width-petSize.width-32, y:a.y+a.height-petSize.height-16 })
+  hostBounds = null
+  const primary = screen.getPrimaryDisplay(), a = primary.workArea
+  const aspect = currentOperator().aspect
+  zoomHeight = fitHeight(a, aspect, Math.min(a.height * .58, 650))
+  feet = smoke ? {x:a.x+a.width/2, y:a.y+Math.floor((a.height+zoomHeight)/2)}
+    : {x:a.x+a.width-Math.round(zoomHeight*aspect)/2-32, y:a.y+a.height-16}
+  place(primary,zoomHeight)
   state.turn = 0
 }
 function resizeFromFeet(factor) {
-  const b = win.getContentBounds(), a = screen.getDisplayMatching(b).workArea
-  const s = box(petSize.height * factor, a)
-  const x = Math.round(clamp(b.x + (petSize.width-s.width)/2, a.x, a.x+a.width-s.width))
-  const y = Math.round(clamp(b.y+petSize.height-s.height, a.y, a.y+a.height-s.height))
-  petSize = s
-  win.setBounds({ ...petSize,x,y })
+  // Only dragging changes displays. Matching a fresh rectangle near the
+  // monitor boundary can jump to a neighbour at fractional scale.
+  const display = screen.getAllDisplays().find(d=>d.id===displayId) ?? screen.getPrimaryDisplay()
+  // A wide skin may have to fit a portrait monitor. Keep the requested
+  // height for the return trip unless the user actually scrolled.
+  if (factor !== 1) zoomHeight = fitHeight(display.workArea, currentOperator().aspect, petBounds.height * factor)
+  place(display, zoomHeight)
 }
 function action(what, value) {
   if (what === 'quit') return app.quit()
@@ -119,6 +137,7 @@ function action(what, value) {
   if (what === 'operator') wear.operator(value)
   if (what === 'loadFailed') {
     const {failed,previous,reason} = value
+    if (testing) console.error('Load failed',failed.operator,failed.outfit,reason)
     if (['mode','operator','outfit'].some(k=>failed[k]!==state[k])) return
     wear.operator(previous.operator)
     wear.mode(previous.mode)
@@ -152,7 +171,7 @@ function action(what, value) {
     // Very short drags can begin and end between two 25 ms pointer samples.
     const point = currentOperator().driver && Number.isFinite(value?.x) && Number.isFinite(value?.y)
       ? value : screen.getCursorScreenPoint()
-    drag = value ? { ...point, window: win.getContentBounds() } : null
+    drag = value ? { ...point, window:petBounds } : null
     return
   }
   send()
@@ -184,24 +203,23 @@ function menu() {
     {label:'恢复位置、大小和视角',click:()=>action('reset')},
     {label:'操作说明',click:()=>dialog.showMessageBox(win,{title:name,message:'在头顶停留，或轻轻来回抚摸约 1.5 秒',
       detail:(operators.length>1?'右键角色或托盘图标可切换干员和选择皮肤。\n':'')+
-        (['Amiya','Lemuen'].includes(operator)?'鼠标放在头部以外静止约 6–13 秒，'+name+'会随机变换表情。\n':'')+
+        (['Amiya','Lemuen','Humus','Marcille','Yao','Dagda','Lutuo','Zhisong','Meila','Lappland','Phantom','Exusiai','Logos','Thorns'].includes(operator)?'鼠标放在头部以外静止约 6–13 秒，'+name+'会随机变换表情。\n':'')+
         '左键拖动  ·  滚轮缩放  ·  双击换装\n按 '+numbers.filter(n=>n<=9).join('、')+' 选择皮肤'+controls,buttons:['知道了']})},
     {type:'separator'}, {label:operators.length>1?'退出桌宠':'退出莱伊',click:()=>action('quit')}
   ])
 }
 function pointer(pos = screen.getCursorScreenPoint()) {
-  const b = win.getContentBounds()
   if (drag) {
-    const a = screen.getDisplayNearestPoint(pos).workArea
-    const x = Math.round(clamp(pos.x - drag.x + drag.window.x, a.x-b.width*.65, a.x+a.width-b.width*.35))
-    const y = Math.round(clamp(pos.y - drag.y + drag.window.y, a.y-b.height*.10, a.y+a.height-b.height*.24))
-    if (x !== b.x || y !== b.y) {
-      win.setBounds({ ...petSize, x, y })
-      b.x = x
-      b.y = y
+    const display = screen.getDisplayNearestPoint(pos)
+    const x = pos.x - drag.x + drag.window.x, y = pos.y - drag.y + drag.window.y
+    if (x !== petBounds.x || y !== petBounds.y) {
+      feet = {x:x+petBounds.width/2, y:y+petBounds.height}
+      place(display, petBounds.height, true)
+      send()
     }
   }
-  win.webContents.send('pointer', [(pos.x-b.x)/b.width, (pos.y-b.y)/b.height, !!drag || menuOpen])
+  const origin = win.getContentBounds()
+  win.webContents.send('pointer', [pos.x-origin.x, pos.y-origin.y, !!drag || menuOpen])
 }
 function trayIcon() {
   const png = new PNG({width:48,height:48})
@@ -233,13 +251,14 @@ async function launch() {
       nodeIntegration:false, webSecurity:true, backgroundThrottling:false }
   })
   const wc = win.webContents
+  const installedPoses = Object.values(sheet.operators ?? {}).reduce((n,op)=>n+Object.keys(op.skins).length,0)
   wc.setWindowOpenHandler(()=>({action:'deny'}))
   wc.on('will-navigate',e=>e.preventDefault())
   wc.on('render-process-gone',(_,details)=>failure(details.reason))
   wc.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
   wc.on('console-message',details=>{ if(testing && details.level !== 'info') console.log(details.message) })
   if (qa) {
-    setTimeout(()=>failure('QA timeout'), movie || trace ? 360000 : 120000).unref()
+    setTimeout(()=>failure('QA timeout'), movie || trace ? 360000 : Math.max(120000, installedPoses*4000)).unref()
     await mkdir(previewPath,{recursive:true})
     if (trace) await mkdir(join(qaPath,'turn'),{recursive:true})
     if (movie) {
@@ -280,16 +299,13 @@ async function launch() {
   } else {
     reset()
     if(smoke) {
-      // With forced fractional DPI, a simulated point near the right edge
-      // can resolve to a different monitor. Keep both drag paths on the
-      // primary display, away from the normal work-area clamp.
-      const area=screen.getPrimaryDisplay().workArea
-      win.setBounds({...petSize, x:area.x+Math.floor((area.width-petSize.width)/2),
-        y:area.y+Math.floor((area.height-petSize.height)/2)})
       if (!menu().items.length || trayIcon().isEmpty()) throw Error('Tray resources unavailable')
-      setTimeout(()=>failure('Window check timeout'),60000).unref()
+      setTimeout(()=>failure('Window check timeout'),Math.max(60000, installedPoses*3500)).unref()
       ipcMain.handle('snapshot',(_,offset)=>{
-        if (offset?.pointer) wc.send('pointer',offset.pointer)
+        if (offset?.pointer) {
+          const [u,v,held] = offset.pointer, {x,y,width,height} = state.viewport
+          wc.send('pointer',[x+u*width,y+v*height,held])
+        }
         if (offset?.menu) {
           const list = menu().getMenuItemById(offset.menu)?.submenu
           if (!list) throw Error('Missing submenu '+offset.menu)
@@ -306,12 +322,12 @@ async function launch() {
           drag.y = drag.window.y + Math.floor(drag.window.height / 2)
           pointer({x:drag.x + offset.x, y:drag.y + offset.y})
         }
-        return {state,bounds:win.getContentBounds(),ignoring,drag:!!drag}
+        return {state,bounds:petBounds,host:win.getContentBounds(),ignoring,drag:!!drag}
       })
       ipcMain.on('done',()=>{console.log('Window checks passed');app.exit(0)})
     } else {
       tray = new Tray(trayIcon())
-      tray.on('click',()=>{reset();win.showInactive();send()})
+      tray.on('click',()=>{reset();if(ready) win.showInactive();send()})
     }
     ipcMain.on('action',(_,what,value)=>action(what,value))
     ipcMain.on('transparent',(_,flag)=>{
@@ -320,10 +336,10 @@ async function launch() {
       win.setIgnoreMouseEvents(ignoring, {forward:true})
     })
     ipcMain.once('ready',()=>{
+      ready = true
       if (!smoke) win.showInactive()
       send()
-      if(smoke) wc.send('pointer',[.5,.18,false])
-      else timer = setInterval(pointer, 25)
+      if (!smoke) timer = setInterval(pointer, 25)
     })
   }
   ipcMain.on('error',(_,why)=>failure(why))
@@ -336,9 +352,16 @@ if (!testing && !app.requestSingleInstanceLock()) app.quit()
 else {
   app.on('second-instance',(_,args)=>{
     if(!win || win.isDestroyed()) return
-    wear.operator(requestedOperator(args) ?? 'Ray')
+    // Opening the shared launcher again should reveal the current pet.
+    const operator = requestedOperator(args)
+    if (!operator && !args.includes('--2d') && !args.includes('--3d')) {
+      if (ready) win.showInactive()
+      return
+    }
+    wear.operator(operator ?? 'Ray')
     reset()
     action('mode',args.includes('--3d') ? '3D':'2D')
+    if (!ready) return
     win.showInactive()
   })
   app.whenReady().then(launch).catch(failure)

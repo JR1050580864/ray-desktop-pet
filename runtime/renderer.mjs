@@ -1,4 +1,5 @@
 import { operatorFor, outfitsFor, slotsFor } from './wardrobe.mjs'
+import { headTouchRadius, relativePoint } from './viewport.mjs'
 
 window.addEventListener('error',e=>pet.report(e.error?.stack || e.message))
 window.addEventListener('unhandledrejection',e=>pet.report(e.reason?.stack || e.reason))
@@ -10,10 +11,27 @@ async function start() {
   let active, solidModel, target, last = 0, pass, token = 0
   function canvas() {
     const el = document.createElement('canvas')
-    document.body.append(el)
+    if (qa) document.body.append(el)
+    else {
+      const stage = document.createElement('div')
+      stage.style.position = 'absolute'
+      stage.style.visibility = 'hidden' // Only the active canvas opts in to hit testing.
+      stage.append(el)
+      document.body.append(stage)
+    }
     return el
   }
-  async function select(mode,id,operator='Ray') {
+  function removeCanvas(el) {
+    if (qa) el.remove()
+    else el.parentElement.remove()
+  }
+  function discard(model) {
+    if (!model.dispose) return // Retain the cached scene.
+    model.dispose()
+    model.gl.getExtension('WEBGL_lose_context')?.loseContext()
+    removeCanvas(model.canvas)
+  }
+  async function select(mode,id,operator='Ray',prepare) {
     const profile = operatorFor(sheet,operator,id)
     const newTarget = mode === '3D' ? mode : mode + id + '/' + operator
     if (target === newTarget && active) return active
@@ -32,31 +50,32 @@ async function start() {
         }
       } catch (error) {
         el.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext()
-        el.remove()
+        removeCanvas(el)
         throw error
       }
     }
     if (current !== token) {
-      if(next.dispose) {
-        next.dispose()
-        next.gl.getExtension('WEBGL_lose_context')?.loseContext()
-        next.canvas.remove()
-      }
+      discard(next)
       return
     }
-    if(active && active !== next){
-      active.canvas.style.visibility='hidden'
-      if(active.dispose) {
-        active.dispose()
-        active.gl.getExtension('WEBGL_lose_context')?.loseContext()
-        active.canvas.remove()
-      }
+    // First draw into a hidden, independently sized canvas. Never expose
+    // an empty WebGL backbuffer while waiting for the next animation tick.
+    try {
+      prepare?.(next,profile)
+    } catch (error) {
+      discard(next)
+      throw error
     }
+    const previous = active
     active = next
     target = newTarget
     const version = active.info.version ? ' · v'+active.info.version : ''
     if(!qa&&!smoke)document.title=mode==='2D'?`${profile.name} · ${id} ${outfitsFor(sheet,mode,operator)[id]}${version}`:'莱伊'
     active.canvas.style.visibility='visible'
+    if (previous && previous !== active) {
+      previous.canvas.style.visibility='hidden'
+      discard(previous)
+    }
     return active
   }
   if (qa) {
@@ -81,22 +100,32 @@ async function start() {
   let profile = operatorFor(sheet,state.operator,state.outfit)
   let motion = new Behavior({...sheet,head:{...profile.head}})
   let dragging = false, turnBase
-  let mouse = [.5,.5], blocked = false, moved = false
+  let pointer, blocked = false, moved = false
   pet.pointer((x,y,drag)=>{
     if (blocked && !drag) pass=undefined
-    moved ||= x!==mouse[0] || y!==mouse[1] || drag
-    mouse = [x,y]
+    moved ||= x!==pointer?.[0] || y!==pointer?.[1] || drag
+    pointer = [x,y]
     blocked = drag
   })
   let desired = {...state}
   let switching = false
+  const pixel = new Uint8Array(4)
+  function prepare(model,nextProfile) {
+    const reset = state.operator !== desired.operator || (profile.driver && state.outfit!==desired.outfit)
+    const behavior = reset ? new Behavior({...sheet,head:{...nextProfile.head}}) : motion
+    paint(model,nextProfile,behavior,desired,1/60)
+    if (model.gl.isContextLost()) throw Error('WebGL 首帧绘制失败')
+    profile = nextProfile
+    motion = behavior
+    last = performance.now()
+  }
   async function sync() {
     if (switching) return
     switching = true
-    do {
+    for (;;) {
       const snapshot = {...desired}
       try {
-        if (!await select(snapshot.mode,snapshot.outfit,snapshot.operator)) continue
+        if (!await select(snapshot.mode,snapshot.outfit,snapshot.operator,prepare)) continue
       } catch (error) {
         if (!active) throw error
         if (differentModel(snapshot,desired)) continue
@@ -104,40 +133,60 @@ async function start() {
         pet.action('loadFailed',{failed:snapshot,previous:{...state},reason:error.message})
         return
       }
-      if (state.operator !== snapshot.operator || (profile.driver && state.outfit!==snapshot.outfit)) {
-        profile = operatorFor(sheet,snapshot.operator,snapshot.outfit)
-        motion = new Behavior({...sheet,head:{...profile.head}})
-        pass = undefined
-      }
-      Object.assign(state,snapshot)
-    } while (Object.keys(desired).some(k=>desired[k] !== state[k]))
+      Object.assign(state,desired)
+      break
+    }
     switching = false
   }
   const differentModel = (a,b)=>a.operator!==b.operator || a.outfit!==b.outfit || a.mode!==b.mode
   pet.state(s=>{
     if (differentModel(desired,s)) token++
     desired=s
+    if (!switching && active && !differentModel(state,s)) {
+      Object.assign(state,s)
+      return
+    }
     sync()
   })
+  const checks = smoke && await import('./smoke.mjs')
+  const finishReveals = smoke && checks.watchReveals()
   await sync()
-  const pixel = new Uint8Array(4)
   function frame(now) {
     if (!smoke) requestAnimationFrame(frame)
     if(now-last < (state.mode==='2D' ? 15.5 : 1000/42)) return
     const dt = Math.min((now-last)*.001,.1)
     last = now
+    paint(active,profile,motion,state,dt)
+  }
+  function paint(model,profile,motion,state,dt) {
+    const {viewport} = state
+    const {x,y,width,height} = viewport
+    if (model.viewport !== viewport || model.dpi !== devicePixelRatio) {
+      const style = model.canvas.parentElement.style
+      style.left = x+'px'
+      style.top = y+'px'
+      style.width = width+'px'
+      style.height = height+'px'
+      model.resolution?.(height)
+      model.viewport = viewport
+      model.dpi = devicePixelRatio
+    }
+    const mouse = pointer ? relativePoint(viewport,...pointer) : [.5,.5]
     const {head} = profile
-    if (profile.driver) motion.config.head.radius = pass ? 0 : head.radius
-    const pose = motion.step(dt,state.follow?(mouse[0]-head.x)*innerWidth/innerHeight:0,
+    if (profile.driver) motion.config.head.radius = pass ? 0 : headTouchRadius(head,mouse[1],motion.lastInside)
+    const pose = motion.step(dt,state.follow?(mouse[0]-head.x)*width/height:0,
       state.follow?head.y-mouse[1]:0,blocked || !state.follow || dragging || !!turnBase)
-    if(profile.driver)pose.grabbed=dragging
+    if(profile.driver){
+      pose.grabbed=dragging
+      pose.follow=state.follow
+    }
     pose.pointerActive=moved || blocked || dragging || switching
     moved=false
-    active.draw(pose, dt, state)
-    // 只在鼠标位于窗口内时向 GPU 查询一个像素。坐标来自 Windows，穿透时仍能收到。
-    let outside = mouse.some(v=>v<0 || v>=1)
+    model.draw(pose, dt, state)
+    // Only the visible pet, never the extra transparent margin, can take input.
+    let outside = !pointer || mouse.some(v=>v<0 || v>=1)
     if(!outside && !dragging && !turnBase) {
-      const {canvas,gl} = active
+      const {canvas,gl} = model
       gl.readPixels(Math.floor(mouse[0]*canvas.width),canvas.height-1-Math.floor(mouse[1]*canvas.height),
         1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
       outside = pixel[3]<22
@@ -184,13 +233,13 @@ async function start() {
   if (!smoke) requestAnimationFrame(frame)
   pet.ready()
   if(smoke) {
-    const {exercise}=await import('./smoke.mjs')
     // A hidden Windows window can receive only one animation tick per second.
     // Replay through the same drawing and hit-test path at a fixed 30 Hz.
-    await exercise(state,()=>active,sheet,()=>{
+    await checks.exercise(state,()=>active,sheet,()=>{
       frame(last+1000/30)
       return motion.mode
     })
+    finishReveals()
     pet.done()
   }
 }

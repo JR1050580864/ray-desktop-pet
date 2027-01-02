@@ -1,6 +1,39 @@
 // Exercise the actual preload bridge, main window and renderer in a hidden
 // process. No physical keyboard or pointer input is generated.
+export function watchReveals() {
+  // Inspect the first visible draw in the same task. At the next animation
+  // tick a non-preserved WebGL drawing buffer may already have been cleared.
+  const sample = document.createElement('canvas')
+  sample.width = sample.height = 32
+  const ctx = sample.getContext('2d',{willReadFrequently:true})
+  let shown
+  function checkReveal() {
+    const visible = [...document.querySelectorAll('canvas')].filter(c=>getComputedStyle(c).visibility==='visible')
+    if (!shown && !visible.length) return
+    if (visible.length !== 1) throw Error('Visible canvases: '+visible.length)
+    if (shown === visible[0]) return
+    shown = visible[0]
+    ctx.clearRect(0,0,32,32)
+    ctx.drawImage(shown,0,0,32,32)
+    if (!ctx.getImageData(0,0,32,32).data.some((v,i)=>i%4===3 && v>30))
+      throw Error('Blank first frame')
+  }
+  const reveals = new MutationObserver(checkReveal)
+  reveals.observe(document.body,{subtree:true,attributes:true,attributeFilter:['style'],childList:true})
+  return () => {
+    reveals.disconnect()
+    if (!shown) throw Error('No visible startup frame')
+  }
+}
+
 export async function exercise(state,get,sheet,tick) {
+  function checkViewport({bounds,host}) {
+    const box = get().canvas.getBoundingClientRect()
+    if (Math.abs(host.x+box.left-bounds.x)>1 || Math.abs(host.y+box.top-bounds.y)>1 ||
+        Math.abs(box.width-bounds.width)>1 || Math.abs(box.height-bounds.height)>1 ||
+        box.left < -1 || box.top < -1 || box.right>innerWidth+1 || box.bottom>innerHeight+1)
+      throw Error('Misplaced pet '+JSON.stringify({bounds,host,box}))
+  }
   const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
   const wait=async (test,name)=>{
     for(let i=0;i<180;i++){
@@ -36,10 +69,14 @@ export async function exercise(state,get,sheet,tick) {
     dispatchEvent(new WheelEvent('wheel',{deltaY:-50}))
     await check(-31,-31)
     await release()
+    tick()
+    checkViewport(await pet.snapshot())
     origin=(await pet.snapshot()).bounds
     await hold()
     for(let i=0;i<=31;i++) await check(i,i)
     await release()
+    tick()
+    checkViewport(await pet.snapshot())
   }
   const menu = (menu,choose)=>pet.snapshot({menu,choose})
   if (state.operator !== 'Ray') {
@@ -48,14 +85,28 @@ export async function exercise(state,get,sheet,tick) {
     await wait(s=>s.state.operator==='Ray' && state.operator==='Ray' && get().info.version===10,'enter Ray')
   }
   await sleep(300)
-  const b=(await pet.snapshot()).bounds
+  const {bounds:b}=await pet.snapshot()
   pet.transparent(true)
   await wait(s=>s.ignoring,'transparent')
   pet.transparent(false)
   await wait(s=>!s.ignoring,'opaque')
   await checkDrag()
+  let originalHost=(await pet.snapshot()).host
+  function checkHost({host}) {
+    if (Object.keys(host).some(k=>host[k]!==originalHost[k])) throw Error('Host moved during zoom or switch')
+  }
   dispatchEvent(new WheelEvent('wheel',{deltaY:50}))
-  await wait(s=>s.bounds.height < b.height,'zoom')
+  const smaller=await wait(s=>s.bounds.height < b.height && state.viewport.height===s.bounds.height,'zoom')
+  tick()
+  checkHost(smaller)
+  checkViewport(smaller)
+  dispatchEvent(new WheelEvent('wheel',{deltaY:-50}))
+  const larger=await wait(s=>s.bounds.height > smaller.bounds.height && state.viewport.height===s.bounds.height,'enlarge')
+  tick()
+  checkHost(larger)
+  checkViewport(larger)
+  if (smaller.bounds.y+smaller.bounds.height!==larger.bounds.y+larger.bounds.height)
+    throw Error('Zoom moved feet')
   dispatchEvent(new MouseEvent('dblclick'))
   await wait(s=>state.outfit==='B' && s.state.outfit==='B','next outfit')
   press('Tab')
@@ -153,26 +204,29 @@ export async function exercise(state,get,sheet,tick) {
     await worn('Ray','D')
     check(get().info.version===9 && document.querySelectorAll('canvas').length<=2,'rapid switch')
   }
-  for(const operator of ['Amiya','Lemuen']) {
+  for(const operator of ['Amiya','Lemuen','Humus','Marcille','Yao','Dagda','Lutuo','Zhisong','Meila','Lappland','Phantom','Exusiai','Logos','Thorns']) {
     if(!sheet.operators?.[operator])continue
     const op=sheet.operators[operator]
-    // Chromium receives resize separately from the menu IPC. Do not replay
-    // a full stroke synchronously into the previous outfit's viewport.
-    const worn=key=>wait(s=>Math.abs(s.bounds.width-innerWidth)<=1 && Math.abs(s.bounds.height-innerHeight)<=1 &&
+    const worn=key=>wait(s=>s.bounds.width===state.viewport.width && s.bounds.height===state.viewport.height &&
       s.state.operator===operator && state.operator===operator &&
       state.outfit===key && s.state.outfit===key && get().info.model===op.skins[key],operator+' '+key)
     const point=(x,y)=>pet.snapshot({pointer:[x,y,false]})
     await menu('operators','operator-'+operator)
     const first=Object.keys(op.skins)[0]
     await worn(first)
-    if(operator==='Lemuen')await checkDrag()
+    if(['Lemuen','Humus','Marcille','Yao','Dagda','Lutuo','Zhisong','Meila','Lappland','Phantom','Exusiai','Logos','Thorns'].includes(operator))await checkDrag()
+    originalHost=(await pet.snapshot()).host
     for(const [i,key] of op.slots.entries()){
       if(!op.skins[key])continue
       if(key==='C')await menu('skins','skin-C')
       else press(String(i+1))
-      const {bounds}=await worn(key)
+      const snapshot=await worn(key)
+      const {bounds}=snapshot
+      checkHost(snapshot)
+      checkViewport(snapshot)
       const {aspect,head}=op.frames[key]??op
-      if(Math.abs(bounds.width-bounds.height*aspect)>1)throw Error(operator+' window '+key)
+      if(bounds.width!==Math.round(bounds.height*aspect))
+        throw Error(operator+' window '+key+' '+JSON.stringify({bounds,aspect,innerWidth,innerHeight,devicePixelRatio}))
       await point(.005,.005)
       tick()
       await wait(s=>s.ignoring,key+' transparent corner')
@@ -184,7 +238,15 @@ export async function exercise(state,get,sheet,tick) {
         await point(head.x+.033*Math.sin(.44*j)/aspect,head.y)
         tick()
       }
-      if(tick()!=='pet')throw Error(key+' stroke')
+      if(tick()!=='pet')throw Error(operator+' '+key+' stroke '+JSON.stringify({head,bounds,profile:op.skins[key]}))
+      if(op.skins[key]==='YaoA2'){
+        // Leave the crown directly over the higher eye, then cross the face.
+        for(const [x,y] of [[467,182],[447,194],[423,205]]){
+          await point(x/710,y/1088)
+          for(let j=0;j<24;j++)if(tick()!=='idle')throw Error('Yao A2 eye triggered head touch '+x+','+y)
+          if((await pet.snapshot()).ignoring)throw Error('Yao A2 eye was transparent '+x+','+y)
+        }
+      }
       await point(1.15,.4)
       if(tick()!=='idle')throw Error(key+' recovery')
     }
@@ -196,6 +258,19 @@ export async function exercise(state,get,sheet,tick) {
     if(expression.amount!==0||expression.name)throw Error(operator+' idle cancel')
     dispatchEvent(new MouseEvent('dblclick'))
     await worn(first)
+    if(['Humus','Marcille','Yao','Dagda','Lutuo','Zhisong','Meila','Lappland','Phantom','Exusiai','Logos','Thorns'].includes(operator) && op.skins.A2 && sheet.operators?.Amiya?.skins.A2){
+      await menu('skins','skin-A2')
+      await worn('A2')
+      await menu('operators','operator-Amiya')
+      await wait(()=>state.operator==='Amiya' && get().info.model?.startsWith('Amiya'),'switch to Amiya')
+      await menu('skins','skin-A2')
+      await wait(()=>get().info.model===sheet.operators.Amiya.skins.A2,'Amiya A2')
+      await menu('operators','operator-'+operator)
+      await worn('A2')
+      if(get().info.expression.amount>0)throw Error('Expression leaked into '+operator+' A2')
+      press('1');press('2');press('3');press('1')
+      await worn(first)
+    }
     if(operator==='Lemuen' && op.skins.C && sheet.operators?.Amiya?.skins.C){
       await menu('skins','skin-C')
       await worn('C')

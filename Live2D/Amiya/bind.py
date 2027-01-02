@@ -40,10 +40,12 @@ def correct_eyes(client):
         for opened in axes[opening]:
             if opened>=1:
                 continue
-            for happy in axes[smile]:
-                key = {opening:opened, smile:happy}
+            for happy in axes.get(smile, [0]):
+                key = {opening:opened}
+                if smile in axes:
+                    key[smile] = happy
                 seeds.append({'op':'copy','target':target,'key':key,
-                              'from':{opening:1.0, smile:happy}})
+                              'from':{**key, opening:1.0}})
                 # Coordinates are local to the eye warp.
                 floor = .32 if part=='Eyelash' else .045
                 transforms.append(dict(target=target,key=key,operations=[
@@ -70,7 +72,8 @@ def tune(client, outfit, travel=None):
 
     def control(mesh, axis, operations):
         # A2's hanging sleeve uses an additive arm shape with implicit neutral.
-        for u in ((1,-1) if axis=='ParamArmLSwing' and outfit=='A2' else (0,-1,1)):
+        implicit = mesh.startswith('warp:SleeveFollow')
+        for u in ((1,-1) if implicit else (0,1) if axis.endswith("Squint") else (0,-1,1)):
             key = {axis:u}
             forms.append(dict(target=mesh,op='seed',key=key))
             if u:
@@ -96,31 +99,66 @@ def tune(client, outfit, travel=None):
         for part in hands:
             sign = -1 if side=='L' else 1
             target = part['target']
-            if outfit == 'A2' and side == 'L' and len(hands)==1:
+            if len(hands)==1 and ((outfit,side) in (('A2','L'), ('MeilaA2','R')) or
+                                  outfit.startswith(('Logos','Lappland','Thorns','Phantom','Exusiai'))):
                 # The receding sleeve is carried by a fitted hanging warp.
                 # Keep its generated pose and apply small secondary travel
                 # to a separate warp rather than its single rest form.
-                client.edit('rig_create_warp', name='Sleeve follow', id='SleeveFollow',
+                warp = 'SleeveFollow' + (side if outfit.startswith(('Logos','Lappland','Thorns','Phantom','Exusiai')) else '')
+                client.edit('rig_create_warp', name='Sleeve follow', id=warp,
                             rows=6, columns=6, targets=[target])
-                target = 'warp:SleeveFollow'
+                target = 'warp:' + warp
             control(target,'ParamArm'+side+'Swing',
                     lambda u: [dict(type='translate',delta=[sign*travel*u,travel*u*.38])])
 
     # A tiny far eyebrow under the hood sometimes gets only a vertical
     # control. Keep that setting and fit each remaining axis separately.
     missing = client.call('workspace_audit', {'include_keyforms':True})[0]['parameters']['unbound']
+    # A diagonal seated coat can leave the automatic chest channel empty.
+    # Carry its fitted front panel with the breathing physics in that case.
+    for axis, delta in [('ParamBustX', (.004, 0)), ('ParamBustY', (0, .004))]:
+        if axis in missing:
+            name = 'CoatFollow' + axis[-1]
+            client.edit('rig_create_warp', name=name, id=name, rows=5, columns=5,
+                        targets=['mesh:ArtMeshTopwear'])
+            control('warp:'+name, axis, lambda u: [dict(type='translate',delta=[v*u for v in delta])])
     brow_ops = {
         'X': lambda u: [dict(type='translate', delta=[.026*u,0])],
         'Form': lambda u: [dict(type='rotate', degrees=3*u, pivot=[.5,.5])],
+        'Angle': lambda u: [dict(type='rotate', degrees=4*u, pivot=[.5,.5])],
         'Spring': lambda u: [dict(type='translate', delta=[0,.014*u])],
     }
     for side in 'LR':
+        smile_axis = 'ParamEye'+side+'Smile'
+        if smile_axis in missing:
+            name = 'SmileFollow'+side
+            client.edit('rig_create_warp', name=name, id=name, rows=4, columns=4,
+                        targets=['mesh:ArtMeshEyelash'+side], fit_local=False)
+            for amount in (0, 1):
+                key = {smile_axis:amount}
+                forms.append(dict(target='warp:'+name, op='seed', key=key))
+                if amount:
+                    moves.append(dict(target='warp:'+name, key=key, operations=[
+                        dict(type='translate', delta=[0, -.028])]))
+        # On strongly foreshortened eyes the preset may omit the fine lid
+        # controls. Attach the residual spring and squint to the actual lash.
+        for suffix, op in {
+            'Form': lambda u: [dict(type='rotate', degrees=2*u, pivot=[.5,.5])],
+            'Squint': lambda u: [dict(type='scale', factors=[1,1-.12*u], pivot=[.5,.65])],
+            'Bounce': lambda u: [dict(type='translate', delta=[0,.017*u])],
+        }.items():
+            key = 'ParamEye'+side+suffix
+            if key in missing:
+                name = 'LidFollow'+side+suffix
+                client.edit('rig_create_warp', name=name, id=name, rows=4, columns=4,
+                            targets=['mesh:ArtMeshEyelash'+side], fit_local=False)
+                control('warp:'+name, key, op)
         for suffix, op in brow_ops.items():
             key = 'ParamBrow'+side+suffix
             if key in missing:
                 name = 'BrowFollow'+side+suffix
                 client.edit('rig_create_warp',name=name,id=name,rows=4,columns=4,
-                            targets=['mesh:ArtMeshEyebrow'+side])
+                            targets=['mesh:ArtMeshEyebrow'+side], fit_local=not outfit.startswith(('Phantom','Lappland','Thorns','Logos','Exusiai')))
                 control('warp:'+name, key, op)
 
     target = 'mesh:ArtMeshMouthClose'
@@ -180,7 +218,7 @@ def bind(client, src, dest):
     compile_skin(client, src, dest, outfit, portraits(outfit))
 
 
-def compile_skin(client, src, dest, outfit, expressions, travel=None):
+def compile_skin(client, src, dest, outfit, expressions, travel=None, mesh_settings=None):
     model = src.stem
     client.edit('project_import_psd', path=str(src), modifiers='empty')
     # Threshold zero includes faint pixels. Wrap bridges tiny notches geometrically
@@ -197,6 +235,11 @@ def compile_skin(client, src, dest, outfit, expressions, travel=None):
     client.edit('workspace_apply_edits', summary='Follow the thin lash contours',
                 edits=[dict(operation='layer_mesh_update',request=dict(layer_id=i,
                             changes=dict(outerMargin=.65, maxEdgeDistance=10))) for i in lashes])
+    for name, changes in (mesh_settings or {}).items():
+        layer_id, = [layer['id'] for layer in layers if layer['name'] == name]
+        client.edit('workspace_apply_edits', summary=model+' fit '+name,
+                    edits=[dict(operation='layer_mesh_update',request=dict(layer_id=layer_id,
+                                changes=changes))])
     if model == 'AmiyaA1':
         # The refined A1 sclera contour produces a sliver triangle at the
         # default spacing. Fit this layer more closely before seeding blinks.

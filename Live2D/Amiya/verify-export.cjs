@@ -11,9 +11,10 @@ const local = name => fs.readFileSync(path.resolve(root,name))
 const hash = data => createHash('sha256').update(data).digest('hex')
 const rig = JSON.parse(local('rig.json'))
 const {id,width,height} = rig
-assert.match(id,/^(?:Amiya(?:A1|A2|B|C)|Lemuen[ABC])$/)
-const custom=id.startsWith('Lemuen')?rig.expressions:['smile','surprised','focus','lowered','upward']
-if(id.startsWith('Lemuen')){
+assert.match(id,/^(?:Amiya(?:A1|A2|B|C)|Lemuen[ABC]|(?:Humus|Yao|Lutuo|Zhisong|Meila)(?:A1|A2|B1)|DagdaA[12]|Marcille(?:A1|A2|B)|Lappland(?:A[12]|B1|C[12]|D1)|(?:Phantom|Thorns)(?:A[12]|[BCE]1|D[12])|Exusiai(?:[AFG][12]|[BCD]1)|Logos(?:A[12]|[BC]1))$/)
+const illustrated=!id.startsWith('Amiya')
+const custom=illustrated?rig.expressions:['smile','surprised','focus','lowered','upward']
+if(illustrated){
   assert.equal(new Set(custom).size,6)
   assert.equal(hash(local(rig.expressionSource)),rig.expressionHash)
 }

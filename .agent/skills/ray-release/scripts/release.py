@@ -18,7 +18,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STORE = ROOT / ".tools/packaging"
 VENV = STORE / "venv/Scripts/python.exe"
-INPUTS = ("runtime", "shared")
+# The wardrobe test checks that the source snapshot has one shared launcher.
+# The packaged payload is separately selected by stage_live2d.
+INPUTS = ("runtime", "shared", ":(top,glob)启动*.cmd")
 SKILL = ".agent/skills/ray-release"
 TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 

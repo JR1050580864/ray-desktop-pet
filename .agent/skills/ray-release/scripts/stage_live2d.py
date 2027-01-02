@@ -111,7 +111,10 @@ app.setPath('userData', profile)
                  "      if(id === 'report') return writeFile(join(qaPath,'report.json'),JSON.stringify(data))\n")
     js = section(js, "  ipcMain.handle('init'", "  win.on('closed'",
                  "  ipcMain.handle('init',async()=>({qa,smoke,state,sheet}))\n")
-    return section(js, "    action('mode',args.", "    win.showInactive()", "    send()\n")
+    # The packaged launcher always passes --2d. A repeat launch should
+    # reveal the current operator without resetting the selected outfit.
+    js = replace(js, "if (!operator && !args.includes('--2d') && !args.includes('--3d'))", "if (!operator)")
+    return replace(js, "    action('mode',args.includes('--3d') ? '3D':'2D')", "    send()")
 
 
 def renderer(js):
@@ -145,7 +148,9 @@ def validate(js):
     js = replace(js, "Behavior,only", "Behavior")
     js = replace(js, "const modes = only ? [only] : ['2D','3D']", "const mode = '2D'")
     js = replace(js, "for(const mode of modes) ", "")
-    js = replace(js, "profile.driver==='lemuen' && ", "")
+    # The source limits this assertion to selected drivers. In the Live2D
+    # build check hover and pet on every model, including new drivers.
+    js = section(js, "      if(['lemuen'", "['hover','pet'].includes(pose)", "      if(")
     js = section(js, "    if (mode === '3D')", "    report[id]=")
     js = replace(js, "if(!only) {", "{")
     return re.sub(r",\s*turn:0", "", js)

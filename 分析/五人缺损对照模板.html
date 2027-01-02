@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五人 Live2D · 缺损与残留复验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f3;color:#1b3042;font:15px/1.7 "Microsoft YaHei UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:26px 22px}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:19px}a{color:#166569}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+nav{margin:22px 0 12px;gap:7px}button,select{color:inherit;font:inherit;background:white;border:1px solid #d2dbdf;padding:5px 12px;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#14625e;color:white;border-color:#14625e}
+article{background:white;padding:20px 22px;margin:14px 0;border-radius:12px;border:1px solid #d8e1e2}article p,small,header+p{color:#516472}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 7px}
+figure{margin:0;min-width:0}figcaption{font-weight:bold;margin-bottom:5px;font-size:13px}figure:last-child figcaption{color:#14625e}.pane{position:relative;aspect-ratio:1.16;overflow:hidden;cursor:zoom-in;border-radius:5px;border:1px solid #d4dddf;background:var(--bg,#203042);background-size:24px 24px}
+img{display:block;width:100%;height:100%;object-fit:contain}dialog{border:0;background:white;border-radius:10px;padding:13px;max-width:96vw}dialog::backdrop{background:#0b162cd9}dialog .pane{height:74vh;width:88vw;cursor:zoom-out}
+@media(max-width:650px){main{padding:18px 10px}.cols{grid-template-columns:1fr}article{padding:12px}h1{font-size:21px}}
+</style>
+<main><header><h1>缺损与残留复验</h1><a href="五人Live2D-动作与换装.html">查看完整动作与表情 ↗</a></header>
+<p>5 位干员 · 14 款模型 · 23 组局部对照。中间和右侧使用同一套输入、同一帧和相同裁切范围。点击图像可放大。</p>
+<nav id="filter"></nav><div class="row"><label>透明区域背景　<select id="color"><option value="#203042">深色</option><option value="#f3f0e9">浅色</option><option value="#0abb9c">青绿</option><option value="#ec4899">洋红</option><option value="check">棋盘格</option></select></label><a href="五人Live2D实测/缺损复验对照.json">查看 252 帧抽查记录</a></div>
+<section></section><small>获批原稿为立绘的原姿。追视、单眼示意、抬臂等动作允许姿态差异。修前和修后均来自项目 WebGL 运行时的受控回放。</small></main>
+<dialog><div class="row"><strong></strong><button onclick="this.closest('dialog').close()">关闭</button></div><div class="pane" onclick="this.closest('dialog').close()"><img></div></dialog>
+<script>
+const cards=__CARDS__,get=q=>document.querySelector(q),dialog=get('dialog'),tags=['获批原稿','修复前','修复后']
+get('#color').onchange=e=>document.body.style.setProperty('--bg',e.target.value==='check'?'conic-gradient(#d4dce0 25%,#fff 0 50%,#d4dce0 0 75%,#fff 0)':e.target.value)
+function choose(key){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===key))
+ get('section').replaceChildren()
+ for(const c of cards.filter(c=>key==='全部'||key==='截图四处'&&c.i<4||key===c.who)){
+  const a=document.createElement('article')
+  const title=c.who+' '+c.id+'　'+c.title
+  a.innerHTML='<div class="row"><h2>'+title+'</h2><small>'+c.frame+'</small></div><div class="cols"></div><p>'+c.note+'</p>'
+  tags.forEach((t,j)=>{
+   const f=document.createElement('figure'),file='五人Live2D实测/缺损对照/'+c.i+'-'+j+'.png'
+   f.innerHTML='<figcaption>'+t+'</figcaption><div class="pane"><img alt="'+title+' '+t+'" src="'+file+'"></div>'
+   f.onclick=()=>{get('dialog strong').textContent=title+'　'+t;get('dialog img').src=file;dialog.showModal()}
+   a.querySelector('.cols').append(f)
+  })
+  get('section').append(a)
+ }
+}
+for(const k of ['截图四处','全部',...new Set(cards.map(c=>c.who))]){
+ const b=document.createElement('button');b.textContent=k;b.onclick=()=>choose(k);get('nav').append(b)
+}
+choose('截图四处')
+</script></html>

@@ -1,6 +1,6 @@
 // node runtime/test-wardrobe.mjs [--installed]
 import assert from 'node:assert/strict'
-import { readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { liveCatalog, operatorCatalog, operatorFor, outfitsFor, slotsFor, wardrobe } from './wardrobe.mjs'
 
 const read = file => JSON.parse(readFileSync(new URL('../shared/' + file, import.meta.url)))
@@ -44,6 +44,8 @@ for (const outfit of common) for (const id of Object.keys(extra)) {
   wear.mode('2D')
   assert.deepEqual(state, { operator:'Ray', mode: '2D', outfit: 'C' })
 }
+const launchers = readdirSync(new URL('../',import.meta.url)).filter(name=>/^启动.*\.cmd$/i.test(name))
+assert.deepEqual(launchers,['启动桌宠.cmd'],'All operators share the project launcher')
 const entries = read('operators.json')
 const sample = {...sheet,operators:operatorCatalog(entries,(_,model)=>model!=='AmiyaB')}
 const amiya = Object.keys(entries.Amiya.skins)
@@ -77,6 +79,59 @@ const lemuen=Object.keys(entries.Lemuen.skins)
 assert.deepEqual(lemuen.slice(0,3),['A','B','C'])
 assert.deepEqual(absentB.slots,lemuen)
 assert.deepEqual(Object.keys(absentB.skins),lemuen.filter(k=>k!=='B'))
+const slotsHumus=slotsFor(sample,'2D','Humus')
+assert.deepEqual(slotsHumus.slice(0,3),['A1','A2','B1'])
+const missing=operatorCatalog(entries,(_,m)=>m!=='HumusA2').Humus
+assert.deepEqual(missing.slots,slotsHumus)
+assert.deepEqual(Object.keys(missing.skins),slotsHumus.filter(k=>k!=='A2'))
+switcher.operator('Humus')
+assert.equal(local.outfit,'A1')
+switcher.choose('B1')
+assert.deepEqual(operatorFor(sample,'Humus',local.outfit).head,entries.Humus.skins.B1.head)
+switcher.operator('Amiya')
+switcher.choose('A2')
+switcher.operator('Humus')
+assert.equal(local.outfit,'B1')
+switcher.choose()
+assert.equal(local.outfit,'A1')
+const marcille=slotsFor(sample,'2D','Marcille')
+assert.deepEqual(marcille,['A1','A2','B'])
+const partialMarcille=operatorCatalog(entries,(_,m)=>m!=='MarcilleA2').Marcille
+assert.deepEqual(partialMarcille.slots,marcille)
+assert.deepEqual(Object.keys(partialMarcille.skins),['A1','B'])
+switcher.operator('Marcille')
+switcher.choose('B')
+switcher.operator('Amiya')
+switcher.choose('A2')
+switcher.operator('Marcille')
+assert.equal(local.outfit,'B')
+assert.deepEqual(operatorFor(sample,'Marcille','B').head,entries.Marcille.skins.B.head)
+switcher.choose()
+assert.equal(local.outfit,'A1')
+const batch={
+  Lappland:'A1 A2 B1 C1 C2 D1', Phantom:'A1 A2 B1 C1 D1 D2 E1',
+  Exusiai:'A1 A2 B1 C1 D1 F1 F2 G1 G2', Logos:'A1 A2 B1 C1', Thorns:'A1 A2 B1 C1 D1 D2 E1'
+}
+for (const operator of ['Yao','Dagda','Lutuo','Zhisong','Meila',...Object.keys(batch)]) {
+  const poses=batch[operator]?.split(' ')??(operator==='Dagda'?['A1','A2']:['A1','A2','B1'])
+  assert.deepEqual(slotsFor(sample,'2D',operator),poses)
+  const partial=operatorCatalog(entries,(_,model)=>model!==operator+'A2')[operator]
+  assert.deepEqual(partial.slots,poses)
+  assert.deepEqual(Object.keys(partial.skins),poses.filter(k=>k!=='A2'))
+  switcher.operator(operator)
+  for (const key of poses) {
+    assert.equal(local.outfit,key)
+    const frame=operatorFor(sample,operator,key)
+    assert.equal(frame.skins[key],operator+key)
+    assert.deepEqual(frame.head,entries[operator].skins[key].head??entries[operator].head)
+    switcher.choose()
+  }
+  assert.equal(local.outfit,'A1')
+  switcher.choose(poses.at(-1))
+  switcher.operator('Amiya')
+  switcher.operator(operator)
+  assert.equal(local.outfit,poses.at(-1))
+}
 const trial = {
   ...entries.Chen,
   skins:{A:entries.Chen.skins.A,B:{name:'未完成',model:'Pending'},C:{name:'试装',model:'Sample'}}
